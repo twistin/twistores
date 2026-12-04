@@ -7,7 +7,7 @@
     <meta name="description" content="Música, investigación, live coding y soundscapes desde Vigo. TWISTORES reúne artículos y ensayos sobre música, tecnología y cultura sonora, sesiones documentadas y grabaciones de campo publicadas.">
     <meta name="author" content="Silvino Díaz Carreras">
     <meta name="robots" content="index,follow">
-    <meta name="theme-color" content="#F4EFE6">
+    <meta name="theme-color" content="#F3F3EF">
     <link rel="icon" href="assets/img/favicon.png" type="image/png">
     <link rel="canonical" href="https://twistores.vercel.app/">
     <meta property="og:site_name" content="TWISTORES">
@@ -24,17 +24,19 @@
     <meta name="twitter:description" content="Música, investigación, live coding y soundscapes desde Vigo. TWISTORES reúne artículos y ensayos sobre música, tecnología y cultura sonora, sesiones documentadas y grabaciones de campo publicadas.">
     <meta name="twitter:image" content="https://twistores.vercel.app/assets/img/twistores-social-card.png?v=20260613">
     <meta name="twitter:image:alt" content="TWISTORES — música, investigación, live coding y soundscapes desde Vigo">
-    <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="assets/editorial-system.css">
-    <link rel="stylesheet" href="assets/editorial-home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="assets/styles/index.css">
 </head>
 <body class="editorial-home editorial-site">
     <header>
-        <div class="header-inner">
-            <a class="site-logo" href="/">TWISTORES</a>
-            <nav id="main-nav">
+        <div class="topbar">
+            <a class="brand" href="/">
+                <img class="brand-mark" src="assets/img/logo-twistores.jpg" alt="" width="34" height="34">
+                <span>TWISTORES</span>
+            </a>
+            <nav id="main-nav" aria-label="Navegación principal">
                 <ul id="nav-list">
-
                     <li><a href="pages/articulos.html" data-i18n="nav_articles">Artículos</a></li>
                     <li><a href="pages/eventos.html" data-i18n="nav_livecoding">Live Coding</a></li>
                     <li><a href="pages/soundscapes.html" data-i18n="nav_soundscapes">Soundscapes</a></li>
@@ -43,68 +45,105 @@
                 </ul>
             </nav>
             <div class="header-controls">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">☀</button>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema">☀</button>
                 <div class="lang-switcher" role="group" aria-label="Idioma">
-                    <button class="lang-btn" data-lang="gl">GL</button>
-                    <button class="lang-btn active" data-lang="es">ES</button>
-                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="gl" type="button">GL</button>
+                    <button class="lang-btn active" data-lang="es" type="button">ES</button>
+                    <button class="lang-btn" data-lang="en" type="button">EN</button>
                 </div>
-                <button class="nav-toggle" id="nav-toggle" aria-label="Menú">☰</button>
+                <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav-list">☰</button>
             </div>
         </div>
     </header>
 
-
-    <main id="main-content" class="ed-wrap">
-        <section class="ed-intro" aria-labelledby="intro-title">
-            <p class="ed-kicker" data-i18n="ed_kicker">ARCHIVO PERSONAL · VIGO</p>
-            <h1 id="intro-title" data-i18n="ed_intro">Música, sociedad<br>y prácticas de <em>escucha.</em></h1>
-            <p class="ed-intro-note" data-i18n="ed_note">Silvino Díaz Carreras. Investigación, código creativo y grabaciones de campo.</p>
-        </section>
-
-        <section class="ed-feature" aria-labelledby="guide-title">
-            <a class="ed-feature-photo" href="pages/paisaje-sonoro-ecologia-acustica.html" tabindex="-1" aria-hidden="true">
-                <img src="assets/img/chandebrito/2-1.jpg" alt="" width="3024" height="4032" fetchpriority="high">
-                <span class="ed-photo-caption" data-i18n="ed_photo">01 / TERRITORIOS DE ESCUCHA</span>
-            </a>
-            <div class="ed-feature-copy">
-                <p class="ed-kicker"><span class="ed-dot" aria-hidden="true"></span> <span data-i18n="ed_feature_label">EN FOCO · GUÍA INTERACTIVA</span></p>
-                <h2 id="guide-title" data-i18n="ed_feature_title">El mundo suena.<br>Aprende a escucharlo.</h2>
-                <p data-i18n="ed_feature_desc">Paisaje sonoro y ecología acústica: descubre las capas del entorno, experimenta con el ruido y prepara tu propio paseo de escucha.</p>
-                <a class="ed-button" href="pages/paisaje-sonoro-ecologia-acustica.html"><span data-i18n="ed_feature_cta">Explorar la guía</span><span aria-hidden="true">↗</span></a>
+    <main id="main-content" class="wrap">
+        <section class="hero" aria-labelledby="intro-title">
+            <div>
+                <p class="kicker"><span class="led" aria-hidden="true"></span> <span data-i18n="ed_kicker">ARCHIVO SONORO &amp; INVESTIGACIÓN · VIGO</span></p>
+                <h1 id="intro-title" data-i18n="ed_intro">Música, sociedad y prácticas de escucha.</h1>
+                <p class="hero-desc" data-i18n="ed_note">
+                    Silvino Díaz Carreras. Sociología de la música, laboratorio en SuperCollider, piezas audiovisuales y grabaciones de campo.
+                </p>
+                <div class="actions">
+                    <a class="btn-hw" href="pages/laboratorio-sintesis-sc.html" data-i18n="ed_cta_lab">Laboratorio SC →</a>
+                    <a class="btn-hw btn-ghost" href="pages/articulos.html" data-i18n="ed_cta_articles">Explorar artículos</a>
+                </div>
             </div>
+
+            <figure class="emblem-frame">
+                <img src="assets/img/logo-twistores.jpg" alt="Emblema TWISTORES: ave con micrófono de cañón" data-alt-es="Emblema TWISTORES: ave con micrófono de cañón" data-alt-gl="Emblema TWISTORES: ave con micrófono de canón" data-alt-en="TWISTORES emblem: bird carrying a shotgun microphone" width="390" height="390">
+                <figcaption class="emblem-tag">
+                    <span>TWISTORES // ID</span>
+                    <span data-i18n="ed_emblem_tags">ESCUCHA · CÓDIGO · CAMPO</span>
+                </figcaption>
+            </figure>
         </section>
 
-        <section class="ed-section" aria-labelledby="publications-title">
-            <div class="ed-section-heading"><div><p class="ed-kicker" data-i18n="ed_writing_label">02 / ESCRITURA</p><h2 id="publications-title" data-i18n="ed_writing">Últimas publicaciones</h2></div><a class="ed-text-link" href="pages/articulos.html" data-i18n="ed_archive">Todos los artículos ↗</a></div>
-            <div class="ed-publications">
-                <article class="ed-publication"><p class="ed-meta" data-i18n="ed_date1">ABR 2026 · INVESTIGACIÓN</p><h3><a href="pages/venezolanos-galicia-chinita-ourense.html" data-i18n="ed_article1">Venezolanos en Galicia: cuando la Virgen de la Chinita llega a Ourense <span aria-hidden="true">↗</span></a></h3></article>
-                <article class="ed-publication"><p class="ed-meta" data-i18n="ed_date2">MAR 2026 · SOCIOLOGÍA</p><h3><a href="pages/escenas-locales.html" data-i18n="ed_article2">Escenas musicales locales hoy en día: ¿una herramienta válida? <span aria-hidden="true">↗</span></a></h3></article>
-                <article class="ed-publication"><p class="ed-meta" data-i18n="ed_date3">MAR 2026 · ARTE Y TECNOLOGÍA</p><h3><a href="pages/estado-del-arte-digital.html" data-i18n="ed_article3">El Estado del Arte Digital: historia, escenas y futuros de la IA <span aria-hidden="true">↗</span></a></h3></article>
+        <section class="lower-grid" aria-label="Entradas recientes y escucha rápida">
+            <div class="entries-box">
+                <div class="entries-head">
+                    <span class="kicker" data-i18n="ed_writing">Últimas entradas</span>
+                    <a class="entry-link-all" href="pages/articulos.html" data-i18n="ed_archive">VER TODO →</a>
+                </div>
+                <a class="entry-row" href="pages/eventos.html#session-orbita-sonora">
+                    <span class="entry-date" data-i18n="ed_date0">OCT 2026 · AV</span>
+                    <span class="entry-title" data-i18n="ed_entry0">Órbita sonora — TouchDesigner y SuperCollider (Vimeo)</span>
+                    <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="entry-row" href="pages/sesion-07-live-coding-banco-parciales.html">
+                    <span class="entry-date" data-i18n="ed_date_sc">OCT 2026 · SC</span>
+                    <span class="entry-title" data-i18n="ed_entry_sc">Sesión 07: Banco de parciales y retorno espacial</span>
+                    <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="entry-row" href="pages/venezolanos-galicia-chinita-ourense.html">
+                    <span class="entry-date" data-i18n="ed_date1">ABR 2026 · DOC</span>
+                    <span class="entry-title" data-i18n="ed_article1">Venezolanos en Galicia: la Virgen de la Chinita en Ourense</span>
+                    <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="entry-row" href="pages/escenas-locales.html">
+                    <span class="entry-date" data-i18n="ed_date2">MAR 2026 · SOC</span>
+                    <span class="entry-title" data-i18n="ed_article2">Escenas musicales locales hoy en día: ¿una herramienta válida?</span>
+                    <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
             </div>
-        </section>
 
-        <section class="ed-lab" aria-labelledby="lab-title">
-            <div class="ed-lab-copy"><p class="ed-kicker" data-i18n="ed_lab_label">03 / LABORATORIO · SUPERCOLLIDER</p><h2 id="lab-title" data-i18n="ed_lab_title">El código también<br>se escucha.</h2><p data-i18n="ed_lab_desc">Sesión 07. Del banco de parciales a una textura en movimiento: síntesis aditiva, eventos agudos y memoria espacial.</p><a class="ed-button ed-button-acid" href="pages/sesion-07-live-coding-banco-parciales.html"><span data-i18n="ed_lab_cta">Abrir sesión 07</span><span aria-hidden="true">↗</span></a><a class="ed-text-link" href="pages/laboratorio-sintesis-sc.html" data-i18n="ed_lab_archive">Todas las sesiones y recursos →</a></div>
-            <figure class="ed-code"><figcaption><span>SUPERCOLLIDER</span><span data-i18n="ed_code_caption">ESTUDIO DE PARCIALES / 01</span></figcaption><pre tabindex="0" aria-label="Código SuperCollider"><code><span class="ed-code-comment">// Sine partials, shared space</span>
-(
-<span class="ed-code-symbol">~partials</span> = {
-    <span class="ed-code-keyword">var</span> f = <span class="ed-code-num">110</span>;
-    <span class="ed-code-ugen">Splay</span>.ar(
-        <span class="ed-code-ugen">SinOsc</span>.ar(f * [<span class="ed-code-num">1, 2, 3, 5</span>])
-        * [<span class="ed-code-num">0.1, 0.05, 0.03, 0.02</span>]
-    );
-}.play;
-)</code></pre></figure>
-        </section>
-        <div class="ed-live-link"><span class="ed-kicker" data-i18n="ed_live_label">IMAGEN EN MOVIMIENTO</span><a href="pages/eventos.html#session-explorations" data-i18n="ed_live">Explorations in Paradise · Ver el archivo audiovisual ↗</a></div>
+            <aside class="studio-mini">
+                <div class="studio-mini-head">
+                    <span class="kicker"><span class="led green" aria-hidden="true"></span> <span data-i18n="ed_listen_title">Escucha rápida · O Castro</span></span>
+                    <span class="mono" style="font-size:11px; color:var(--hw-muted);">ZOOM H6</span>
+                </div>
+                <p class="studio-mini-desc" data-i18n="ed_recording_note">
+                    Una sirena, pájaros, pasos. Registro de campo en Vigo (03 nov 2024).
+                </p>
 
-        <section class="ed-section ed-listen" aria-labelledby="listen-title">
-            <div class="ed-section-heading"><div><p class="ed-kicker" data-i18n="ed_listen_label">04 / ESCUCHA DE CAMPO</p><h2 id="listen-title" data-i18n="ed_listen_title">Una pausa en O Castro.</h2></div><a class="ed-text-link" href="pages/soundscapes.html" data-i18n="ed_listen_archive">Todos los soundscapes ↗</a></div>
-            <figure class="ed-recording"><img src="assets/img/castro/1.jpg" alt="Mirador en O Castro de Vigo" data-alt-es="Mirador en O Castro de Vigo" data-alt-gl="Miradoiro no Castro de Vigo" data-alt-en="Lookout in O Castro, Vigo" width="1200" height="800" loading="lazy"><figcaption><div><p class="ed-meta" data-i18n="ed_recording_meta">VIGO · 03 NOV 2024 · ZOOM H6</p><p data-i18n="ed_recording_note">Una sirena, pájaros, pasos. La ciudad se escucha desde la fortaleza.</p></div><audio controls preload="none" src="assets/audio/castro/1.mp3" aria-label="Grabación de campo en O Castro de Vigo"></audio></figcaption></figure>
+                <div class="player-deck">
+                    <button class="play-btn" id="deck-play" type="button" aria-label="Reproducir grabación de O Castro">▶</button>
+                    <div class="player-track">
+                        <div class="player-meta">
+                            <span data-i18n="ed_deck_track">O Castro · Punto 01</span>
+                            <span id="deck-time">0:00</span>
+                        </div>
+                        <div class="player-bar" id="deck-bar" role="slider" tabindex="0" aria-label="Progreso de reproducción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <div class="player-fill" id="deck-fill"></div>
+                        </div>
+                    </div>
+                    <audio id="deck-audio" preload="none" src="assets/audio/castro/1.mp3"></audio>
+                </div>
+
+                <a class="entry-link-all" href="pages/soundscapes.html" data-i18n="ed_listen_archive">ABRIR TODOS LOS SOUNDSCAPES →</a>
+            </aside>
         </section>
     </main>
-    <footer class="ed-footer"><div class="ed-wrap ed-footer-inner"><div><a class="ed-footer-brand" href="/">TWISTORES</a><p data-i18n="ed_footer">Un archivo abierto de música, código y escucha.</p><p class="ed-copyright">© 2026 · Silvino Díaz Carreras</p></div><nav aria-label="Enlaces del autor"><a href="pages/about.html" data-i18n="nav_about">Acerca de</a><a href="https://orcid.org/0009-0007-4511-1678" target="_blank" rel="noopener">ORCID ↗</a><a href="https://scholar.google.es/citations?user=n0lxaGMAAAAJ&amp;hl=es" target="_blank" rel="noopener">Google Scholar ↗</a></nav></div></footer>
+
+    <footer class="wrap hw-footer">
+        <span>TWISTORES · © 2026 SILVINO DÍAZ CARRERAS</span>
+        <nav class="hw-footer-links" aria-label="Enlaces del autor">
+            <a href="https://orcid.org/0009-0007-4511-1678" target="_blank" rel="noopener">ORCID ↗</a>
+            <a href="https://scholar.google.es/citations?user=n0lxaGMAAAAJ&amp;hl=es" target="_blank" rel="noopener">Google Scholar ↗</a>
+            <a href="pages/about.html" data-i18n="nav_about">Acerca de</a>
+        </nav>
+    </footer>
+
     <script src="assets/main.js"></script>
     <script src="assets/editorial-home.js"></script>
 </body>

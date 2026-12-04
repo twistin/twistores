@@ -1,54 +1,117 @@
-/* Home-only copy; shared navigation, language and theme controls stay in main.js. */
+/* Home-only copy & instrument audio deck; shared navigation, language and theme controls stay in main.js. */
 Object.assign(T.en, {
-    ed_nav_lab:'Laboratory', ed_kicker:'PERSONAL ARCHIVE · VIGO',
-    ed_intro:'Music, society<br>and practices of <em>listening.</em>',
-    ed_note:'Silvino Díaz Carreras. Research, creative coding and field recordings.',
-    ed_photo:'01 / LISTENING TERRITORIES', ed_feature_label:'IN FOCUS · INTERACTIVE GUIDE',
-    ed_feature_title:'The world makes sound.<br>Learn to listen.',
-    ed_feature_desc:'Soundscapes and acoustic ecology: discover the layers of your surroundings, experiment with noise and prepare your own soundwalk.',
-    ed_feature_cta:'Explore the guide', ed_writing_label:'02 / WRITING', ed_writing:'Latest publications', ed_archive:'All articles ↗',
-    ed_date1:'APR 2026 · RESEARCH', ed_date2:'MAR 2026 · SOCIOLOGY', ed_date3:'MAR 2026 · ART & TECHNOLOGY',
-    ed_article1:'Venezuelans in Galicia: when the Virgin of La Chinita arrives in Ourense ↗',
-    ed_article2:'Local music scenes today: still a useful concept? ↗',
-    ed_article3:'The State of Digital Art: history, scenes and futures of AI ↗',
-    ed_lab_label:'03 / LABORATORY · SUPERCOLLIDER', ed_lab_title:'Code has<br>a sound, too.',
-    ed_lab_desc:'Session 07. From a bank of partials to a moving texture: additive synthesis, high-register events and spatial memory.',
-    ed_lab_cta:'Open session 07', ed_lab_archive:'All sessions and resources →', ed_code_caption:'PARTIALS STUDY / 01',
-    ed_live_label:'MOVING IMAGE', ed_live:'Explorations in Paradise · Explore the audiovisual archive ↗',
-    ed_listen_label:'04 / FIELD LISTENING', ed_listen_title:'A pause in O Castro.', ed_listen_archive:'All soundscapes ↗',
-    ed_recording_meta:'VIGO · 03 NOV 2024 · ZOOM H6', ed_recording_note:'A siren, birds, footsteps. Listen to the city from the fortress.',
-    ed_footer:'An open archive of music, code and listening.'
+    ed_nav_lab: 'Laboratory',
+    ed_kicker: 'SOUND ARCHIVE & RESEARCH · VIGO',
+    ed_intro: 'Music, society and practices of listening.',
+    ed_note: 'Silvino Díaz Carreras. Sociology of music, SuperCollider laboratory, audiovisual pieces and field recordings.',
+    ed_cta_lab: 'SC Laboratory →',
+    ed_cta_articles: 'Explore articles',
+    ed_emblem_tags: 'LISTENING · CODE · FIELD',
+    ed_writing: 'Latest entries',
+    ed_archive: 'VIEW ALL →',
+    ed_date0: 'OCT 2026 · AV',
+    ed_entry0: 'Órbita sonora — TouchDesigner and SuperCollider (Vimeo)',
+    ed_date_sc: 'OCT 2026 · SC',
+    ed_entry_sc: 'Session 07: Partial bank and spatial return',
+    ed_date1: 'APR 2026 · DOC',
+    ed_article1: 'Venezuelans in Galicia: the Virgin of La Chinita in Ourense',
+    ed_date2: 'MAR 2026 · SOC',
+    ed_article2: 'Local music scenes today: still a useful concept?',
+    ed_listen_title: 'Quick listen · O Castro',
+    ed_recording_note: 'A siren, birds, footsteps. Field recording in Vigo (03 Nov 2024).',
+    ed_deck_track: 'O Castro · Point 01',
+    ed_listen_archive: 'OPEN ALL SOUNDSCAPES →'
 });
+
 Object.assign(T.gl, {
-    ed_nav_lab:'Laboratorio', ed_kicker:'ARQUIVO PERSOAL · VIGO',
-    ed_intro:'Música, sociedade<br>e prácticas de <em>escoita.</em>',
-    ed_note:'Silvino Díaz Carreras. Investigación, código creativo e gravacións de campo.',
-    ed_photo:'01 / TERRITORIOS DE ESCOITA', ed_feature_label:'EN FOCO · GUÍA INTERACTIVA',
-    ed_feature_title:'O mundo soa.<br>Aprende a escoitalo.',
-    ed_feature_desc:'Paisaxe sonora e ecoloxía acústica: descubre as capas da contorna, experimenta co ruído e prepara o teu propio paseo de escoita.',
-    ed_feature_cta:'Explorar a guía', ed_writing_label:'02 / ESCRITA', ed_writing:'Últimas publicacións', ed_archive:'Todos os artigos ↗',
-    ed_date1:'ABR 2026 · INVESTIGACIÓN', ed_date2:'MAR 2026 · SOCIOLOXÍA', ed_date3:'MAR 2026 · ARTE E TECNOLOXÍA',
-    ed_article1:'Venezolanos en Galicia: cando a Virxe da Chinita chega a Ourense ↗',
-    ed_article2:'Escenas musicais locais hoxe en día: unha ferramenta válida? ↗',
-    ed_article3:'O Estado da Arte Dixital: historia, escenas e futuros da IA ↗',
-    ed_lab_label:'03 / LABORATORIO · SUPERCOLLIDER', ed_lab_title:'O código tamén<br>se escoita.',
-    ed_lab_desc:'Sesión 07. Do banco de parciais a unha textura en movemento: síntese aditiva, eventos agudos e memoria espacial.',
-    ed_lab_cta:'Abrir sesión 07', ed_lab_archive:'Todas as sesións e recursos →', ed_code_caption:'ESTUDO DE PARCIAIS / 01',
-    ed_live_label:'IMAXE EN MOVEMENTO', ed_live:'Explorations in Paradise · Ver o arquivo audiovisual ↗',
-    ed_listen_label:'04 / ESCOITA DE CAMPO', ed_listen_title:'Unha pausa no Castro.', ed_listen_archive:'Todos os soundscapes ↗',
-    ed_recording_meta:'VIGO · 03 NOV 2024 · ZOOM H6', ed_recording_note:'Unha sirena, paxaros, pasos. A cidade escóitase desde a fortaleza.',
-    ed_footer:'Un arquivo aberto de música, código e escoita.'
+    ed_nav_lab: 'Laboratorio',
+    ed_kicker: 'ARQUIVO SONORO & INVESTIGACIÓN · VIGO',
+    ed_intro: 'Música, sociedade e prácticas de escoita.',
+    ed_note: 'Silvino Díaz Carreras. Socioloxía da música, laboratorio en SuperCollider, pezas audiovisuais e gravacións de campo.',
+    ed_cta_lab: 'Laboratorio SC →',
+    ed_cta_articles: 'Explorar artigos',
+    ed_emblem_tags: 'ESCOITA · CÓDIGO · CAMPO',
+    ed_writing: 'Últimas entradas',
+    ed_archive: 'VER TODO →',
+    ed_date0: 'OUT 2026 · AV',
+    ed_entry0: 'Órbita sonora — TouchDesigner e SuperCollider (Vimeo)',
+    ed_date_sc: 'OUT 2026 · SC',
+    ed_entry_sc: 'Sesión 07: Banco de parciais e retorno espacial',
+    ed_date1: 'ABR 2026 · DOC',
+    ed_article1: 'Venezolanos en Galicia: a Virxe da Chinita en Ourense',
+    ed_date2: 'MAR 2026 · SOC',
+    ed_article2: 'Escenas musicais locais hoxe en día: unha ferramenta válida?',
+    ed_listen_title: 'Escoita rápida · O Castro',
+    ed_recording_note: 'Unha sirena, paxaros, pasos. Rexistro de campo en Vigo (03 nov 2024).',
+    ed_deck_track: 'O Castro · Punto 01',
+    ed_listen_archive: 'ABRIR TODOS OS SOUNDSCAPES →'
 });
-// Retain the original Spanish markup as the authoritative ES translation.
+
 document.querySelectorAll('[data-i18n^="ed_"]').forEach(el => {
     T.es[el.dataset.i18n] = el.innerHTML;
 });
-function syncEditorialAccessibility() {
-    const lang = document.documentElement.lang;
-    document.querySelectorAll('[data-alt-es]').forEach(img => { img.alt = img.dataset['alt' + lang[0].toUpperCase() + lang.slice(1)] || img.dataset.altEs; });
-    const player = document.querySelector('.ed-recording audio');
-    player.setAttribute('aria-label', {es:'Grabación de campo en O Castro de Vigo',gl:'Gravación de campo no Castro de Vigo',en:'Field recording in O Castro, Vigo'}[lang] || 'O Castro');
-    document.querySelector('meta[name="theme-color"]').content = document.documentElement.dataset.theme === 'dark' ? '#241C2D' : '#F4EFE6';
+
+function syncHomeAccessibility() {
+    const lang = document.documentElement.lang || 'es';
+    document.querySelectorAll('[data-alt-es]').forEach(img => {
+        img.alt = img.dataset['alt' + lang[0].toUpperCase() + lang.slice(1)] || img.dataset.altEs;
+    });
+    const playBtn = document.getElementById('deck-play');
+    if (playBtn) {
+        playBtn.setAttribute('aria-label', {
+            es: 'Reproducir grabación de O Castro',
+            gl: 'Reproducir gravación do Castro',
+            en: 'Play O Castro field recording'
+        }[lang] || 'Play');
+    }
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+        themeMeta.content = document.documentElement.dataset.theme === 'dark' ? '#0E1217' : '#F3F3EF';
+    }
 }
-document.addEventListener('languageChanged', syncEditorialAccessibility);
-new MutationObserver(syncEditorialAccessibility).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+document.addEventListener('languageChanged', syncHomeAccessibility);
+new MutationObserver(syncHomeAccessibility).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+document.addEventListener('DOMContentLoaded', () => {
+    syncHomeAccessibility();
+    const audio = document.getElementById('deck-audio');
+    const playBtn = document.getElementById('deck-play');
+    const fill = document.getElementById('deck-fill');
+    const timeEl = document.getElementById('deck-time');
+    const bar = document.getElementById('deck-bar');
+    if (!audio || !playBtn || !fill || !timeEl || !bar) return;
+
+    const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+    playBtn.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play().catch(() => {});
+            playBtn.textContent = '❚❚';
+            playBtn.classList.add('is-playing');
+        } else {
+            audio.pause();
+            playBtn.textContent = '▶';
+            playBtn.classList.remove('is-playing');
+        }
+    });
+
+    audio.addEventListener('timeupdate', () => {
+        if (!audio.duration) return;
+        const pct = (audio.currentTime / audio.duration) * 100;
+        fill.style.width = `${pct}%`;
+        bar.setAttribute('aria-valuenow', String(Math.round(pct)));
+        timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+    });
+
+    audio.addEventListener('ended', () => {
+        playBtn.textContent = '▶';
+        playBtn.classList.remove('is-playing');
+    });
+
+    bar.addEventListener('click', (e) => {
+        if (!audio.duration) return;
+        const rect = bar.getBoundingClientRect();
+        audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+    });
+});

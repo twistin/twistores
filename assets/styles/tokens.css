@@ -1,0 +1,62 @@
+@layer tokens {
+  :root {
+    --hw-bg: #F3F3EF;
+    --hw-surface: #FFFFFF;
+    --hw-surface-2: #E9E9E3;
+    --hw-ink: #121418;
+    --hw-muted: #595E68;
+    --hw-line: #DCDCD4;
+    --hw-accent: #FF4D00;
+    --hw-accent-ink: #121418;
+    --hw-accent-text: #B83200;
+    --hw-logo-bg: #0E1217;
+    --hw-green: #00A859;
+    --hw-link: #1D4ED8;
+
+    --sans: 'Archivo', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+    --radius: 3px;
+  }
+
+  :root[data-theme="dark"] {
+    --hw-bg: #0E1217;
+    --hw-surface: #141920;
+    --hw-surface-2: #1B222C;
+    --hw-ink: #F3F3EF;
+    --hw-muted: #9BA1AC;
+    --hw-line: #232A35;
+    --hw-accent: #FF5C1A;
+    --hw-accent-ink: #0E1217;
+    --hw-accent-text: #FF7A45;
+    --hw-link: #FF7A45;
+  }
+
+  body.editorial-site {
+    --ed-paper: var(--hw-bg);
+    --ed-ink: var(--hw-ink);
+    --ed-muted: var(--hw-muted);
+    --ed-line: var(--hw-line);
+    --ed-blue: var(--hw-link);
+    --ed-orange: var(--hw-accent);
+    --ed-acid: #D4FF33;
+
+    --bg: var(--hw-bg);
+    --bg2: var(--hw-surface);
+    --surface: var(--hw-surface);
+    --surface-strong: var(--hw-surface-2);
+    --heading: var(--hw-ink);
+    --text: var(--hw-ink);
+    --text-dim: var(--hw-muted);
+    --border: var(--hw-line);
+    --border-strong: var(--hw-line);
+    --border-hover: var(--hw-accent);
+    --accent: var(--hw-accent);
+    --accent2: var(--hw-link);
+    --signal: var(--hw-accent);
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] body.editorial-site {
+    color-scheme: dark;
+  }
+}
