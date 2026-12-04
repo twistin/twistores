@@ -260,6 +260,7 @@
                   data-point-id="${escapeHtml(entry.id)}"
                   data-image-index="${imageIndex}"
                   data-id="${escapeHtml(entry.id.replace('loc-', ''))}"
+                  aria-label="${escapeHtml(text(entry.title))} (${imageIndex + 1})"
                   aria-pressed="${isActive ? 'true' : 'false'}"
                   style="background-image:url('${escapeHtml(assetUrl(image))}');"
                 ></button>

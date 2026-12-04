@@ -1421,6 +1421,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Social icons + Share menus (links & article share already injected above)
     initShareButtons();
+
+    // Ensure scrollable code blocks are keyboard-focusable (WCAG 2.1.1)
+    document.querySelectorAll('pre').forEach(el => {
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    });
 });
 
 // ── Social Icons SVG ──────────────────────────────────────────────────────────
