@@ -1,0 +1,55 @@
+@layer base {
+  body.editorial-home {
+    background: var(--hw-bg);
+    color: var(--hw-ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  body.editorial-home::before { display: none; }
+
+  .editorial-home a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .editorial-home :is(a, button, audio, pre):focus-visible {
+    outline: 2px solid var(--hw-accent);
+    outline-offset: 3px;
+  }
+
+  .editorial-home .mono {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .editorial-home .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    background: var(--hw-surface);
+    color: var(--hw-ink);
+    border: 2px solid var(--hw-accent);
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 999;
+    box-shadow: none;
+  }
+
+  .editorial-home .skip-link:focus {
+    position: fixed;
+    left: 16px;
+    top: 16px;
+    width: auto;
+    height: auto;
+    overflow: visible;
+  }
+}
