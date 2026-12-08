@@ -7,6 +7,7 @@
 const T = {
     gl: {
         nav_lab: "Laboratorio",
+        nav_ia:  "IA / Aprendizaxe automática",
         // NAV
         nav_home:        "Inicio",
         nav_articles:    "Artigos",
@@ -290,10 +291,39 @@ const T = {
         orcid_type_preprint:    "Preprint / Artigo",
         orcid_type_chapter:     "Capítulo de libro",
         orcid_type_thesis:      "Tese / Investigación",
+
+        // IA / ML
+        label_ia:               "// fast.ai · pytorch · experimentos",
+        title_ia_page:          "IA / Aprendizaxe automática",
+        ia_page_intro:          "Proxectos prácticos de aprendizaxe profunda, audio e visión artificial seguindo os cursos de fast.ai e PyTorch.",
+        ia_filter_all:          "Todos",
+        ia_open_project:        "Abrir ficha →",
+        ia_back_index:          "← Volver a IA / ML",
+        ia_sec_problem:         "Problema",
+        ia_sec_data:            "Datos",
+        ia_sec_approach:        "Enfoque",
+        ia_sec_results:         "Resultados",
+        ia_sec_learned:         "Que aprendín",
+        ia_sec_links:           "Ligazóns",
+        ia_tab_fastai:          "Versión fastai",
+        ia_tab_pytorch:         "Versión PyTorch",
+        ia_link_github:         "Código en GitHub ↗",
+        ia_link_notebook:       "Notebook ↗",
+        ia_link_space:          "Demo en Hugging Face Spaces",
+        ia_esc50_title:         "Clasificador de paisaxes sonoras (ESC-50)",
+        ia_esc50_summary:       "TODO: resumo dunha liña sobre a clasificación de sons ambientais con espectrogramas.",
+        ia_esc50_date:          "Dec 2026",
+        ia_esc50_problem:       "TODO: describir o obxectivo da tarefa de clasificación sobre paisaxes sonoras e por que importa para o arquivo de escoita.",
+        ia_esc50_data:          "TODO: detallar o dataset ESC-50 (2.000 clips de 5 segundos, 50 clases), partición de validación e conversión a espectrogramas Mel.",
+        ia_esc50_fastai_note:   "TODO: documentar o pipeline rápido con fastai (DataBlock, cnn_learner / vision_learner sobre espectrogramas e fine_tune).",
+        ia_esc50_pytorch_note:  "TODO: documentar a reimplementación explícita en PyTorch puro (Dataset, DataLoader, bucle de adestramento e optimizador).",
+        ia_esc50_results:       "Resultados: TODO",
+        ia_esc50_learned:       "TODO: anotar aprendizaxes clave, erros frecuentes do modelo e seguintes pasos."
     },
 
     es: {
         nav_lab: "Laboratorio",
+        nav_ia:  "IA / Machine Learning",
         nav_home:        "Inicio",
         nav_articles:    "Artículos",
         nav_livecoding:  "Live Coding",
@@ -546,10 +576,39 @@ const T = {
         orcid_type_preprint:    "Preprint / Artículo",
         orcid_type_chapter:     "Capítulo de libro",
         orcid_type_thesis:      "Tesis / Investigación",
+
+        // IA / ML
+        label_ia:               "// fast.ai · pytorch · experimentos",
+        title_ia_page:          "IA / Machine Learning",
+        ia_page_intro:          "Proyectos prácticos de aprendizaje profundo, audio y visión artificial siguiendo los cursos de fast.ai y PyTorch.",
+        ia_filter_all:          "Todos",
+        ia_open_project:        "Abrir ficha →",
+        ia_back_index:          "← Volver a IA / ML",
+        ia_sec_problem:         "Problema",
+        ia_sec_data:            "Datos",
+        ia_sec_approach:        "Enfoque",
+        ia_sec_results:         "Resultados",
+        ia_sec_learned:         "Qué aprendí",
+        ia_sec_links:           "Enlaces",
+        ia_tab_fastai:          "Versión fastai",
+        ia_tab_pytorch:         "Versión PyTorch",
+        ia_link_github:         "Código en GitHub ↗",
+        ia_link_notebook:       "Notebook ↗",
+        ia_link_space:          "Demo en Hugging Face Spaces",
+        ia_esc50_title:         "Clasificador de paisajes sonoros (ESC-50)",
+        ia_esc50_summary:       "TODO: resumen de una línea sobre la clasificación de sonidos ambientales con espectrogramas.",
+        ia_esc50_date:          "Dic 2026",
+        ia_esc50_problem:       "TODO: describir el objetivo de la tarea de clasificación sobre paisajes sonoros y su relación con la escucha de campo.",
+        ia_esc50_data:          "TODO: detallar el dataset ESC-50 (2.000 clips de 5 segundos, 50 clases), partición de validación y conversión a espectrogramas Mel.",
+        ia_esc50_fastai_note:   "TODO: documentar el pipeline rápido con fastai (DataBlock, vision_learner sobre espectrogramas y fine_tune).",
+        ia_esc50_pytorch_note:  "TODO: documentar la reimplementación explícita en PyTorch puro (Dataset, DataLoader, bucle de entrenamiento y optimizador).",
+        ia_esc50_results:       "Resultados: TODO",
+        ia_esc50_learned:       "TODO: anotar aprendizajes clave, confusiones habituales del modelo y próximos pasos."
     },
 
     en: {
         nav_lab: "Laboratory",
+        nav_ia:  "AI / Machine Learning",
         nav_home:        "Home",
         nav_articles:    "Articles",
         nav_livecoding:  "Live Coding",
@@ -800,6 +859,34 @@ const T = {
         orcid_type_preprint:    "Preprint / Article",
         orcid_type_chapter:     "Book Chapter",
         orcid_type_thesis:      "Thesis / Research",
+
+        // IA / ML
+        label_ia:               "// fast.ai · pytorch · experiments",
+        title_ia_page:          "AI / Machine Learning",
+        ia_page_intro:          "Hands-on deep learning projects across audio and computer vision while following the fast.ai and PyTorch courses.",
+        ia_filter_all:          "All",
+        ia_open_project:        "Open project →",
+        ia_back_index:          "← Back to AI / ML",
+        ia_sec_problem:         "Problem",
+        ia_sec_data:            "Data",
+        ia_sec_approach:        "Approach",
+        ia_sec_results:         "Results",
+        ia_sec_learned:         "What I learned",
+        ia_sec_links:           "Links",
+        ia_tab_fastai:          "fastai version",
+        ia_tab_pytorch:         "PyTorch version",
+        ia_link_github:         "GitHub code ↗",
+        ia_link_notebook:       "Notebook ↗",
+        ia_link_space:          "Hugging Face Spaces demo",
+        ia_esc50_title:         "Soundscape classifier (ESC-50)",
+        ia_esc50_summary:       "TODO: one-line summary on environmental sound classification with spectrograms.",
+        ia_esc50_date:          "Dec 2026",
+        ia_esc50_problem:       "TODO: describe the soundscape classification goal and how it connects to field listening.",
+        ia_esc50_data:          "TODO: detail the ESC-50 dataset (2,000 5-second clips, 50 classes), validation split and Mel spectrogram conversion.",
+        ia_esc50_fastai_note:   "TODO: document the fastai baseline pipeline (DataBlock, vision_learner on spectrograms and fine_tune).",
+        ia_esc50_pytorch_note:  "TODO: document the explicit pure PyTorch reimplementation (Dataset, DataLoader, training loop and optimizer).",
+        ia_esc50_results:       "Results: TODO",
+        ia_esc50_learned:       "TODO: note key takeaways, common model confusions and next steps."
     }
 };
 
@@ -840,6 +927,24 @@ const PAGE_META = {
         title: 'Artículos sobre música, sociología y tecnología | TWISTORES',
         description: 'Archivo de artículos y ensayos sobre música, sociología, escenas locales y tecnología sonora.',
         image: '/assets/img/escenas-locales-banner.png'
+    },
+    'pages/ia-ml.html': {
+        kind: 'collection',
+        sourceLang: 'es',
+        title: 'IA / Machine Learning — Proyectos fast.ai y PyTorch | TWISTORES',
+        description: 'Proyectos prácticos de aprendizaje profundo en audio y visión artificial siguiendo los cursos de fast.ai y PyTorch.',
+        image: '/assets/img/logo-twistores.jpg'
+    },
+    'pages/ia-esc50-paisajes-sonoros.html': {
+        kind: 'article',
+        sourceLang: 'es',
+        published: '2026-12-08',
+        author: 'Silvino Díaz Carreras',
+        category: 'IA / Machine Learning',
+        topics: ['audio', 'PyTorch', 'fastai', 'ESC-50'],
+        title: 'Clasificador de paisajes sonoros (ESC-50) | TWISTORES',
+        description: 'Proyecto de clasificación de sonidos ambientales con espectrogramas usando fastai y PyTorch.',
+        image: '/assets/img/logo-twistores.jpg'
     },
     'pages/about.html': {
         kind: 'profile',
@@ -1283,9 +1388,10 @@ function applyLang(lang, options = {}) {
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
-        if (!dict[key]) return;
+        const value = dict[key] ?? T.es?.[key];
+        if (!value) return;
         // Preserve newlines as <br>
-        el.innerHTML = dict[key].replace(/\n/g, '<br>');
+        el.innerHTML = value.replace(/\n/g, '<br>');
     });
 
     // Update lang button active state
