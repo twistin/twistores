@@ -260,3 +260,28 @@ body.editorial-site .registry-manuscript .registry-surface::before { display:non
 body.editorial-site .spectra-manuscript :is(.card,.panel) { box-shadow:none; border-radius:6px; }
 body.editorial-site .granular-cover { background:#0E1217; color:#F3F3EF; border-radius:6px; box-shadow:none; }
 body.editorial-site .granular-cover :is(h1,h2,h3,p,.cover-title) { color:#F3F3EF; }
+/* IA / Machine Learning section */
+body.editorial-site .ml-projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:20px; }
+body.editorial-site .ml-project-card { background:var(--surface); border:1px solid var(--ed-line); border-radius:6px; overflow:hidden; display:flex; flex-direction:column; transition:border-color .15s ease; }
+body.editorial-site .ml-project-card:hover { border-color:var(--ed-ink); }
+body.editorial-site .ml-project-media { width:100%; aspect-ratio:16 / 9; overflow:hidden; background:#0E1217; border-bottom:1px solid var(--ed-line); }
+body.editorial-site .ml-project-media img { width:100%; height:100%; object-fit:cover; display:block; }
+body.editorial-site .ml-project-body { padding:22px 24px; display:flex; flex-direction:column; gap:12px; flex:1; }
+body.editorial-site .ml-project-meta { font:500 11px/1.5 var(--mono); color:var(--ed-muted); text-transform:uppercase; letter-spacing:.06em; }
+body.editorial-site .ml-project-card h2 { font-size:21px; line-height:1.25; margin:0; }
+body.editorial-site .ml-project-summary { font-size:15px; line-height:1.6; color:var(--ed-muted); margin:0; }
+body.editorial-site .ml-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:4px; }
+body.editorial-site .ml-tag { font:500 11px/1 var(--mono); padding:5px 9px; border:1px solid var(--ed-line); border-radius:3px; color:var(--ed-muted); background:var(--ed-paper); }
+body.editorial-site .ml-project-foot { padding-top:12px; border-top:1px solid var(--ed-line); display:flex; justify-content:space-between; align-items:center; }
+body.editorial-site .ml-links-bar { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 32px; }
+body.editorial-site .ml-approach-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:20px; }
+body.editorial-site .ml-approach-card { background:var(--surface); border:1px solid var(--ed-line); border-radius:6px; padding:20px 22px; min-width:0; }
+body.editorial-site .ml-approach-card h3 { font:600 13px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.06em; color:var(--ed-blue); margin:0 0 12px; }
+body.editorial-site .ml-audio-block { background:var(--surface); border:1px solid var(--ed-line); border-radius:6px; padding:16px 20px; margin:20px 0; }
+body.editorial-site .ml-audio-block audio { width:100%; margin-top:10px; }
+body.editorial-site .hf-space-wrap { position:relative; width:100%; aspect-ratio:16 / 10; min-height:380px; border:1px solid var(--ed-line); border-radius:6px; overflow:hidden; background:var(--surface); margin:24px 0; }
+body.editorial-site .hf-space-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+@media(max-width:768px) {
+ body.editorial-site .ml-projects-grid,body.editorial-site .ml-approach-grid { grid-template-columns:minmax(0,1fr); }
+ body.editorial-site .hf-space-wrap { aspect-ratio:4 / 5; min-height:420px; }
+}
