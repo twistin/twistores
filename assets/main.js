@@ -936,7 +936,7 @@ const PAGE_META = {
         image: '/assets/img/logo-twistores.jpg'
     },
     'pages/ia-esc50-paisajes-sonoros.html': {
-        kind: 'article',
+        kind: 'project',
         sourceLang: 'es',
         published: '2026-12-08',
         author: 'Silvino Díaz Carreras',
