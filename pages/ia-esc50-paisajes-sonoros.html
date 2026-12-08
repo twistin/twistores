@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clasificador de paisajes sonoros (ESC-50) — TWISTORES</title>
-    <meta name="description" content="Proyecto de clasificación de sonidos ambientales sobre el dataset ESC-50 usando fastai y PyTorch.">
+    <title>Clasificador de paisaje sonoro: biofonía, antropofonía y geofonía — TWISTORES</title>
+    <meta name="description" content="Clasificación de espectrogramas Mel en biofonía, antropofonía y geofonía sobre ESC-50 con fastai y validación por folds.">
     <meta name="author" content="Silvino Díaz Carreras">
     <meta name="robots" content="index,follow">
     <meta name="theme-color" content="#F3F3EF">
@@ -12,10 +12,10 @@
     <link rel="canonical" href="https://twistores.vercel.app/pages/ia-esc50-paisajes-sonoros.html">
     <meta property="og:site_name" content="TWISTORES">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Clasificador de paisajes sonoros (ESC-50) — TWISTORES">
-    <meta property="og:description" content="Proyecto de clasificación de sonidos ambientales sobre el dataset ESC-50 usando fastai y PyTorch.">
+    <meta property="og:title" content="Clasificador de paisaje sonoro: biofonía, antropofonía y geofonía — TWISTORES">
+    <meta property="og:description" content="Clasificación de espectrogramas Mel en biofonía, antropofonía y geofonía sobre ESC-50 con fastai y validación por folds.">
     <meta property="og:url" content="https://twistores.vercel.app/pages/ia-esc50-paisajes-sonoros.html">
-    <meta property="og:image" content="https://twistores.vercel.app/assets/img/logo-twistores.jpg">
+    <meta property="og:image" content="https://twistores.vercel.app/assets/img/castro/1.jpg">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../assets/editorial-system.css">
 </head>
@@ -51,37 +51,28 @@
         <article class="article-shell article-content">
             <div class="page-header fade-in">
                 <p><a class="btn btn-ghost" href="ia-ml.html" data-i18n="ia_back_index">← Volver a IA / ML</a></p>
-                <p class="section-label">// audio · PyTorch · fastai</p>
-                <h1 data-i18n="ia_esc50_title">Clasificador de paisajes sonoros (ESC-50)</h1>
+                <p class="section-label">// audio · ESC-50 · fastai · PyTorch</p>
+                <h1 data-i18n="ia_esc50_title">Clasificador de paisaje sonoro: biofonía, antropofonía y geofonía</h1>
                 <div class="article-meta">
                     <span data-i18n="ia_esc50_date">Dic 2026</span>
-                    <span>· ESC-50</span>
+                    <span>· ESC-50 (1.080 clips · 27 clases)</span>
                 </div>
-                <p class="page-intro" data-i18n="ia_esc50_summary">TODO: resumen de una línea sobre la clasificación de sonidos ambientales con espectrogramas.</p>
+                <p class="page-intro" data-i18n="ia_esc50_summary">Clasificación de espectrogramas Mel en tres categorías de ecología acústica (ESC-50) con fastai y validación por folds.</p>
             </div>
 
             <section class="article-section">
                 <h2 data-i18n="ia_sec_problem">Problema</h2>
-                <p data-i18n="ia_esc50_problem">TODO: describir el objetivo de la tarea de clasificación sobre paisajes sonoros y su relación con la escucha de campo.</p>
+                <p data-i18n="ia_esc50_problem">¿Puede una red neuronal escuchar un paisaje sonoro y distinguir quién lo produce? Puede ser la vida animal (biofonía), la actividad humana (antropofonía) o los fenómenos físicos, como la lluvia, el viento o el mar (geofonía). Son las tres categorías de la ecología acústica de Bernie Krause. Las he usado para clasificar fragmentos de 5 segundos y también para analizar grabaciones de campo largas, ventana a ventana.</p>
 
-                <!-- Bloque de ejemplo con soporte de audio -->
                 <div class="ml-audio-block">
-                    <p class="section-label">// muestra de audio de referencia (TODO: sustituir por clip ESC-50)</p>
+                    <p class="section-label">// muestra de campo · O Castro de Vigo (referencia acústica)</p>
                     <audio controls preload="none" src="../assets/audio/castro/1.mp3" aria-label="Muestra de audio de paisaje sonoro"></audio>
                 </div>
             </section>
 
             <section class="article-section">
                 <h2 data-i18n="ia_sec_data">Datos</h2>
-                <p data-i18n="ia_esc50_data">TODO: detallar el dataset ESC-50 (2.000 clips de 5 segundos, 50 clases), partición de validación y conversión a espectrogramas Mel.</p>
-
-                <!-- Ejemplo opcional de figura (gráfica o matriz de confusión) -->
-                <!--
-                <figure class="article-figure">
-                    <img src="../assets/img/ia-ml/esc50-confusion-matrix.png" alt="Matriz de confusión ESC-50" loading="lazy">
-                    <figcaption>TODO: descripción de la matriz de confusión o espectrograma.</figcaption>
-                </figure>
-                -->
+                <p data-i18n="ia_esc50_data">He usado <strong>ESC-50</strong>, un conjunto de 2.000 clips ambientales de 5 segundos repartidos en 50 clases. He elegido 27 clases que encajan sin ambigüedad en una de las tres categorías, en total 1.080 clips: 400 de biofonía, 400 de antropofonía y 280 de geofonía. Cada clip se convierte en un espectrograma Mel de 224 × 224 píxeles. Así el sonido pasa a ser una imagen, con la frecuencia en el eje vertical y el tiempo en el horizontal.</p>
             </section>
 
             <section class="article-section">
@@ -89,52 +80,73 @@
                 <div class="ml-approach-grid">
                     <div class="ml-approach-card">
                         <h3 data-i18n="ia_tab_fastai">Versión fastai</h3>
-                        <p data-i18n="ia_esc50_fastai_note">TODO: documentar el pipeline rápido con fastai (DataBlock, vision_learner sobre espectrogramas y fine_tune).</p>
-                        <pre><code># TODO: pegar snippet real de fastai
-dls = DataBlock(...).dataloaders(path)
-learn = vision_learner(dls, resnet34, metrics=accuracy)
-learn.fine_tune(5)</code></pre>
+                        <p data-i18n="ia_esc50_fastai_note">Un <code>DataBlock</code> de imágenes y ajuste fino (<em>fine-tuning</em>) de una ResNet preentrenada en ImageNet (<code>resnet18</code> y <code>resnet34</code>). No he usado aumentación de datos geométrica, porque voltear un espectrograma intercambiaría graves y agudos, algo que no tiene sentido físico. Validación cruzada con los 5 <em>folds</em> oficiales de ESC-50.</p>
                     </div>
                     <div class="ml-approach-card">
                         <h3 data-i18n="ia_tab_pytorch">Versión PyTorch</h3>
-                        <p data-i18n="ia_esc50_pytorch_note">TODO: documentar la reimplementación explícita en PyTorch puro (Dataset, DataLoader, bucle de entrenamiento y optimizador).</p>
-                        <pre><code># TODO: pegar snippet real en PyTorch puro
-for xb, yb in train_dl:
-    loss = loss_fn(model(xb), yb)
-    loss.backward()
-    opt.step(); opt.zero_grad()</code></pre>
+                        <p data-i18n="ia_esc50_pytorch_note">Versión en PyTorch puro: próximamente.</p>
                     </div>
                 </div>
             </section>
 
             <section class="article-section">
                 <h2 data-i18n="ia_sec_results">Resultados</h2>
-                <p data-i18n="ia_esc50_results">Resultados: TODO</p>
+                <p data-i18n="ia_esc50_results_p1">Mi primera cifra fue un <strong>86,6 %</strong> de precisión. Pero había separado entrenamiento y validación al azar, y en ESC-50 muchos clips son tomas distintas de la misma grabación original (506 de mis 1.080). Con una división aleatoria, el modelo puede «reconocer» en validación una grabación que ya ha oído en el entrenamiento. Es una <strong>fuga de datos</strong>. La solución fue usar los 5 <em>folds</em> oficiales del dataset, que mantienen juntas las tomas de cada grabación:</p>
 
-                <!-- Demo opcional de Hugging Face Spaces (sustituye la URL y descomenta cuando esté desplegado)
-                <h3 data-i18n="ia_link_space">Demo en Hugging Face Spaces</h3>
-                <div class="hf-space-wrap">
-                    <iframe
-                        src="https://TU-USUARIO-TU-SPACE.hf.space"
-                        title="Demo interactiva en Hugging Face Spaces"
-                        loading="lazy"
-                        allow="microphone"
-                    ></iframe>
+                <div class="table-wrap" style="overflow:auto; margin:20px 0;">
+                    <table style="width:100%; border-collapse:collapse; font-size:0.95rem;">
+                        <thead>
+                            <tr style="border-bottom:2px solid var(--ed-line); text-align:left;">
+                                <th style="padding:10px 12px;">Modelo</th>
+                                <th style="padding:10px 12px;">División</th>
+                                <th style="padding:10px 12px; font-variant-numeric:tabular-nums;">Precisión</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom:1px solid var(--ed-line);">
+                                <td style="padding:10px 12px;"><code>resnet18</code>, 4 épocas</td>
+                                <td style="padding:10px 12px;">aleatoria (con fuga)</td>
+                                <td style="padding:10px 12px; font-variant-numeric:tabular-nums;">86,6 %</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid var(--ed-line);">
+                                <td style="padding:10px 12px;"><code>resnet18</code>, 4 épocas</td>
+                                <td style="padding:10px 12px;">5 <em>folds</em> oficiales</td>
+                                <td style="padding:10px 12px; font-variant-numeric:tabular-nums;">entre 85 % y 86,6 %</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid var(--ed-line);">
+                                <td style="padding:10px 12px;"><code>resnet34</code>, 8 épocas</td>
+                                <td style="padding:10px 12px;">aleatoria (con fuga)</td>
+                                <td style="padding:10px 12px; font-variant-numeric:tabular-nums;">93,1 %</td>
+                            </tr>
+                            <tr style="border-bottom:1px solid var(--ed-line);">
+                                <td style="padding:10px 12px;"><code>resnet34</code>, 8 épocas</td>
+                                <td style="padding:10px 12px;"><em>fold</em> 5 oficial</td>
+                                <td style="padding:10px 12px; font-variant-numeric:tabular-nums;">88,4 %</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                -->
+
+                <p data-i18n="ia_esc50_results_p2">Con el modelo pequeño y pocas épocas, la fuga apenas cambiaba la cifra (unos 2 puntos), aunque sí la confianza del modelo: la pérdida de validación subía de 0,38 a 0,46. Con un modelo mayor y más épocas, la fuga inflaba la precisión unos <strong>5 puntos</strong>. Cuanto más capacidad tiene la red, mejor memoriza las grabaciones, y más engaña una validación mal hecha. La cifra honesta de mi mejor modelo está <strong>en torno al 88 %</strong> (media de los 5 <em>folds</em> con resnet34: pendiente).</p>
             </section>
 
             <section class="article-section">
                 <h2 data-i18n="ia_sec_learned">Qué aprendí</h2>
-                <p data-i18n="ia_esc50_learned">TODO: anotar aprendizajes clave, confusiones habituales del modelo y próximos pasos.</p>
+                <ul>
+                    <li data-i18n="ia_esc50_learned_1">Que un número alto no significa nada si la validación no se parece al uso real. La pregunta correcta no es «¿cuánto acierta?», sino «¿cuánto acierta con grabaciones que nunca ha oído?».</li>
+                    <li data-i18n="ia_esc50_learned_2">Que la forma de dividir los datos depende de cómo se crearon. En audio, los fragmentos de una misma grabación comparten sala, micrófono y fuente, y el modelo aprende a reconocerlos.</li>
+                    <li data-i18n="ia_esc50_learned_3">Que la fuga no siempre se ve en la precisión. A veces aparece primero en la pérdida de validación, y crece con la capacidad del modelo y el número de épocas.</li>
+                    <li data-i18n="ia_esc50_learned_4">Que elegir la «mejor época» mirando la validación también es una forma sutil de hacer trampa.</li>
+                    <li data-i18n="ia_esc50_learned_5">Que con 216 clips de validación, una diferencia de 1 o 2 puntos entra dentro del ruido. Para dar una cifra hace falta validación cruzada.</li>
+                </ul>
             </section>
 
             <section class="article-section">
                 <h2 data-i18n="ia_sec_links">Enlaces</h2>
                 <div class="ml-links-bar">
-                    <!-- Sustituye href="#TODO" por los enlaces reales cuando los publiques -->
-                    <a class="btn btn-ghost" href="#TODO-github" data-i18n="ia_link_github">Código en GitHub ↗</a>
-                    <a class="btn btn-ghost" href="#TODO-notebook" data-i18n="ia_link_notebook">Notebook ↗</a>
+                    <a class="btn btn-ghost" href="https://github.com/karolpiczak/ESC-50" target="_blank" rel="noopener">Dataset ESC-50 ↗</a>
+                    <a class="btn btn-ghost" href="https://course.fast.ai" target="_blank" rel="noopener">Curso fast.ai ↗</a>
+                    <a class="btn btn-ghost" href="#TODO-colab">Cuaderno en Colab (pendiente)</a>
                 </div>
             </section>
         </article>
