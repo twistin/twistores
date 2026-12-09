@@ -13,7 +13,7 @@
       fieldTags: 'Tags',
       fieldNotes: 'Notas',
       emptyArchive: 'Todavía no hay soundscapes publicados.',
-      emptyHome: 'Todavía no hay soundscapes publicados todavía.',
+      emptyHome: 'Todavía no hay soundscapes publicados.',
       viewSession: 'Ver salida completa →',
       viewSelection: 'Abrir selección publicada →',
       remoteLabel: 'feed remoto',
@@ -138,10 +138,24 @@
     return [...sessions].sort((left, right) => new Date(right.publishedAt).getTime() - new Date(left.publishedAt).getTime());
   }
 
+  function safeRemoteUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') {
+      return '';
+    }
+    try {
+      const parsed = new URL(rawUrl, window.location.origin);
+      return parsed.protocol === 'https:' ? parsed.href : '';
+    } catch {
+      return '';
+    }
+  }
+
   function getFeedOrigin() {
     const meta = document.querySelector('meta[name="twistores-soundscapes-feed-origin"]')?.getAttribute('content') || '';
     const configValue = (window.SITE_CONFIG && window.SITE_CONFIG.soundscapesFeedOrigin) || '';
-    return (meta || configValue || '').replace(/\/+$/, '');
+    const raw = (meta || configValue || '').replace(/\/+$/, '');
+    const safe = safeRemoteUrl(raw);
+    return safe ? safe.replace(/\/+$/, '') : '';
   }
 
   async function loadRemoteSelections() {
@@ -342,21 +356,25 @@
     }
 
     const remoteHtml = visibleItems
-      .map((item) => `
+      .map((item) => {
+        const safeImg = safeRemoteUrl(item.imageUrl);
+        const safeAudio = safeRemoteUrl(item.audioUrl);
+        return `
         <article class="soundscape-card fade-in visible" style="position:relative;">
           <div class="card-featured-badge" style="position:absolute;top:12px;left:12px;z-index:2;">${escapeHtml(t('remoteLabel'))}</div>
-          <img class="soundscape-img" src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.point)}" loading="lazy">
+          ${safeImg ? `<img class="soundscape-img" src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.point)}" loading="lazy" referrerpolicy="no-referrer">` : ''}
           <div class="soundscape-body">
             <p class="soundscape-date">${escapeHtml(formatDate(item.pointCapturedAt || item.publishedAt))} · ${escapeHtml(item.project || item.session || '')}</p>
             <h3 class="soundscape-title">${escapeHtml(item.point)}</h3>
             <p class="soundscape-desc">${escapeHtml(item.caption || item.notes || t('noNotes'))}</p>
-            ${item.audioUrl ? `<audio class="soundscape-audio" controls preload="none" src="${escapeHtml(item.audioUrl)}"></audio>` : ''}
+            ${safeAudio ? `<audio class="soundscape-audio" controls preload="none" src="${escapeHtml(safeAudio)}"></audio>` : ''}
             <div class="card-footer">
               <a class="card-link" href="${escapeHtml(getSelectionHref(item.id))}">${escapeHtml(t('viewSelection'))}</a>
             </div>
           </div>
         </article>
-      `)
+      `;
+      })
       .join('');
 
     const staticHtml = staticSessions.length > 0 ? buildStaticHomeCards(staticSessions) : '';
@@ -388,15 +406,15 @@
         const summaryText = item.caption || item.notes || t('noNotes');
         const locationText = item.session || item.project || item.point;
 
+        const safeImg = safeRemoteUrl(item.imageUrl);
+        const safeAudio = safeRemoteUrl(item.audioUrl);
+
         return `
           <article class="soundscape-full soundscape-full--remote fade-in visible" id="selection-${escapeHtml(item.id)}">
             <div class="soundscape-gallery soundscape-gallery--remote">
-              <div
-                class="photo-main"
-                role="img"
-                aria-label="${escapeHtml(item.point)}"
-                style="background-image:url('${escapeHtml(item.imageUrl)}'); color: transparent;"
-              ></div>
+              ${safeImg
+                ? `<img class="photo-main" src="${escapeHtml(safeImg)}" alt="${escapeHtml(item.point)}" loading="lazy" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block;">`
+                : `<div class="photo-main" role="img" aria-label="${escapeHtml(item.point)}"></div>`}
             </div>
             <div class="soundscape-info">
               <div class="soundscape-remote-badge">${escapeHtml(t('remoteLabel'))}</div>
@@ -416,7 +434,7 @@
               ${tags.length ? `<div class="soundscape-remote-tags">${tags.map((tag) => `<span class="soundscape-remote-tag">${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
               ${hasDistinctNotes(item) ? `<div class="soundscape-remote-notes"><strong>${escapeHtml(t('fieldNotes'))}</strong><p>${escapeHtml(item.notes)}</p></div>` : ''}
               <div class="audio-player-full soundscape-player-shell">
-                ${item.audioUrl ? `<audio class="soundscape-audio-embed" controls preload="none" src="${escapeHtml(item.audioUrl)}"></audio>` : ''}
+                ${safeAudio ? `<audio class="soundscape-audio-embed" controls preload="none" src="${escapeHtml(safeAudio)}"></audio>` : ''}
               </div>
             </div>
           </article>

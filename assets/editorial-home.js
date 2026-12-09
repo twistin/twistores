@@ -118,4 +118,22 @@ document.addEventListener('DOMContentLoaded', () => {
         const rect = bar.getBoundingClientRect();
         audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
     });
+
+    bar.addEventListener('keydown', (e) => {
+        if (!audio.duration) return;
+        const step = Math.max(5, audio.duration * 0.05);
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            audio.currentTime = Math.min(audio.duration, audio.currentTime + step);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            audio.currentTime = Math.max(0, audio.currentTime - step);
+        } else if (e.key === 'Home') {
+            e.preventDefault();
+            audio.currentTime = 0;
+        } else if (e.key === 'End') {
+            e.preventDefault();
+            audio.currentTime = audio.duration;
+        }
+    });
 });
