@@ -27,9 +27,12 @@ jobs:
       - name: Security audit (devDependencies)
         run: npm audit --audit-level=high
 
+      - name: Build Eleventy site & search index
+        run: npm run build
+
       - name: Run UI & WCAG AA audit
         run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 >/dev/null 2>&1 &
+          python3 -m http.server 4173 --directory _site --bind 127.0.0.1 >/dev/null 2>&1 &
           SERVER_PID=$!
           sleep 1
           node scripts/verify-ui.mjs http://127.0.0.1:4173 \

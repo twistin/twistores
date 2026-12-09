@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+activeNav: ia
+ogType: article
+---
+    <main class="container">
+        <article class="article-shell article-content">
+            <div class="page-header fade-in">
+                <p><a class="btn btn-ghost" href="/pages/ia-ml.html" data-i18n="ia_back_index">← Volver a IA / ML</a></p>
+                {% if kicker %}<p class="section-label">{{ kicker }}</p>{% endif %}
+                <h1{% if titleI18n %} data-i18n="{{ titleI18n }}"{% endif %}>{{ heading or title }}</h1>
+                <div class="article-meta">
+                    <span{% if dateI18n %} data-i18n="{{ dateI18n }}"{% endif %}>{{ dateLabel }}</span>
+                    {% if datasetMeta %}<span>· {{ datasetMeta }}</span>{% endif %}
+                </div>
+                <p class="page-intro"{% if summaryI18n %} data-i18n="{{ summaryI18n }}"{% endif %}>{{ summary or description }}</p>
+            </div>
+
+            {{ content | safe }}
+        </article>
+    </main>

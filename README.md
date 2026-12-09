@@ -2,18 +2,17 @@
 
 Web personal de Silvino Díaz Carreras (Vigo): artículos, live coding, soundscapes, laboratorio de SuperCollider, proyectos de IA / Machine Learning y perfil académico. Desplegada como sitio estático en Vercel.
 
-## Desarrollo y verificación local
+## Desarrollo y verificación local (Eleventy 3)
 
 ```bash
-python3 -m http.server 4173
-# Abrir http://localhost:4173/
+npm run dev
+# Compila y sirve con recarga en vivo en http://localhost:4173/
 ```
 
-Regenerar feed RSS (`/feed.xml`) e índice de búsqueda estático (`assets/search-index.json`) tras añadir nuevas publicaciones:
+Compilación de producción en `_site/` (HTML + RSS `/feed.xml` + índice de búsqueda `assets/search-index.json`):
 
 ```bash
 npm run build
-# Equivalente a: npm run feed && npm run search
 ```
 
 Auditoría de UI, consola, enlaces y accesibilidad (Playwright + `axe-core`, también ejecutada automáticamente en `.github/workflows/ci.yml`):
@@ -25,18 +24,17 @@ CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
 
 ---
 
-## Añadir un nuevo proyecto en «IA / Machine Learning» (< 5 min)
+## Añadir un nuevo proyecto en «IA / Machine Learning» (< 3 min con Eleventy)
 
-### 1. Crear la página de detalle
-Duplica `pages/ia-esc50-paisajes-sonoros.html` con un nombre nuevo, por ejemplo:
+### 1. Crear la ficha en `src/pages/`
+Duplica `src/pages/ia-esc50-paisajes-sonoros.njk` con un nombre nuevo (por ejemplo `src/pages/ia-mi-proyecto.njk`) y actualiza el frontmatter YAML (`permalink`, `dateISO`, `title`, `heading`, `description`, `summary`, `cardImage`, `filterTags`, `displayTags`).
 
-```bash
-cp pages/ia-esc50-paisajes-sonoros.html pages/ia-mi-proyecto.html
-```
+Con `tags: mlProject` en el frontmatter, **la tarjeta se añade automáticamente al índice** `/pages/ia-ml.html` al ejecutar `npm run build` (no hace falta editar `ia-ml.njk`).
 
-Actualiza en el `<head>`:
-- `<title>`, `<meta name="description">`, `<link rel="canonical">` y etiquetas `og:*`.
+### 2. Añadir a portada y RSS (`src/_data/entries.json`)
+Si quieres que aparezca en **Últimas entradas** de la portada y en `/feed.xml`, añade una entrada arriba del todo en `src/_data/entries.json` con `"home": true`.
 
+### 3. Mantener la estructura de secciones y traducciones
 Mantén la estructura fija de secciones:
 1. **Problema**
 2. **Datos**

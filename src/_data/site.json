@@ -1,0 +1,19 @@
+{
+  "name": "TWISTORES",
+  "origin": "https://twistores.vercel.app",
+  "author": "Silvino Díaz Carreras",
+  "description": "Música, investigación, live coding, soundscapes y proyectos de IA / Machine Learning desde Vigo.",
+  "year": "2026",
+  "orcid": "https://orcid.org/0009-0007-4511-1678",
+  "scholar": "https://scholar.google.es/citations?user=n0lxaGMAAAAJ&hl=es",
+  "researchgate": "https://www.researchgate.net/profile/Silvino-Diaz-Carreras",
+  "nav": [
+    { "id": "home", "href": "/", "i18n": "nav_home", "label": "Inicio", "hideOnHome": true },
+    { "id": "articles", "href": "/pages/articulos.html", "i18n": "nav_articles", "label": "Artículos" },
+    { "id": "livecoding", "href": "/pages/eventos.html", "i18n": "nav_livecoding", "label": "Live Coding" },
+    { "id": "soundscapes", "href": "/pages/soundscapes.html", "i18n": "nav_soundscapes", "label": "Soundscapes" },
+    { "id": "lab", "href": "/pages/laboratorio-sintesis-sc.html", "i18n": "nav_lab", "homeI18n": "ed_nav_lab", "label": "Laboratorio" },
+    { "id": "ia", "href": "/pages/ia-ml.html", "i18n": "nav_ia", "label": "IA / Machine Learning" },
+    { "id": "about", "href": "/pages/about.html", "i18n": "nav_about", "label": "Acerca de" }
+  ]
+}

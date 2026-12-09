@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="{{ lang or 'es' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    <meta name="author" content="{{ site.author }}">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#F3F3EF">
+    <link rel="icon" href="/assets/img/favicon.png" type="image/png">
+    <link rel="canonical" href="{{ site.origin }}{{ canonicalPath or page.url }}">
+    <link rel="alternate" type="application/rss+xml" title="TWISTORES — RSS" href="/feed.xml">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta property="og:type" content="{{ ogType or 'website' }}">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ site.origin }}{{ canonicalPath or page.url }}">
+    <meta property="og:image" content="{{ ogImage or (site.origin + '/assets/img/logo-twistores.jpg') }}">
+    {% if ogImageWidth %}<meta property="og:image:width" content="{{ ogImageWidth }}">{% endif %}
+    {% if ogImageHeight %}<meta property="og:image:height" content="{{ ogImageHeight }}">{% endif %}
+    {% if ogImageAlt %}<meta property="og:image:alt" content="{{ ogImageAlt }}">{% endif %}
+    {% if twitterCard %}<meta name="twitter:card" content="{{ twitterCard }}">
+    <meta name="twitter:title" content="{{ title }}">
+    <meta name="twitter:description" content="{{ description }}">
+    <meta name="twitter:image" content="{{ ogImage or (site.origin + '/assets/img/logo-twistores.jpg') }}">
+    {% if ogImageAlt %}<meta name="twitter:image:alt" content="{{ ogImageAlt }}">{% endif %}{% endif %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+    <script src="/assets/theme-init.js"></script>
+    {% if isHome %}
+    <link rel="stylesheet" href="/assets/styles/index.css">
+    {% else %}
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/assets/editorial-system.css">
+    {% endif %}
+</head>
+<body class="{{ bodyClass or 'editorial-site' }}">
+    {% include "partials/header.njk" %}
+
+    {{ content | safe }}
+
+    {% include "partials/footer.njk" %}
+
+    <script src="/assets/main.js"></script>
+    {% if extraScript %}<script src="{{ extraScript }}"></script>{% endif %}
+    {% if inlineScript %}<script>{{ inlineScript | safe }}</script>{% endif %}
+</body>
+</html>

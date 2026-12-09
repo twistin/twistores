@@ -3,6 +3,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
+const BASE_DIR = process.argv[2] || '.';
 const IGNORE = new Set(['index.html']);
 
 function decodeEntities(str) {
@@ -41,12 +42,12 @@ function inferCategory(relPath) {
 }
 
 async function collectHtmlFiles() {
-  const rootEntries = await readdir('.');
+  const rootEntries = await readdir(BASE_DIR);
   const rootHtml = rootEntries
     .filter((f) => f.endsWith('.html') && !IGNORE.has(f))
     .map((f) => f);
 
-  const pageEntries = await readdir('pages');
+  const pageEntries = await readdir(path.join(BASE_DIR, 'pages'));
   const pageHtml = pageEntries
     .filter((f) => f.endsWith('.html'))
     .map((f) => path.posix.join('pages', f));
@@ -58,7 +59,7 @@ const files = await collectHtmlFiles();
 const index = [];
 
 for (const relPath of files) {
-  const html = await readFile(relPath, 'utf-8');
+  const html = await readFile(path.join(BASE_DIR, relPath), 'utf-8');
   const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
   const descMatch = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i)
     || html.match(/<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i);
@@ -87,5 +88,6 @@ for (const relPath of files) {
   });
 }
 
-await writeFile('assets/search-index.json', JSON.stringify(index), 'utf-8');
-console.log(`Generated assets/search-index.json with ${index.length} pages`);
+const outPath = path.join(BASE_DIR, 'assets/search-index.json');
+await writeFile(outPath, JSON.stringify(index), 'utf-8');
+console.log(`Generated ${outPath} with ${index.length} pages`);

@@ -1,0 +1,59 @@
+---
+layout: layouts/base.njk
+permalink: /pages/ia-ml.html
+activeNav: ia
+title: "IA / Machine Learning — Proyectos fast.ai y PyTorch | TWISTORES"
+description: "Proyectos prácticos de aprendizaje profundo en audio y visión artificial siguiendo los cursos de fast.ai y PyTorch."
+inlineScript: |
+  document.querySelectorAll('.filter-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('#ml-projects .ml-project-card').forEach(card => {
+        const tags = (card.dataset.tags || '').split(/\s+/);
+        card.hidden = !(filter === 'all' || tags.includes(filter));
+      });
+    });
+  });
+---
+    <main class="container">
+        <div class="page-header fade-in">
+            <p class="section-label" data-i18n="label_ia">// fast.ai · pytorch · experimentos</p>
+            <h1 data-i18n="title_ia_page">IA / Machine Learning</h1>
+            <p class="page-intro" data-i18n="ia_page_intro">Proyectos prácticos de aprendizaje profundo, audio y visión artificial siguiendo los cursos de fast.ai y PyTorch.</p>
+        </div>
+
+        <div class="filter-tabs fade-in" role="group" aria-label="Filtrar proyectos por etiqueta">
+            <button class="filter-tab active" type="button" data-filter="all" data-i18n="ia_filter_all">Todos</button>
+            <button class="filter-tab" type="button" data-filter="audio">audio</button>
+            <button class="filter-tab" type="button" data-filter="vision">visión</button>
+            <button class="filter-tab" type="button" data-filter="pytorch">PyTorch</button>
+            <button class="filter-tab" type="button" data-filter="fastai">fastai</button>
+        </div>
+
+        <section class="ml-projects-grid" id="ml-projects" aria-label="Lista de proyectos">
+            {% for project in collections.mlProjects %}
+            <article class="ml-project-card" data-tags="{{ project.data.filterTags }}">
+                {% if project.data.cardImage %}
+                <div class="ml-project-media">
+                    <img src="{{ project.data.cardImage }}" alt="{{ project.data.cardImageAlt or project.data.heading }}" loading="lazy">
+                </div>
+                {% endif %}
+                <div class="ml-project-body">
+                    <div class="ml-project-meta"{% if project.data.dateI18n %} data-i18n="{{ project.data.dateI18n }}"{% endif %}>{{ project.data.dateLabel }}</div>
+                    <h2><a href="{{ project.url }}"{% if project.data.titleI18n %} data-i18n="{{ project.data.titleI18n }}"{% endif %}>{{ project.data.heading }}</a></h2>
+                    <p class="ml-project-summary"{% if project.data.summaryI18n %} data-i18n="{{ project.data.summaryI18n }}"{% endif %}>{{ project.data.summary }}</p>
+                    {% if project.data.displayTags %}
+                    <div class="ml-tags" aria-label="Etiquetas">
+                        {% for tag in project.data.displayTags %}<span class="ml-tag">{{ tag }}</span>{% endfor %}
+                    </div>
+                    {% endif %}
+                    <div class="ml-project-foot">
+                        <a class="card-link" href="{{ project.url }}" data-i18n="ia_open_project">Abrir ficha →</a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </section>
+    </main>

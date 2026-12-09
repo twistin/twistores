@@ -1,0 +1,80 @@
+---
+layout: layouts/base.njk
+permalink: /index.html
+canonicalPath: /
+isHome: true
+bodyClass: editorial-home editorial-site
+title: "TWISTORES | Música, investigación, live coding y soundscapes desde Vigo"
+description: "Música, investigación, live coding y soundscapes desde Vigo. TWISTORES reúne artículos y ensayos sobre música, tecnología y cultura sonora, sesiones documentadas y grabaciones de campo publicadas."
+ogImage: "https://twistores.vercel.app/assets/img/twistores-social-card.png?v=20260613"
+ogImageWidth: "1200"
+ogImageHeight: "630"
+ogImageAlt: "TWISTORES — música, investigación, live coding y soundscapes desde Vigo"
+twitterCard: summary_large_image
+extraScript: /assets/editorial-home.js
+---
+    <main id="main-content" class="wrap">
+        <section class="hero" aria-labelledby="intro-title">
+            <div>
+                <p class="kicker"><span class="led" aria-hidden="true"></span> <span data-i18n="ed_kicker">ARCHIVO SONORO &amp; INVESTIGACIÓN · VIGO</span></p>
+                <h1 id="intro-title" data-i18n="ed_intro">Música, sociedad y prácticas de escucha.</h1>
+                <p class="hero-desc" data-i18n="ed_note">
+                    Silvino Díaz Carreras. Sociología de la música, laboratorio en SuperCollider, piezas audiovisuales y grabaciones de campo.
+                </p>
+                <div class="actions">
+                    <a class="btn-hw" href="/pages/laboratorio-sintesis-sc.html" data-i18n="ed_cta_lab">Laboratorio SC →</a>
+                    <a class="btn-hw btn-ghost" href="/pages/articulos.html" data-i18n="ed_cta_articles">Explorar artículos</a>
+                </div>
+            </div>
+
+            <figure class="emblem-frame">
+                <img src="/assets/img/logo-twistores.jpg" alt="Emblema TWISTORES: ave con micrófono de cañón" data-alt-es="Emblema TWISTORES: ave con micrófono de cañón" data-alt-gl="Emblema TWISTORES: ave con micrófono de canón" data-alt-en="TWISTORES emblem: bird carrying a shotgun microphone" width="390" height="390">
+                <figcaption class="emblem-tag">
+                    <span>TWISTORES // ID</span>
+                    <span data-i18n="ed_emblem_tags">ESCUCHA · CÓDIGO · CAMPO</span>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section class="lower-grid" aria-label="Entradas recientes y escucha rápida">
+            <div class="entries-box">
+                <div class="entries-head">
+                    <span class="kicker" data-i18n="ed_writing">Últimas entradas</span>
+                    <a class="entry-link-all" href="/pages/articulos.html" data-i18n="ed_archive">VER TODO →</a>
+                </div>
+                {% for entry in entries %}{% if entry.home %}
+                <a class="entry-row" href="{{ entry.link }}">
+                    <span class="entry-date"{% if entry.homeDateI18n %} data-i18n="{{ entry.homeDateI18n }}"{% endif %}>{{ entry.homeDate }}</span>
+                    <span class="entry-title"{% if entry.homeTitleI18n %} data-i18n="{{ entry.homeTitleI18n }}"{% endif %}>{{ entry.title }}</span>
+                    <span class="entry-arrow" aria-hidden="true">↗</span>
+                </a>
+                {% endif %}{% endfor %}
+            </div>
+
+            <aside class="studio-mini">
+                <div class="studio-mini-head">
+                    <span class="kicker"><span class="led green" aria-hidden="true"></span> <span data-i18n="ed_listen_title">Escucha rápida · O Castro</span></span>
+                    <span class="mono" style="font-size:11px; color:var(--hw-muted);">ZOOM H6</span>
+                </div>
+                <p class="studio-mini-desc" data-i18n="ed_recording_note">
+                    Una sirena, pájaros, pasos. Registro de campo en Vigo (03 nov 2024).
+                </p>
+
+                <div class="player-deck">
+                    <button class="play-btn" id="deck-play" type="button" aria-label="Reproducir grabación de O Castro">▶</button>
+                    <div class="player-track">
+                        <div class="player-meta">
+                            <span data-i18n="ed_deck_track">O Castro · Punto 01</span>
+                            <span id="deck-time">0:00</span>
+                        </div>
+                        <div class="player-bar" id="deck-bar" role="slider" tabindex="0" aria-label="Progreso de reproducción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <div class="player-fill" id="deck-fill"></div>
+                        </div>
+                    </div>
+                    <audio id="deck-audio" preload="none" src="/assets/audio/castro/1.mp3"></audio>
+                </div>
+
+                <a class="entry-link-all" href="/pages/soundscapes.html" data-i18n="ed_listen_archive">ABRIR TODOS LOS SOUNDSCAPES →</a>
+            </aside>
+        </section>
+    </main>

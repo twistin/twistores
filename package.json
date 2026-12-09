@@ -2,13 +2,13 @@
   "name": "twistores",
   "private": true,
   "scripts": {
-    "dev": "python3 -m http.server 4173",
-    "serve": "python3 -m http.server 4173",
-    "feed": "node scripts/build-feed.mjs",
-    "search": "node scripts/build-search-index.mjs",
-    "build": "npm run feed && npm run search"
+    "dev": "npx @11ty/eleventy --serve --port=4173",
+    "serve": "npx @11ty/eleventy --serve --port=4173",
+    "search": "node scripts/build-search-index.mjs _site",
+    "build": "npx @11ty/eleventy && node scripts/build-search-index.mjs _site"
   },
   "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
     "@axe-core/playwright": "^4.14.1",
     "playwright": "^1.65.2"
   }

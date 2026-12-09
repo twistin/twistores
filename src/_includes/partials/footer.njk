@@ -1,0 +1,42 @@
+    {% if isHome %}
+    <footer class="wrap hw-footer">
+        <span>{{ site.name }} · © {{ site.year }} {{ site.author | upper }}</span>
+        <nav class="hw-footer-links" aria-label="Enlaces del autor">
+            <a href="/feed.xml">RSS</a>
+            <a href="{{ site.orcid }}" target="_blank" rel="noopener">ORCID ↗</a>
+            <a href="{{ site.scholar }}" target="_blank" rel="noopener">Google Scholar ↗</a>
+            <a href="/pages/about.html" data-i18n="nav_about">Acerca de</a>
+        </nav>
+    </footer>
+    {% else %}
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a class="site-logo" href="/">{{ site.name }}</a>
+                <p data-i18n="footer_desc">Artículos sobre música, investigación, live coding y escucha de campo.</p>
+                <div class="social-links"></div>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_sections">Secciones</h4>
+                <ul>
+                    {% for item in site.nav %}{% if not item.hideOnHome %}
+                    <li><a href="{{ item.href }}" data-i18n="{{ item.i18n }}">{{ item.label }}</a></li>
+                    {% endif %}{% endfor %}
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-i18n="footer_project">Proyecto &amp; Investigación</h4>
+                <ul>
+                    <li><a href="/feed.xml">RSS Feed</a></li>
+                    <li><a href="{{ site.orcid }}" target="_blank" rel="noopener">ORCID: 0009-0007-4511-1678 ↗</a></li>
+                    <li><a href="{{ site.scholar }}" target="_blank" rel="noopener">Google Scholar ↗</a></li>
+                    <li><a href="{{ site.researchgate }}" target="_blank" rel="noopener">ResearchGate ↗</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© {{ site.year }} {{ site.name }}</p>
+            <p data-i18n="footer_copy">// hecho con código y café ☕</p>
+        </div>
+    </footer>
+    {% endif %}

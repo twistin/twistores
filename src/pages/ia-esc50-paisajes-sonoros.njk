@@ -1,76 +1,34 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clasificador de paisaje sonoro: biofonía, antropofonía y geofonía — TWISTORES</title>
-    <meta name="description" content="Clasificación de espectrogramas Mel en biofonía, antropofonía y geofonía sobre ESC-50 con fastai y validación por folds.">
-    <meta name="author" content="Silvino Díaz Carreras">
-    <meta name="robots" content="index,follow">
-    <meta name="theme-color" content="#F3F3EF">
-    <link rel="icon" href="../assets/img/favicon.png" type="image/png">
-    <link rel="canonical" href="https://twistores.vercel.app/pages/ia-esc50-paisajes-sonoros.html">
-    <meta property="og:site_name" content="TWISTORES">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="Clasificador de paisaje sonoro: biofonía, antropofonía y geofonía — TWISTORES">
-    <meta property="og:description" content="Clasificación de espectrogramas Mel en biofonía, antropofonía y geofonía sobre ESC-50 con fastai y validación por folds.">
-    <meta property="og:url" content="https://twistores.vercel.app/pages/ia-esc50-paisajes-sonoros.html">
-    <meta property="og:image" content="https://twistores.vercel.app/assets/img/castro/1.jpg">
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="../assets/editorial-system.css">
-    <script src="../assets/theme-init.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-</head>
-<body class="editorial-site">
-
-    <header>
-        <div class="header-inner">
-            <a class="site-logo" href="/">TWISTORES</a>
-            <nav id="main-nav">
-                <ul id="nav-list">
-                    <li><a href="/" data-i18n="nav_home">Inicio</a></li>
-                    <li><a href="articulos.html" data-i18n="nav_articles">Artículos</a></li>
-                    <li><a href="eventos.html" data-i18n="nav_livecoding">Live Coding</a></li>
-                    <li><a href="soundscapes.html" data-i18n="nav_soundscapes">Soundscapes</a></li>
-                    <li><a href="laboratorio-sintesis-sc.html" data-i18n="nav_lab">Laboratorio</a></li>
-                    <li><a href="ia-ml.html" class="active" data-i18n="nav_ia">IA / Machine Learning</a></li>
-                    <li><a href="about.html" data-i18n="nav_about">Acerca de</a></li>
-                </ul>
-            </nav>
-            <div class="header-controls">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">☀</button>
-                <div class="lang-switcher">
-                    <button class="lang-btn" data-lang="gl">GL</button>
-                    <button class="lang-btn active" data-lang="es">ES</button>
-                    <button class="lang-btn" data-lang="en">EN</button>
-                </div>
-                <button class="nav-toggle" id="nav-toggle" aria-label="Menú">☰</button>
-            </div>
-        </div>
-    </header>
-
-    <main class="container">
-        <article class="article-shell article-content">
-            <div class="page-header fade-in">
-                <p><a class="btn btn-ghost" href="ia-ml.html" data-i18n="ia_back_index">← Volver a IA / ML</a></p>
-                <p class="section-label">// audio · ESC-50 · fastai · PyTorch</p>
-                <h1 data-i18n="ia_esc50_title">Clasificador de paisaje sonoro: biofonía, antropofonía y geofonía</h1>
-                <div class="article-meta">
-                    <span data-i18n="ia_esc50_date">Dic 2026</span>
-                    <span>· ESC-50 (1.080 clips · 27 clases)</span>
-                </div>
-                <p class="page-intro" data-i18n="ia_esc50_summary">Clasificación de espectrogramas Mel en tres categorías de ecología acústica (ESC-50) con fastai y validación por folds.</p>
-            </div>
-
+---
+layout: layouts/project.njk
+permalink: /pages/ia-esc50-paisajes-sonoros.html
+tags: mlProject
+dateISO: "2026-12-08"
+title: "Clasificador de paisaje sonoro: biofonía, antropofonía y geofonía — TWISTORES"
+heading: "Clasificador de paisaje sonoro: biofonía, antropofonía y geofonía"
+titleI18n: ia_esc50_title
+description: "Clasificación de espectrogramas Mel en biofonía, antropofonía y geofonía sobre ESC-50 con fastai y validación por folds."
+summary: "Clasificación de espectrogramas Mel en tres categorías de ecología acústica (ESC-50) con fastai y validación por folds."
+summaryI18n: ia_esc50_summary
+dateLabel: "Dic 2026"
+dateI18n: ia_esc50_date
+kicker: "// audio · ESC-50 · fastai · PyTorch"
+datasetMeta: "ESC-50 (1.080 clips · 27 clases)"
+ogImage: "https://twistores.vercel.app/assets/img/castro/1.jpg"
+cardImage: "/assets/img/castro/1.jpg"
+cardImageAlt: "Clasificador de paisajes sonoros (ESC-50)"
+filterTags: "audio pytorch fastai"
+displayTags:
+  - audio
+  - PyTorch
+  - fastai
+---
             <section class="article-section">
                 <h2 data-i18n="ia_sec_problem">Problema</h2>
                 <p data-i18n="ia_esc50_problem">¿Puede una red neuronal escuchar un paisaje sonoro y distinguir quién lo produce? Puede ser la vida animal (biofonía), la actividad humana (antropofonía) o los fenómenos físicos, como la lluvia, el viento o el mar (geofonía). Son las tres categorías de la ecología acústica de Bernie Krause. Las he usado para clasificar fragmentos de 5 segundos y también para analizar grabaciones de campo largas, ventana a ventana.</p>
 
                 <div class="ml-audio-block">
                     <p class="section-label" data-i18n="ia_esc50_audio_label">// muestra de campo · O Castro de Vigo (referencia acústica)</p>
-                    <audio controls preload="none" src="../assets/audio/castro/1.mp3" aria-label="Muestra de audio de paisaje sonoro"></audio>
+                    <audio controls preload="none" src="/assets/audio/castro/1.mp3" aria-label="Muestra de audio de paisaje sonoro"></audio>
                 </div>
             </section>
 
@@ -153,42 +111,3 @@
                     <a class="btn btn-ghost" href="#TODO-colab">Cuaderno en Colab (pendiente)</a>
                 </div>
             </section>
-        </article>
-    </main>
-
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-brand">
-                <a class="site-logo" href="/">TWISTORES</a>
-                <p data-i18n="footer_desc">Artículos sobre música, investigación, live coding y escucha de campo.</p>
-                <div class="social-links"></div>
-            </div>
-            <div class="footer-col">
-                <h4 data-i18n="footer_sections">Secciones</h4>
-                <ul>
-                    <li><a href="articulos.html" data-i18n="nav_articles">Artículos</a></li>
-                    <li><a href="eventos.html" data-i18n="nav_livecoding">Live Coding</a></li>
-                    <li><a href="soundscapes.html" data-i18n="nav_soundscapes">Soundscapes</a></li>
-                    <li><a href="laboratorio-sintesis-sc.html" data-i18n="nav_lab">Laboratorio</a></li>
-                    <li><a href="ia-ml.html" data-i18n="nav_ia">IA / Machine Learning</a></li>
-                    <li><a href="about.html" data-i18n="nav_about">Acerca de</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4 data-i18n="footer_project">Proyecto &amp; Investigación</h4>
-                <ul>
-                    <li><a href="https://orcid.org/0009-0007-4511-1678" target="_blank" rel="noopener">ORCID: 0009-0007-4511-1678 ↗</a></li>
-                    <li><a href="https://scholar.google.es/citations?user=n0lxaGMAAAAJ&hl=es" target="_blank" rel="noopener">Google Scholar ↗</a></li>
-                    <li><a href="https://www.researchgate.net/profile/Silvino-Diaz-Carreras" target="_blank" rel="noopener">ResearchGate ↗</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2026 TWISTORES</p>
-            <p data-i18n="footer_copy">// hecho con código y café ☕</p>
-        </div>
-    </footer>
-
-    <script src="../assets/main.js"></script>
-</body>
-</html>
