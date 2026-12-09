@@ -1,0 +1,45 @@
+name: UI, Accessibility & Security Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Security audit (devDependencies)
+        run: npm audit --audit-level=high
+
+      - name: Run UI & WCAG AA audit
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/dev/null 2>&1 &
+          SERVER_PID=$!
+          sleep 1
+          node scripts/verify-ui.mjs http://127.0.0.1:4173 \
+            / \
+            /pages/articulos.html \
+            /pages/eventos.html \
+            /pages/soundscapes.html \
+            /pages/ia-ml.html \
+            /pages/ia-esc50-paisajes-sonoros.html \
+            /pages/about.html
+          STATUS=$?
+          kill $SERVER_PID 2>/dev/null || true
+          exit $STATUS

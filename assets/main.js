@@ -1650,6 +1650,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Social icons + Share menus (links & article share already injected above)
     initShareButtons();
+    initLiteEmbeds();
 
     // Ensure scrollable code blocks are keyboard-focusable (WCAG 2.1.1)
     document.querySelectorAll('pre').forEach(el => {
@@ -1885,5 +1886,32 @@ function initShareButtons() {
         if (e.key === 'Escape') {
             closeShareMenus();
         }
+    });
+}
+
+// ── Lite Video Embeds (click-to-load) ─────────────────────────────────────────
+function initLiteEmbeds() {
+    document.querySelectorAll('.lite-embed[data-embed-src]').forEach(btn => {
+        if (btn.dataset.liteInited) return;
+        btn.dataset.liteInited = '1';
+        btn.addEventListener('click', () => {
+            const rawSrc = btn.dataset.embedSrc || '';
+            try {
+                const url = new URL(rawSrc);
+                if (url.protocol !== 'https:') return;
+                if (btn.dataset.embedProvider === 'vimeo') {
+                    url.searchParams.set('dnt', '1');
+                }
+                url.searchParams.set('autoplay', '1');
+                const iframe = document.createElement('iframe');
+                iframe.src = url.href;
+                iframe.title = btn.dataset.embedTitle || 'Vídeo';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share';
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+                iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
+                btn.replaceWith(iframe);
+            } catch {}
+        });
     });
 }

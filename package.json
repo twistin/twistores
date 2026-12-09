@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "python3 -m http.server 4173",
-    "serve": "python3 -m http.server 4173"
+    "serve": "python3 -m http.server 4173",
+    "feed": "node scripts/build-feed.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
