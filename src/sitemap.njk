@@ -1,0 +1,25 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+passthroughUrls:
+  - /curtis_roads_capitulos.html
+  - /registro-artistas-kairos.html
+  - /espectros-formas-onda-supercollider.html
+  - /pages/paisaje-sonoro-ecologia-acustica.html
+  - /pages/sesion-07-live-coding-banco-parciales.html
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all %}
+  {%- if item.url %}
+  <url>
+    <loc>{{ site.origin }}{{ item.url }}</loc>
+  </url>
+  {%- endif %}
+{%- endfor %}
+{%- for extraUrl in passthroughUrls %}
+  <url>
+    <loc>{{ site.origin }}{{ extraUrl }}</loc>
+  </url>
+{%- endfor %}
+</urlset>

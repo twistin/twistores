@@ -6,7 +6,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy('assets');
   eleventyConfig.addPassthroughCopy('style.css');
   eleventyConfig.addPassthroughCopy('robots.txt');
-  eleventyConfig.addPassthroughCopy('sitemap.xml');
   eleventyConfig.addPassthroughCopy('curtis_roads_capitulos.html');
   eleventyConfig.addPassthroughCopy('espectros-formas-onda-supercollider.html');
   eleventyConfig.addPassthroughCopy('registro-artistas-kairos.html');
