@@ -1,0 +1,502 @@
+---
+layout: layouts/base.njk
+permalink: /pages/laboratorio-sintesis-sc.html
+lang: "es"
+activeNav: "lab"
+bodyClass: "editorial-site"
+title: "Laboratorio de Síntesis con SC — TWISTORES"
+description: "Archivo en crecimiento de sesiones de aprendizaje, estudio de patches y exploración sonora con SuperCollider."
+ogType: "website"
+ogImage: "https://twistores.vercel.app/assets/img/twistores-social-card.png?v=20260613"
+extraHead: "<style>\n        /* ============================================================\n           LABORATORY DASHBOARD UPGRADE\n           ============================================================ */\n        \n        /* Page Header Cyber Accent */\n        .page-header {\n            position: relative;\n            padding: 36px;\n            border-radius: var(--radius);\n            background: linear-gradient(135deg, rgba(12, 25, 35, 0.46), rgba(7, 17, 24, 0.76));\n            border: 1px solid var(--border);\n            overflow: hidden;\n            margin-bottom: 32px;\n        }\n        \n        .page-header::after {\n            content: '';\n            position: absolute;\n            top: 0;\n            right: 0;\n            width: 180px;\n            height: 180px;\n            background: radial-gradient(circle, rgba(126, 227, 213, 0.08) 0%, transparent 70%);\n            pointer-events: none;\n        }\n\n        .lab-status-badge {\n            display: inline-flex;\n            align-items: center;\n            gap: 8px;\n            background: rgba(126, 227, 213, 0.06);\n            border: 1px solid var(--border-strong);\n            padding: 5px 12px;\n            border-radius: 4px;\n            margin-bottom: 16px;\n        }\n\n        .pulse-dot {\n            width: 6px;\n            height: 6px;\n            background-color: var(--accent);\n            border-radius: 50%;\n            display: inline-block;\n            box-shadow: 0 0 0 var(--accent);\n            animation: pulse-ring 1.8s infinite;\n        }\n\n        @keyframes pulse-ring {\n            0% {\n                transform: scale(0.95);\n                box-shadow: 0 0 0 0 rgba(126, 227, 213, 0.7);\n            }\n            70% {\n                transform: scale(1);\n                box-shadow: 0 0 0 5px rgba(126, 227, 213, 0);\n            }\n            100% {\n                transform: scale(0.95);\n                box-shadow: 0 0 0 0 rgba(126, 227, 213, 0);\n            }\n        }\n\n        .status-text {\n            font-family: var(--mono);\n            font-size: 0.64rem;\n            color: var(--accent);\n            letter-spacing: 1px;\n            font-weight: bold;\n        }\n\n        /* Filter bar */\n        .lab-filter-bar {\n            display: flex;\n            gap: 10px;\n            margin-bottom: 24px;\n            border-bottom: 1px solid var(--border);\n            padding-bottom: 12px;\n            flex-wrap: wrap;\n        }\n\n        .filter-btn {\n            background: none;\n            border: 1px solid var(--border);\n            color: var(--text-dim);\n            font-family: var(--mono);\n            font-size: 0.68rem;\n            text-transform: uppercase;\n            padding: 6px 14px;\n            border-radius: 4px;\n            cursor: pointer;\n            transition: all var(--transition);\n            display: inline-flex;\n            align-items: center;\n            gap: 6px;\n            letter-spacing: 0.5px;\n        }\n\n        .filter-btn .filter-icon {\n            opacity: 0.5;\n            transition: opacity var(--transition);\n        }\n\n        .filter-btn:hover {\n            color: var(--heading);\n            border-color: var(--border-strong);\n            background: rgba(255, 255, 255, 0.02);\n        }\n\n        .filter-btn.active {\n            color: var(--bg);\n            background: var(--accent);\n            border-color: var(--accent);\n            font-weight: 600;\n        }\n\n        .filter-btn.active .filter-icon {\n            opacity: 1;\n            color: var(--bg);\n        }\n\n        /* Dashboard Layout */\n        .lab-dashboard {\n            display: grid;\n            grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.65fr);\n            gap: 36px;\n            align-items: start;\n            margin-top: 8px;\n        }\n        \n        .lab-main-col {\n            display: flex;\n            flex-direction: column;\n            gap: 20px;\n            min-width: 0;\n        }\n\n        .dashboard-section-title {\n            font-size: 0.8rem;\n            color: var(--text-dim);\n            text-transform: uppercase;\n            letter-spacing: 1.5px;\n            margin-bottom: 16px;\n            border-bottom: 1px solid var(--border);\n            padding-bottom: 8px;\n        }\n\n        .session-log-stack {\n            display: flex;\n            flex-direction: column;\n            gap: 32px;\n        }\n\n        /* Timeline Connection */\n        @media (min-width: 961px) {\n            .session-log-stack {\n                position: relative;\n                padding-left: 28px;\n            }\n            .session-log-stack::before {\n                content: '';\n                position: absolute;\n                left: 8px;\n                top: 24px;\n                bottom: 24px;\n                width: 1px;\n                border-left: 1px dashed var(--border-strong);\n                opacity: 0.5;\n            }\n        }\n\n        /* Session Cards */\n        .session-log-card {\n            border: 1px solid var(--border-strong);\n            border-radius: var(--radius);\n            background: var(--surface);\n            padding: 30px;\n            display: flex;\n            flex-direction: column;\n            gap: 18px;\n            transition: all var(--transition);\n            box-shadow: var(--glow-sm);\n            position: relative;\n            min-width: 0;\n        }\n\n        .session-log-card:hover {\n            border-color: var(--accent);\n            box-shadow: var(--glow);\n            transform: translateY(-2px);\n        }\n\n        /* Card timeline dot */\n        @media (min-width: 961px) {\n            .session-log-card::before {\n                content: '';\n                position: absolute;\n                left: -24px;\n                top: 36px;\n                width: 9px;\n                height: 9px;\n                border-radius: 50%;\n                background: var(--bg);\n                border: 2px solid var(--border-strong);\n                transition: all var(--transition);\n                z-index: 2;\n            }\n            .session-log-card:hover::before {\n                background: var(--accent);\n                border-color: var(--accent);\n                box-shadow: 0 0 6px var(--accent);\n                transform: scale(1.2);\n            }\n        }\n\n        /* Technical Badges Row */\n        .session-badge-row {\n            display: flex;\n            flex-wrap: wrap;\n            gap: 8px;\n            align-items: center;\n            margin-bottom: 4px;\n            width: 100%;\n        }\n\n        .tech-badge {\n            font-family: var(--mono);\n            font-size: 0.62rem;\n            font-weight: bold;\n            letter-spacing: 0.5px;\n            padding: 3px 8px;\n            border-radius: 4px;\n            text-transform: uppercase;\n        }\n\n        .tech-badge.session-num {\n            background: var(--accent);\n            color: var(--bg);\n        }\n\n        .tech-badge.category {\n            border: 1px solid var(--border-strong);\n            color: var(--heading);\n            background: rgba(255, 255, 255, 0.02);\n        }\n\n        .tech-badge.difficulty {\n            background: rgba(126, 227, 213, 0.08);\n            color: var(--accent);\n            border: 1px solid var(--border);\n        }\n\n        .tech-badge.difficulty.easy {\n            background: rgba(126, 227, 213, 0.06);\n            color: var(--accent);\n            border-color: var(--border);\n        }\n\n        .tech-badge.difficulty.medium {\n            background: var(--signal-soft);\n            color: var(--signal);\n            border-color: var(--signal-border);\n        }\n\n        .tech-badge.lines {\n            background: rgba(255, 255, 255, 0.03);\n            color: var(--text-dim);\n            border: 1px solid var(--border);\n        }\n\n        .session-log-date {\n            font-family: var(--mono);\n            font-size: 0.68rem;\n            color: var(--text-dim);\n            letter-spacing: 1.2px;\n            margin-left: auto;\n        }\n\n        .session-log-title {\n            font-size: clamp(1.25rem, 2.2vw, 1.55rem);\n            line-height: 1.2;\n            color: var(--heading);\n            margin: 0;\n            font-weight: 500;\n        }\n\n        .session-log-desc {\n            font-size: 0.92rem;\n            line-height: 1.7;\n            color: var(--text-dim);\n            margin: 0;\n        }\n\n        /* IDE/Terminal style Code Box */\n        .session-log-code-preview {\n            border: 1px solid rgba(126, 227, 213, 0.08);\n            border-radius: var(--radius);\n            background: rgba(2, 12, 18, 0.65);\n            overflow: hidden;\n            position: relative;\n            margin: 8px 0;\n            display: flex;\n            flex-direction: column;\n            box-shadow: inset 0 4px 12px rgba(0,0,0,0.3);\n            min-width: 0;\n        }\n\n        .code-terminal-header {\n            display: flex;\n            align-items: center;\n            background: rgba(2, 12, 18, 0.85);\n            border-bottom: 1px solid rgba(126, 227, 213, 0.06);\n            padding: 8px 16px;\n            font-family: var(--mono);\n            font-size: 0.64rem;\n            gap: 10px;\n            min-width: 0;\n        }\n\n        .terminal-dots {\n            display: flex;\n            gap: 6px;\n            margin-right: 14px;\n        }\n\n        .terminal-dots .dot {\n            width: 8px;\n            height: 8px;\n            border-radius: 50%;\n            display: inline-block;\n        }\n\n        .terminal-dots .dot.red { background-color: #ff5f56; }\n        .terminal-dots .dot.yellow { background-color: #ffbd2e; }\n        .terminal-dots .dot.green { background-color: #27c93f; }\n\n        .terminal-title {\n            color: var(--text-dim);\n            opacity: 0.8;\n            flex: 1 1 auto;\n            min-width: 0;\n            overflow: hidden;\n            text-overflow: ellipsis;\n            white-space: nowrap;\n        }\n\n        .copy-btn {\n            background: rgba(126, 227, 213, 0.05);\n            border: 1px solid rgba(126, 227, 213, 0.15);\n            border-radius: 4px;\n            color: var(--accent);\n            font-family: var(--mono);\n            font-size: 0.58rem;\n            padding: 3px 8px;\n            margin-left: auto;\n            cursor: pointer;\n            transition: all var(--transition);\n            display: flex;\n            align-items: center;\n            gap: 4px;\n        }\n\n        .copy-btn:hover {\n            background: rgba(126, 227, 213, 0.12);\n            color: var(--heading);\n        }\n\n        .copy-btn.copied {\n            background: rgba(43, 194, 83, 0.15);\n            border-color: rgba(43, 194, 83, 0.3);\n            color: #27c93f;\n        }\n\n        .session-log-code-preview pre {\n            margin: 0;\n            padding: 14px 18px;\n            overflow-x: auto;\n            min-width: 0;\n        }\n\n        .session-log-code-preview code {\n            font-family: var(--mono);\n            font-size: 0.72rem;\n            line-height: 1.6;\n            color: #dbe8e4;\n            white-space: pre;\n        }\n\n        /* Micro Syntax Highlighter inside previews */\n        .sc-comment { color: var(--text-dim); font-style: italic; opacity: 0.75; }\n        .sc-symbol { color: var(--accent); font-weight: bold; }\n        .sc-ugen { color: var(--heading); font-weight: 600; }\n        .sc-arg { color: var(--signal); }\n        .sc-number { color: #f78c6c; transition: color var(--transition); }\n        .sc-keyword { color: var(--accent2); }\n\n        /* Custom Bullet Highlights */\n        .session-log-highlights {\n            margin: 0;\n            padding: 0;\n            list-style: none;\n            display: flex;\n            flex-direction: column;\n            gap: 8px;\n        }\n\n        .session-log-highlights li {\n            position: relative;\n            padding-left: 20px;\n            font-size: 0.88rem;\n            line-height: 1.6;\n            color: var(--text);\n        }\n\n        .session-log-highlights li::before {\n            content: '→';\n            position: absolute;\n            left: 0;\n            color: var(--accent);\n            font-family: var(--mono);\n            font-weight: bold;\n        }\n\n        .session-log-tags-row {\n            display: flex;\n            flex-wrap: wrap;\n            gap: 6px;\n            margin-top: 4px;\n        }\n\n        .micro-tag {\n            font-family: var(--mono);\n            font-size: 0.58rem;\n            letter-spacing: 0.5px;\n            text-transform: uppercase;\n            padding: 3px 8px;\n            border: 1px solid var(--border);\n            border-radius: 99px;\n            color: var(--text-dim);\n            background: rgba(255,255,255,0.01);\n        }\n\n        .session-log-actions {\n            display: flex;\n            flex-wrap: wrap;\n            gap: 12px;\n            margin-top: 10px;\n            border-top: 1px solid var(--border);\n            padding-top: 18px;\n        }\n\n        /* Sidebar & Widgets */\n        .lab-sidebar {\n            display: flex;\n            flex-direction: column;\n            gap: 24px;\n            position: sticky;\n            top: 100px;\n        }\n\n        .sidebar-widget {\n            border: 1px solid var(--border);\n            border-radius: var(--radius);\n            background: var(--surface-strong);\n            padding: 24px;\n            display: flex;\n            flex-direction: column;\n            gap: 14px;\n            box-shadow: var(--glow-sm);\n            border-left: 3px solid var(--accent);\n            position: relative;\n            overflow: hidden;\n            backdrop-filter: blur(8px);\n        }\n\n        .widget-title {\n            font-size: 0.76rem;\n            color: var(--accent);\n            text-transform: uppercase;\n            letter-spacing: 1.5px;\n            border-bottom: 1px solid var(--border);\n            padding-bottom: 8px;\n            margin: 0;\n        }\n\n        .widget-intro {\n            font-size: 0.86rem;\n            line-height: 1.6;\n            color: var(--text-dim);\n            margin: 0;\n        }\n\n        .widget-notes-list {\n            margin: 0;\n            padding: 0;\n            list-style: none;\n            display: flex;\n            flex-direction: column;\n            gap: 10px;\n        }\n\n        .widget-notes-list li {\n            position: relative;\n            padding-left: 16px;\n            font-size: 0.82rem;\n            line-height: 1.5;\n            color: var(--text-dim);\n        }\n\n        .widget-notes-list li::before {\n            content: '◆';\n            position: absolute;\n            left: 0;\n            top: 2px;\n            font-size: 0.6rem;\n            color: var(--accent);\n        }\n\n        .widget-label {\n            font-family: var(--mono);\n            font-size: 0.58rem;\n            color: var(--signal);\n            text-transform: uppercase;\n            letter-spacing: 1px;\n            align-self: flex-start;\n        }\n\n        /* Reference card in sidebar */\n        .sidebar-widget.reference-widget {\n            border-left-color: var(--signal);\n            background: \n                radial-gradient(circle at 90% 10%, rgba(240, 192, 109, 0.08), transparent 40%),\n                var(--surface-strong);\n        }\n\n        .widget-reference-card {\n            display: flex;\n            flex-direction: column;\n            gap: 8px;\n        }\n\n        .ref-author {\n            font-family: var(--mono);\n            font-size: 0.64rem;\n            color: var(--signal);\n            text-transform: uppercase;\n            letter-spacing: 1px;\n        }\n\n        .widget-reference-card h4 {\n            font-size: 1.05rem;\n            color: var(--heading);\n            margin: 0;\n            line-height: 1.3;\n        }\n\n        .widget-reference-card p {\n            font-size: 0.82rem;\n            line-height: 1.6;\n            color: var(--text-dim);\n            margin: 0;\n        }\n\n        .btn-full {\n            width: 100%;\n            text-align: center;\n            justify-content: center;\n        }\n\n        .btn-sm {\n            padding: 8px 12px;\n            font-size: 0.78rem;\n        }\n\n        /* Topic Cloud styling in sidebar */\n        .topic-cloud {\n            display: flex;\n            flex-wrap: wrap;\n            gap: 6px;\n        }\n\n        .topic-pill {\n            font-family: var(--mono);\n            font-size: 0.62rem;\n            letter-spacing: 0.5px;\n            text-transform: uppercase;\n            padding: 4px 10px;\n            border: 1px solid var(--border);\n            border-radius: 999px;\n            color: var(--text-dim);\n            background: rgba(255,255,255,0.01);\n            transition: all var(--transition);\n        }\n\n        .topic-pill:hover {\n            color: var(--heading);\n            border-color: var(--accent);\n            background: rgba(126, 227, 213, 0.08);\n            box-shadow: 0 0 6px rgba(126, 227, 213, 0.2);\n            cursor: default;\n            transform: translateY(-1px);\n        }\n\n        /* Custom Scrollbar for Code Blocks */\n        .session-log-code-preview pre::-webkit-scrollbar {\n            height: 6px;\n        }\n        .session-log-code-preview pre::-webkit-scrollbar-track {\n            background: rgba(2, 12, 18, 0.2);\n        }\n        .session-log-code-preview pre::-webkit-scrollbar-thumb {\n            background: var(--border-strong);\n            border-radius: 3px;\n        }\n        .session-log-code-preview pre::-webkit-scrollbar-thumb:hover {\n            background: var(--accent);\n        }\n\n        /* ACID PAGE VARIANT */\n        body.acid-lab .page-header {\n            padding: 36px;\n            margin-bottom: 32px;\n            background:\n                radial-gradient(circle at 86% 14%, rgba(102, 230, 255, 0.12), transparent 24%),\n                linear-gradient(145deg, rgba(255, 255, 255, 0.05), transparent 42%),\n                var(--surface-strong);\n            border: 1px solid var(--border-strong);\n            box-shadow: var(--glow);\n        }\n\n        body.acid-lab .page-header::before {\n            display: none;\n        }\n\n        body.acid-lab .page-header::after {\n            width: 220px;\n            height: 220px;\n            background: radial-gradient(circle, rgba(102, 230, 255, 0.12) 0%, transparent 72%);\n        }\n\n        body.acid-lab .lab-status-badge {\n            background: rgba(255, 107, 74, 0.08);\n            border-color: rgba(255, 107, 74, 0.26);\n        }\n\n        body.acid-lab .pulse-dot {\n            background-color: var(--acid-page-red);\n            box-shadow: 0 0 0 var(--acid-page-red);\n        }\n\n        body.acid-lab .status-text {\n            color: var(--acid-page-red);\n        }\n\n        body.acid-lab .filter-btn {\n            background: rgba(255, 255, 255, 0.02);\n        }\n\n        body.acid-lab .filter-btn:hover {\n            background: rgba(102, 230, 255, 0.08);\n            border-color: var(--border-hover);\n        }\n\n        body.acid-lab .filter-btn.active {\n            color: #071013;\n            background: var(--signal);\n            border-color: var(--signal);\n            box-shadow: 0 10px 24px rgba(183, 255, 74, 0.16);\n        }\n\n        body.acid-lab .filter-btn.active .filter-icon {\n            color: #071013;\n        }\n\n        body.acid-lab .dashboard-section-title {\n            color: var(--acid-page-red);\n            border-bottom-color: var(--border-strong);\n        }\n\n        body.acid-lab .session-log-stack::before {\n            border-left-color: rgba(102, 230, 255, 0.24);\n        }\n\n        body.acid-lab .session-log-card {\n            background:\n                radial-gradient(circle at 88% 16%, rgba(102, 230, 255, 0.08), transparent 22%),\n                linear-gradient(145deg, rgba(255, 255, 255, 0.04), transparent 38%),\n                rgba(255, 255, 255, 0.03);\n            border-color: var(--border);\n            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);\n        }\n\n        body.acid-lab .session-log-card:hover {\n            border-color: var(--accent);\n            background:\n                radial-gradient(circle at 88% 16%, rgba(102, 230, 255, 0.12), transparent 22%),\n                linear-gradient(145deg, rgba(255, 255, 255, 0.05), transparent 38%),\n                rgba(102, 230, 255, 0.06);\n        }\n\n        body.acid-lab .session-log-card::before {\n            background: #071013;\n            border-color: var(--border);\n        }\n\n        body.acid-lab .tech-badge.category,\n        body.acid-lab .tech-badge.lines,\n        body.acid-lab .micro-tag,\n        body.acid-lab .topic-pill {\n            background: rgba(255, 255, 255, 0.03);\n            border-color: var(--border);\n        }\n\n        body.acid-lab .tech-badge.session-num {\n            background: var(--acid-page-red);\n            color: #150805;\n        }\n\n        body.acid-lab .tech-badge.difficulty.easy,\n        body.acid-lab .tech-badge.difficulty.medium {\n            background: var(--signal-soft);\n            color: var(--signal);\n            border-color: var(--signal-border);\n        }\n\n        body.acid-lab .session-log-code-preview {\n            border-color: rgba(102, 230, 255, 0.16);\n            background: rgba(6, 15, 18, 0.84);\n            box-shadow: inset 0 1px 0 rgba(102, 230, 255, 0.08), inset 0 12px 28px rgba(0, 0, 0, 0.34);\n        }\n\n        body.acid-lab .code-terminal-header {\n            background: rgba(7, 14, 17, 0.94);\n            border-bottom-color: rgba(102, 230, 255, 0.12);\n        }\n\n        body.acid-lab .copy-btn {\n            background: rgba(102, 230, 255, 0.08);\n            border-color: rgba(102, 230, 255, 0.22);\n        }\n\n        body.acid-lab .copy-btn:hover {\n            background: rgba(102, 230, 255, 0.16);\n        }\n\n        body.acid-lab .copy-btn.copied {\n            background: rgba(183, 255, 74, 0.14);\n            border-color: rgba(183, 255, 74, 0.28);\n            color: var(--signal);\n        }\n\n        body.acid-lab .session-log-code-preview code {\n            color: #def5fb;\n        }\n\n        body.acid-lab .sc-comment {\n            color: #8ea19e;\n        }\n\n        body.acid-lab .sc-arg,\n        body.acid-lab .sc-number {\n            color: var(--signal);\n        }\n\n        body.acid-lab .sc-number {\n            transition: color var(--transition);\n        }\n\n        body.acid-lab .sc-keyword {\n            color: var(--acid-page-red);\n        }\n\n        body.acid-lab .session-log-highlights li::before,\n        body.acid-lab .widget-notes-list li::before {\n            color: var(--accent);\n        }\n\n        body.acid-lab .sidebar-widget {\n            background:\n                linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 22%),\n                var(--surface-strong);\n            border-color: var(--border);\n            border-left-color: var(--accent);\n        }\n\n        body.acid-lab .sidebar-widget.reference-widget {\n            border-left-color: var(--signal);\n            background:\n                radial-gradient(circle at 88% 12%, rgba(183, 255, 74, 0.09), transparent 36%),\n                linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 22%),\n                var(--surface-strong);\n        }\n\n        body.acid-lab .widget-title {\n            color: var(--accent);\n            border-bottom-color: var(--border);\n        }\n\n        body.acid-lab .widget-label,\n        body.acid-lab .lab-family-kicker {\n            color: var(--acid-page-red);\n        }\n\n        body.acid-lab .ref-author {\n            color: var(--signal);\n        }\n\n        body.acid-lab .topic-pill:hover {\n            border-color: var(--accent);\n            background: rgba(102, 230, 255, 0.08);\n            box-shadow: 0 0 6px rgba(102, 230, 255, 0.18);\n        }\n\n        body.acid-lab .lab-family-band {\n            background:\n                radial-gradient(circle at 86% 14%, rgba(102, 230, 255, 0.09), transparent 24%),\n                linear-gradient(180deg, var(--surface-strong), var(--surface));\n            box-shadow: var(--glow-sm);\n        }\n\n        /* LIGHT THEME OVERRIDES */\n        [data-theme=\"light\"] .page-header {\n            background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(220, 235, 232, 0.5));\n        }\n\n        [data-theme=\"light\"] .filter-btn:hover {\n            background: rgba(0, 122, 101, 0.02);\n        }\n\n        [data-theme=\"light\"] .filter-btn.active {\n            color: #ffffff;\n            background: var(--accent);\n            border-color: var(--accent);\n        }\n\n        [data-theme=\"light\"] .tech-badge.session-num {\n            color: #ffffff;\n        }\n\n        [data-theme=\"light\"] .tech-badge.category {\n            background: rgba(0, 122, 101, 0.02);\n        }\n\n        [data-theme=\"light\"] .session-log-code-preview {\n            background: #f4f8f7;\n            border-color: rgba(0, 122, 101, 0.12);\n            box-shadow: inset 0 2px 6px rgba(9, 37, 33, 0.04);\n        }\n\n        [data-theme=\"light\"] .code-terminal-header {\n            background: #e5edea;\n            border-bottom-color: rgba(0, 122, 101, 0.08);\n        }\n\n        [data-theme=\"light\"] .terminal-title {\n            color: var(--text-dim);\n        }\n\n        [data-theme=\"light\"] .copy-btn {\n            background: rgba(0, 122, 101, 0.04);\n            border-color: rgba(0, 122, 101, 0.12);\n            color: var(--accent);\n        }\n\n        [data-theme=\"light\"] .copy-btn:hover {\n            background: rgba(0, 122, 101, 0.08);\n            color: var(--heading);\n        }\n\n        [data-theme=\"light\"] .copy-btn.copied {\n            background: rgba(43, 194, 83, 0.08);\n            border-color: rgba(43, 194, 83, 0.2);\n            color: #1b8528;\n        }\n\n        [data-theme=\"light\"] .session-log-code-preview code {\n            color: var(--text);\n        }\n\n        [data-theme=\"light\"] .sc-number {\n            color: #cc4e1f; /* Vibrant red-orange for high contrast in light mode */\n        }\n\n        [data-theme=\"light\"] .session-log-code-preview pre::-webkit-scrollbar-track {\n            background: rgba(0, 122, 101, 0.02);\n        }\n\n        [data-theme=\"light\"] .session-log-code-preview pre::-webkit-scrollbar-thumb {\n            background: rgba(0, 122, 101, 0.15);\n        }\n\n        [data-theme=\"light\"] .session-log-code-preview pre::-webkit-scrollbar-thumb:hover {\n            background: var(--accent);\n        }\n\n        @media (max-width: 960px) {\n            .lab-dashboard {\n                grid-template-columns: 1fr;\n                gap: 28px;\n            }\n            .lab-sidebar {\n                position: static;\n            }\n        }\n\n        @media (max-width: 640px) {\n            .session-log-card {\n                padding: 22px;\n            }\n\n            .code-terminal-header {\n                flex-wrap: wrap;\n                padding: 8px 12px;\n            }\n\n            .terminal-dots {\n                margin-right: 0;\n            }\n\n            .terminal-title {\n                flex-basis: 100%;\n                order: 2;\n            }\n\n            .copy-btn {\n                margin-left: 0;\n            }\n\n            .session-log-actions .btn {\n                width: 100%;\n                justify-content: center;\n            }\n        }\n    </style>"
+inlineScript: "document.addEventListener('DOMContentLoaded', () => {\n            // Interactive Filter Selector\n            const filterButtons = document.querySelectorAll('.filter-btn');\n            const sessionCards = document.querySelectorAll('.session-log-card');\n\n            filterButtons.forEach(button => {\n                button.addEventListener('click', () => {\n                    // Remove active class from all buttons\n                    filterButtons.forEach(btn => btn.classList.remove('active'));\n                    // Add active class to clicked button\n                    button.classList.add('active');\n\n                    const filterValue = button.getAttribute('data-filter');\n\n                    sessionCards.forEach(card => {\n                        const cardCategory = card.getAttribute('data-category');\n                        \n                        // Check if card matches filter\n                        if (filterValue === 'all' || cardCategory === filterValue) {\n                            card.style.display = 'flex';\n                            // Trigger reflow/animation\n                            setTimeout(() => {\n                                card.style.opacity = '1';\n                                card.style.transform = 'translateY(0)';\n                            }, 50);\n                        } else {\n                            card.style.opacity = '0';\n                            card.style.transform = 'translateY(10px)';\n                            setTimeout(() => {\n                                card.style.display = 'none';\n                            }, 300);\n                        }\n                    });\n                });\n            });\n\n            // Clipboard Copy Handler\n            const copyButtons = document.querySelectorAll('.copy-btn');\n            copyButtons.forEach(button => {\n                button.addEventListener('click', async () => {\n                    // Find the sibling code element within the same preview block\n                    const previewBlock = button.closest('.session-log-code-preview');\n                    const codeElement = previewBlock.querySelector('code');\n                    \n                    if (codeElement) {\n                        try {\n                            const textToCopy = codeElement.textContent;\n                            await navigator.clipboard.writeText(textToCopy);\n                            \n                            // Visual feedback\n                            button.classList.add('copied');\n                            const copyTextSpan = button.querySelector('.copy-text');\n                            if (copyTextSpan) {\n                                copyTextSpan.textContent = '¡Copiado!';\n                            }\n                            \n                            setTimeout(() => {\n                                button.classList.remove('copied');\n                                if (copyTextSpan) {\n                                    copyTextSpan.textContent = 'Copiar';\n                                }\n                            }, 2000);\n                        } catch (err) {\n                            console.error('Error al copiar el código:', err);\n                        }\n                    }\n                });\n            });\n        });"
+---
+<main class="container">
+        <!-- HEADER DE PÁGINA -->
+        <div class="page-header fade-in">
+            <div class="lab-status-badge">
+                <span class="pulse-dot"></span>
+                <span class="status-text">LABORATORIO ACTIVO</span>
+            </div>
+            <p class="section-label">// supercollider · síntesis · cuaderno abierto</p>
+            <h1>Laboratorio de Síntesis con SC</h1>
+            <p class="page-intro">Una sección para publicar sesiones de estudio con SuperCollider como laboratorio técnico: patches de código, teoría acústica, diagramas y variaciones en tiempo real.</p>
+            
+            <div class="lab-filter-bar">
+                <button class="filter-btn active" data-filter="all">
+                    <span class="filter-icon">⧉</span> Todas las sesiones
+                </button>
+                <button class="filter-btn" data-filter="sintesis">
+                    <span class="filter-icon">∿</span> Síntesis Sustractiva
+                </button>
+                <button class="filter-btn" data-filter="ritmica">
+                    <span class="filter-icon">⚡</span> Rítmica &amp; Live Coding
+                </button>
+                <button class="filter-btn" data-filter="granular">
+                    <span class="filter-icon">⋱</span> Síntesis Granular
+                </button>
+                <button class="filter-btn" data-filter="metodo">
+                    <span class="filter-icon">⌘</span> Método &amp; Arquitectura
+                </button>
+            </div>
+        </div>
+
+        <!-- DASHBOARD GRID -->
+        <div class="lab-dashboard fade-in">
+            
+            <!-- COLUMNA IZQUIERDA: LAS SESIONES -->
+            <div class="lab-main-col">
+                <h2 class="dashboard-section-title">// Sesiones y recursos publicados</h2>
+                
+                <div class="session-log-stack">
+
+                    <!-- SESIÓN 07 -->
+                    <article class="session-log-card" data-category="ritmica">
+                        <div class="session-badge-row">
+                            <span class="tech-badge session-num">SC-07</span>
+                            <span class="tech-badge category">Live Coding &amp; Síntesis aditiva</span>
+                            <span class="tech-badge difficulty medium">Intermedio</span>
+                            <span class="session-log-date">4 OCTUBRE 2026</span>
+                        </div>
+                        <h3 class="session-log-title">Del banco de parciales a una textura en movimiento</h3>
+                        <p class="session-log-desc">Cuaderno de live coding con tres capas: fondo aditivo de nueve parciales impares, dos voces de eventos agudos y un retorno espacial paralelo. Incluye código consolidado, controles y un guion temporal para volver a interpretar la sesión.</p>
+                        <details class="ed-session-details"><summary>Detalles técnicos y código de muestra</summary>
+<ul class="session-log-highlights">
+                            <li><strong>~pat:</strong> pendiente espectral, deformación de frecuencias, saturación y pulso.</li>
+                            <li><strong>~blip:</strong> notas aleatorias, envolventes percusivas y panoramas independientes.</li>
+                            <li><strong>~fx:</strong> envíos separados, CombL, GVerb y filtrado del retorno.</li>
+                        </ul>
+                        <div class="session-log-tags-row">
+                            <span class="micro-tag">ProxySpace</span>
+                            <span class="micro-tag">SinOsc</span>
+                            <span class="micro-tag">Splay</span>
+                            <span class="micro-tag">CombL</span>
+                            <span class="micro-tag">GVerb</span>
+                        </div>
+                        </details>
+<div class="session-log-actions">
+                            <a href="sesion-07-live-coding-banco-parciales.html" class="btn">Abrir sesión 07 →</a>
+                            <a href="eventos.html#session-orbita-sonora" class="btn btn-ghost">Ver estudio TouchDesigner + OSC →</a>
+                        </div>
+                    </article>
+
+
+                    <!-- RECURSO INTEGRADO: ESPECTROS -->
+                    <article class="session-log-card" data-category="sintesis">
+                        <div class="session-badge-row">
+                            <span class="tech-badge session-num">Recurso</span>
+                            <span class="tech-badge category">Fourier &amp; FreqScope</span>
+                            <span class="tech-badge difficulty easy">Apoyo</span>
+                            <span class="tech-badge lines">4 formas</span>
+                            <span class="session-log-date">JULIO 2026</span>
+                        </div>
+                        <h3 class="session-log-title">Espectros de formas de onda en SuperCollider</h3>
+                        <p class="session-log-desc">Una guía visual para comparar sinusoide, cuadrada, triangular y diente de sierra a 120 Hz en <code>FreqScope</code>, aclarando la diferencia entre forma temporal y representación espectral.</p>
+
+                        <details class="ed-session-details"><summary>Detalles técnicos y código de muestra</summary>
+<div class="session-log-code-preview">
+                            <div class="code-terminal-header">
+                                <div class="terminal-dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <span class="terminal-title">supercollider // espectros_formas_onda.scd</span>
+                                <button class="copy-btn" aria-label="Copiar código">
+                                    <span class="copy-icon">📋</span> <span class="copy-text">Copiar</span>
+                                </button>
+                            </div>
+                            <pre><code><span class="sc-comment">// cuatro fuentes básicas para mirar el espectro</span>
+{ <span class="sc-ugen">SinOsc.ar</span>(<span class="sc-number">120</span>) ! <span class="sc-number">2</span> }.play;
+{ <span class="sc-ugen">Pulse.ar</span>(<span class="sc-number">120</span>, <span class="sc-number">0.5</span>) ! <span class="sc-number">2</span> }.play;
+{ <span class="sc-ugen">LFTri.ar</span>(<span class="sc-number">120</span>) ! <span class="sc-number">2</span> }.play;
+{ <span class="sc-ugen">Saw.ar</span>(<span class="sc-number">120</span>) ! <span class="sc-number">2</span> }.play;</code></pre>
+                        </div>
+
+                        <ul class="session-log-highlights">
+                            <li><strong>Corrección clave:</strong> las capturas no muestran la forma de onda en el tiempo, sino su distribución espectral.</li>
+                            <li><strong>Lectura rápida:</strong> qué armónicos aparecen en cada forma y cómo cae su amplitud.</li>
+                            <li><strong>Puente práctico:</strong> cierre con un ejercicio aditivo con <code>collect</code> para reconstruir una cuadrada desde parciales.</li>
+                        </ul>
+
+                        <div class="session-log-tags-row">
+                            <span class="micro-tag">FreqScope</span>
+                            <span class="micro-tag">Fourier</span>
+                            <span class="micro-tag">Armónicos</span>
+                            <span class="micro-tag">SinOsc</span>
+                            <span class="micro-tag">Saw</span>
+                            <span class="micro-tag">collect</span>
+                        </div>
+
+                        </details>
+<div class="session-log-actions">
+                            <a href="../espectros-formas-onda-supercollider.html" class="btn">Abrir recurso →</a>
+                            <a href="sesion-01-pad-sustractivo.html" class="btn btn-ghost">Ver sesión 01 →</a>
+                        </div>
+                    </article>
+
+                    <!-- SESIÓN 06 -->
+                    <article class="session-log-card" data-category="ritmica">
+                        <div class="session-badge-row">
+                            <span class="tech-badge session-num">SC-06</span>
+                            <span class="tech-badge category">Rítmica &amp; Forma</span>
+                            <span class="tech-badge difficulty medium">Intermedio</span>
+                            <span class="tech-badge lines">4 vías</span>
+                            <span class="session-log-date">JUNIO 2026</span>
+                        </div>
+                        <h3 class="session-log-title">Cuatro vías para transformar la batería</h3>
+                        <p class="session-log-desc">Un cuaderno práctico para mover bd, sn y hh en cuatro escalas distintas: microvariación por evento, transformación tímbrica, espacio compartido y reorganización temporal.</p>
+
+                        <details class="ed-session-details"><summary>Detalles técnicos y código de muestra</summary>
+<div class="session-log-code-preview">
+                            <div class="code-terminal-header">
+                                <div class="terminal-dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <span class="terminal-title">supercollider // transformar_bateria.scd</span>
+                                <button class="copy-btn" aria-label="Copiar código">
+                                    <span class="copy-icon">📋</span> <span class="copy-text">Copiar</span>
+                                </button>
+                            </div>
+                            <pre><code><span class="sc-comment">// micro-variación del hi-hat por evento</span>
+Synth(<span class="sc-symbol">\hh</span>, [<span class="sc-symbol">\amp</span>, <span class="sc-ugen">rrand</span>(<span class="sc-number">0.2</span>, <span class="sc-number">0.35</span>),
+                   <span class="sc-symbol">\rel</span>, [<span class="sc-number">0.04</span>, <span class="sc-number">0.04</span>, <span class="sc-number">0.04</span>, <span class="sc-number">0.3</span>].choose,
+                   <span class="sc-symbol">\pan</span>, <span class="sc-ugen">rrand</span>(<span class="sc-number">-0.3</span>, <span class="sc-number">0.3</span>)]);</code></pre>
+                        </div>
+
+                        <ul class="session-log-highlights">
+                            <li><strong>Cuatro capas:</strong> golpe, timbre, espacio y tiempo como escalas separadas de intervención.</li>
+                            <li><strong>Marco:</strong> lectura explícita de la batería desde las escalas temporales de Roads.</li>
+                            <li><strong>Aplicación:</strong> orientado a <em>Deriva</em> y a sets donde el carácter viene más de la organización que del preset.</li>
+                        </ul>
+
+                        <div class="session-log-tags-row">
+                            <span class="micro-tag">bd</span>
+                            <span class="micro-tag">sn</span>
+                            <span class="micro-tag">hh</span>
+                            <span class="micro-tag">L-System</span>
+                            <span class="micro-tag">Roads</span>
+                            <span class="micro-tag">Forma</span>
+                        </div>
+
+                        </details>
+<div class="session-log-actions">
+                            <a href="sesion-06-transformar-bateria.html" class="btn">Abrir sesión 06 →</a>
+                            <a href="sesion-05-deriva-cuaderno-sesion.html" class="btn btn-ghost">Ver sesión 05 →</a>
+                        </div>
+                    </article>
+
+                    <!-- SESIÓN 05 -->
+                    <article class="session-log-card" data-category="metodo">
+                        <div class="session-badge-row">
+                            <span class="tech-badge session-num">SC-05</span>
+                            <span class="tech-badge category">Cuaderno de Sesión</span>
+                            <span class="tech-badge difficulty medium">Avanzado</span>
+                            <span class="tech-badge lines">12 temas</span>
+                            <span class="session-log-date">JUNIO 2026</span>
+                        </div>
+                        <h3 class="session-log-title">DERIVA: cuaderno de sesión</h3>
+                        <p class="session-log-desc">Una expansión práctica de <em>Deriva</em> que aterriza sintaxis, pad, bajo, ritmo, espacio y macroforma en un cuaderno técnico unificado, guiado por el continuo entre tono y ruido.</p>
+
+                        <details class="ed-session-details"><summary>Detalles técnicos y código de muestra</summary>
+<div class="session-log-code-preview">
+                            <div class="code-terminal-header">
+                                <div class="terminal-dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <span class="terminal-title">supercollider // deriva_cuaderno_sesion.html</span>
+                                <button class="copy-btn" aria-label="Copiar código">
+                                    <span class="copy-icon">📋</span> <span class="copy-text">Copiar</span>
+                                </button>
+                            </div>
+                            <pre><code><span class="sc-comment">// el pad respira en el continuo tono-ruido</span>
+<span class="sc-symbol">~pad</span> = {
+    <span class="sc-keyword">var</span> rq = <span class="sc-arg">\rq.kr</span>(<span class="sc-number">0.005</span>).lag(<span class="sc-number">4</span>);
+    <span class="sc-keyword">var</span> gain = (<span class="sc-number">0.005</span> / rq).sqrt * <span class="sc-number">10</span>;
+    <span class="sc-ugen">BPF.ar</span>(<span class="sc-ugen">BrownNoise.ar</span>(<span class="sc-number">1</span>), [<span class="sc-number">60</span>, <span class="sc-number">67</span>, <span class="sc-number">72</span>, <span class="sc-number">76</span>].midicps, rq, gain);
+};</code></pre>
+                        </div>
+
+                        <ul class="session-log-highlights">
+                            <li><strong>Eje conceptual:</strong> el <code>rq</code> como mando compositivo entre pitch cristalino y nube de ruido.</li>
+                            <li><strong>Sistema:</strong> una sola fuente de tempo, percusión sintetizada, L-System y bus compartido de reverb.</li>
+                            <li><strong>Forma:</strong> el cuaderno conecta gesto tímbrico, limpieza de servidor y clímax macroformal en un solo recorrido.</li>
+                        </ul>
+
+                        <div class="session-log-tags-row">
+                            <span class="micro-tag">ProxySpace</span>
+                            <span class="micro-tag">BPF</span>
+                            <span class="micro-tag">MoogFF</span>
+                            <span class="micro-tag">JPverb</span>
+                            <span class="micro-tag">L-System</span>
+                            <span class="micro-tag">Roads</span>
+                        </div>
+
+                        </details>
+<div class="session-log-actions">
+                            <a href="sesion-05-deriva-cuaderno-sesion.html" class="btn">Abrir sesión 05 →</a>
+                            <a href="sesion-04-deriva-metodo-composicion-algoritmica.html" class="btn btn-ghost">Ver sesión 04 →</a>
+                        </div>
+                    </article>
+
+                    <!-- SESIÓN 04 -->
+                    <article class="session-log-card" data-category="metodo">
+                        <div class="session-badge-row">
+                            <span class="tech-badge session-num">SC-04</span>
+                            <span class="tech-badge category">Método &amp; Arquitectura</span>
+                            <span class="tech-badge difficulty medium">Avanzado</span>
+                            <span class="tech-badge lines">Cuaderno</span>
+                            <span class="session-log-date">JUNIO 2026</span>
+                        </div>
+                        <h3 class="session-log-title">Deriva: método de composición algorítmica</h3>
+                        <p class="session-log-desc">Un cuaderno técnico sobre composición en capas en SuperCollider: reloj maestro único, contadores derivados, NodeProxy con NamedControls, Tdef macroformal y mezcla centralizada en un solo bus.</p>
+
+                        <details class="ed-session-details"><summary>Detalles técnicos y código de muestra</summary>
+<div class="session-log-code-preview">
+                            <div class="code-terminal-header">
+                                <div class="terminal-dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <span class="terminal-title">supercollider // sesion_04_deriva_v2.scd</span>
+                                <button class="copy-btn" aria-label="Copiar código">
+                                    <span class="copy-icon">📋</span> <span class="copy-text">Copiar</span>
+                                </button>
+                            </div>
+                            <pre><code><span class="sc-comment">// un solo pulso, varias lentes sobre el mismo contador</span>
+<span class="sc-symbol">~clkMaster</span> = { <span class="sc-ugen">Impulse.kr</span>((<span class="sc-symbol">~bpm</span>.kr / <span class="sc-number">60</span>) * <span class="sc-number">4</span>) };
+<span class="sc-symbol">~cnt16</span> = { <span class="sc-ugen">PulseCount.kr</span>(<span class="sc-symbol">~clkMaster</span>.kr.first) - <span class="sc-number">1</span> };
+<span class="sc-symbol">~cnt4</span>  = { (<span class="sc-symbol">~cnt16</span>.kr.first / <span class="sc-number">4</span>).floor };
+<span class="sc-symbol">~cnt1</span>  = { (<span class="sc-symbol">~cnt16</span>.kr.first / <span class="sc-number">16</span>).floor };</code></pre>
+                        </div>
+
+                        <ul class="session-log-highlights">
+                            <li><strong>Escalas temporales:</strong> reparto explícito entre sample, micro, objeto sonoro, meso y macro.</li>
+                            <li><strong>Control vivo:</strong> <code>.set</code>, <code>.xset</code> y <code>.map</code> como tres regímenes distintos de mutación.</li>
+                            <li><strong>Forma:</strong> arco áureo de 34 compases organizado con <code>Tdef</code> y puntos Fibonacci.</li>
+                        </ul>
+
+                        <div class="session-log-tags-row">
+                            <span class="micro-tag">Tdef</span>
+                            <span class="micro-tag">TempoClock</span>
+                            <span class="micro-tag">NodeProxy</span>
+                            <span class="micro-tag">NamedControls</span>
+                            <span class="micro-tag">Fibonacci</span>
+                            <span class="micro-tag">Master Bus</span>
+                        </div>
+
+                        </details>
+<div class="session-log-actions">
+                            <a href="sesion-04-deriva-metodo-composicion-algoritmica.html" class="btn">Abrir sesión 04 →</a>
+                            <a href="../assets/code/sc/sesion-04-deriva-v2.scd" class="btn btn-ghost" download>Descargar script .scd</a>
+                        </div>
+                    </article>
+                    
+                    <!-- SESIÓN 01 -->
+                    <article class="session-log-card" data-category="sintesis">
+                        <div class="session-badge-row">
+                            <span class="tech-badge session-num">SC-01</span>
+                            <span class="tech-badge category">Síntesis Sustractiva</span>
+                            <span class="tech-badge difficulty easy">Principiante</span>
+                            <span class="tech-badge lines">~6 lín.</span>
+                            <span class="session-log-date">MAYO 2026</span>
+                        </div>
+                        <h3 class="session-log-title">Pad sustractivo y sus expansiones</h3>
+                        <p class="session-log-desc">La primera sesión parte de un <code>~pad</code> sustractivo en ProxySpace y avanza hacia la decorrelación estéreo por fase, modulación analógica de filtros y transiciones hacia resonadores de modelado físico con Klank y Ringz.</p>
+                        
+                        <details class="ed-session-details"><summary>Detalles técnicos y código de muestra</summary>
+<div class="session-log-code-preview">
+                            <div class="code-terminal-header">
+                                <div class="terminal-dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <span class="terminal-title">supercollider // sesion_01_pad.scd</span>
+                                <button class="copy-btn" aria-label="Copiar código">
+                                    <span class="copy-icon">📋</span> <span class="copy-text">Copiar</span>
+                                </button>
+                            </div>
+                            <pre><code><span class="sc-comment">// Pad sustractivo base filtrado por voz</span>
+<span class="sc-symbol">~pad</span> = {
+    <span class="sc-keyword">var</span> sig = <span class="sc-ugen">LFTri.ar</span>(<span class="sc-arg">\freq.kr</span>(<span class="sc-number">220</span>));
+    <span class="sc-keyword">var</span> env = <span class="sc-ugen">EnvGen.kr</span>(<span class="sc-ugen">Env.adsr</span>, <span class="sc-arg">\gate.kr</span>(<span class="sc-number">1</span>));
+    <span class="sc-ugen">BPF.ar</span>(sig * env, <span class="sc-arg">\ffreq.kr</span>(<span class="sc-number">800</span>), <span class="sc-arg">\rq.kr</span>(<span class="sc-number">0.5</span>));
+};</code></pre>
+                        </div>
+
+                        <ul class="session-log-highlights">
+                            <li><strong>Base:</strong> ruido marrón decorrelacionado en varias voces espaciales.</li>
+                            <li><strong>Control armónico:</strong> diferencia práctica entre <code>var</code>, <code>arg</code> y <code>NamedControl</code>.</li>
+                            <li><strong>Expansión:</strong> transición hacia resonancia física con <code>Klank</code> y <code>Ringz</code>.</li>
+                        </ul>
+
+                        <div class="session-log-tags-row">
+                            <span class="micro-tag">ProxySpace</span>
+                            <span class="micro-tag">BPF</span>
+                            <span class="micro-tag">NamedControl</span>
+                            <span class="micro-tag">Klank</span>
+                            <span class="micro-tag">Ringz</span>
+                            <span class="micro-tag">Tdef</span>
+                        </div>
+
+                        </details>
+<div class="session-log-actions">
+                            <a href="sesion-01-pad-sustractivo.html" class="btn">Abrir sesión 01 →</a>
+                            <a href="../assets/code/sc/sesion-01-pad-sustractivo.scd" class="btn btn-ghost" download>Descargar patch .scd</a>
+                        </div>
+                    </article>
+
+                    <!-- SESIÓN 02 -->
+                    <article class="session-log-card" data-category="ritmica">
+                        <div class="session-badge-row">
+                            <span class="tech-badge session-num">SC-02</span>
+                            <span class="tech-badge category">Rítmica &amp; Live Coding</span>
+                            <span class="tech-badge difficulty medium">Intermedio</span>
+                            <span class="tech-badge lines">~3 lín.</span>
+                            <span class="session-log-date">MAYO 2026</span>
+                        </div>
+                        <h3 class="session-log-title">Sistema de live coding rítmico</h3>
+                        <p class="session-log-desc">Construcción de un motor rítmico modular y robusto de alta estabilidad directamente en el servidor de audio (scsynth). Secuenciación por rejilla binaria por pasos con Select, limitación final e interpolación de efectos paralelos sincronizados.</p>
+                        
+                        <details class="ed-session-details"><summary>Detalles técnicos y código de muestra</summary>
+<div class="session-log-code-preview">
+                            <div class="code-terminal-header">
+                                <div class="terminal-dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <span class="terminal-title">supercollider // sesion_02_ritmo.scd</span>
+                                <button class="copy-btn" aria-label="Copiar código">
+                                    <span class="copy-icon">📋</span> <span class="copy-text">Copiar</span>
+                                </button>
+                            </div>
+                            <pre><code><span class="sc-comment">// Secuenciador rítmico por rejilla binaria en el servidor</span>
+pat = <span class="sc-arg">\pat.kr</span>([<span class="sc-number">1</span>,<span class="sc-number">0</span>,<span class="sc-number">0</span>,<span class="sc-number">0</span>, <span class="sc-number">0</span>,<span class="sc-number">0</span>,<span class="sc-number">0</span>,<span class="sc-number">0</span>, <span class="sc-number">1</span>,<span class="sc-number">0</span>,<span class="sc-number">0</span>,<span class="sc-number">0</span>, <span class="sc-number">0</span>,<span class="sc-number">0</span>,<span class="sc-number">0</span>,<span class="sc-number">0</span>]);
+gat = clk * <span class="sc-ugen">Select.kr</span>(cnt % <span class="sc-number">16</span>, pat);
+sig = <span class="sc-ugen">SinOsc.ar</span>(envFreq * <span class="sc-number">120</span> + <span class="sc-number">48</span>) * envAmp;</code></pre>
+                        </div>
+
+                        <ul class="session-log-highlights">
+                            <li><strong>Reloj kr:</strong> estabilidad rítmica mediante <code>Impulse.kr</code> y <code>PulseCount.kr</code>.</li>
+                            <li><strong>Síntesis analógica:</strong> bombo, caja, hi-hat y clap con envolvente multi-burst.</li>
+                            <li><strong>Efectos paralelos:</strong> ruteo dinámico hacia buses de delay <code>CombC</code> y reverb.</li>
+                        </ul>
+
+                        <div class="session-log-tags-row">
+                            <span class="micro-tag">Impulse.kr</span>
+                            <span class="micro-tag">Secuenciación</span>
+                            <span class="micro-tag">Select.kr</span>
+                            <span class="micro-tag">GVerb</span>
+                            <span class="micro-tag">CombC</span>
+                            <span class="micro-tag">Limiter</span>
+                        </div>
+
+                        </details>
+<div class="session-log-actions">
+                            <a href="sesion-02-live-coding-ritmico.html" class="btn">Abrir sesión 02 →</a>
+                            <a href="../assets/code/sc/sesion-02-live-coding-ritmico.scd" class="btn btn-ghost" download>Descargar patch .scd</a>
+                        </div>
+                    </article>
+
+                    <!-- SESIÓN 03 -->
+                    <article class="session-log-card" data-category="granular">
+                        <div class="session-badge-row">
+                            <span class="tech-badge session-num">SC-03</span>
+                            <span class="tech-badge category">Síntesis Granular</span>
+                            <span class="tech-badge difficulty medium">Intermedio</span>
+                            <span class="tech-badge lines">9 pág.</span>
+                            <span class="session-log-date">MAYO 2026</span>
+                        </div>
+                        <h3 class="session-log-title">Síntesis granular: teoría, parámetros y SuperCollider</h3>
+                        <p class="session-log-desc">Traslado completo del dossier de estudio al laboratorio web: definición del grano, ley tiempo-banda, fill factor, tabla de parámetros y cuatro bloques prácticos con <code>GrainSin</code>, <code>GrainBuf</code>, <code>pos</code> dinámico y <code>ProxySpace</code> con slow morphing.</p>
+                        
+                        <details class="ed-session-details"><summary>Detalles técnicos y código de muestra</summary>
+<div class="session-log-code-preview">
+                            <div class="code-terminal-header">
+                                <div class="terminal-dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <span class="terminal-title">supercollider // sesion_03_granular.scd</span>
+                                <button class="copy-btn" aria-label="Copiar código">
+                                    <span class="copy-icon">📋</span> <span class="copy-text">Copiar</span>
+                                </button>
+                            </div>
+                            <pre><code><span class="sc-comment">// GrainSin: duración corta = banda ancha, duración larga = tono</span>
+<span class="sc-symbol">~gran</span> = {
+    <span class="sc-keyword">var</span> trig = <span class="sc-ugen">Dust.kr</span>(<span class="sc-arg">\density.kr</span>(<span class="sc-number">12</span>));
+    <span class="sc-keyword">var</span> freq = <span class="sc-arg">\baseFreq.kr</span>(<span class="sc-number">220</span>) * <span class="sc-ugen">LFNoise1.kr</span>(<span class="sc-number">20</span>).range(<span class="sc-number">0.95</span>, <span class="sc-number">1.05</span>);
+    <span class="sc-ugen">GrainSin.ar</span>(<span class="sc-number">2</span>, trig, <span class="sc-arg">\grainDur.kr</span>(<span class="sc-number">0.08</span>), freq, <span class="sc-ugen">LFNoise1.kr</span>(<span class="sc-number">15</span>));
+};</code></pre>
+                        </div>
+
+                        <ul class="session-log-highlights">
+                            <li><strong>Ley central:</strong> cuanto más corto el grano, mayor su ancho de banda espectral.</li>
+                            <li><strong>Parámetros clave:</strong> <code>dur</code>, <code>rate</code>, <code>pos</code>, <code>pan</code>, densidad y <em>scatter</em>.</li>
+                            <li><strong>Aplicación:</strong> lectura de buffer con <code>GrainBuf</code>, modos <em>time-stretch</em>/<em>scrub</em>/<em>scramble</em> y morphing lento con periodos primos.</li>
+                        </ul>
+
+                        <div class="session-log-tags-row">
+                            <span class="micro-tag">GrainSin</span>
+                            <span class="micro-tag">GrainBuf</span>
+                            <span class="micro-tag">Fill Factor</span>
+                            <span class="micro-tag">Dust.kr</span>
+                            <span class="micro-tag">Roads</span>
+                            <span class="micro-tag">ProxySpace</span>
+                        </div>
+
+                        </details>
+<div class="session-log-actions">
+                            <a href="sesion-03-sintesis-granular.html" class="btn">Abrir sesión 03 →</a>
+                            <a href="../assets/code/sc/sesion-03-sintesis-granular.scd" class="btn btn-ghost" download>Descargar patch .scd</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: LECTURAS Y RECURSOS DE APOYO -->
+            <aside class="lab-sidebar">
+                <div class="sidebar-widget reference-widget">
+                    <span class="widget-label">Estudio Teórico</span>
+                    <h3 class="widget-title">// Lectura de Apoyo</h3>
+                    <div class="widget-reference-card">
+                        <span class="ref-author">Curtis Roads</span>
+                        <h4>Audio Digital · Cap. 1-2</h4>
+                        <p>Traducción y resumen anotado de <em>The Computer Music Tutorial</em>: fase, magnitud, aliasing y mezcla digital en SC.</p>
+                        <a href="../curtis_roads_capitulos.html" class="btn btn-sm btn-full">Abrir lectura →</a>
+                    </div>
+                </div>
+
+                <div class="sidebar-widget reference-widget">
+                    <span class="widget-label">Análisis espectral</span>
+                    <h3 class="widget-title">// FreqScope básico</h3>
+                    <div class="widget-reference-card">
+                        <span class="ref-author">SuperCollider</span>
+                        <h4>Espectros de formas de onda</h4>
+                        <p>Lectura visual de seno, cuadrada, triangular y sierra para entender armónicos y caída espectral.</p>
+                        <a href="../espectros-formas-onda-supercollider.html" class="btn btn-sm btn-full">Abrir recurso →</a>
+                    </div>
+                </div>
+
+                <div class="sidebar-widget reference-widget">
+                    <span class="widget-label">Cartografía de escucha</span>
+                    <h3 class="widget-title">// Registro de artistas</h3>
+                    <div class="widget-reference-card">
+                        <span class="ref-author">KAIROS</span>
+                        <h4>Referencias sonoras</h4>
+                        <p>Mapa de artistas y escenas que orbitan el proyecto: microsonido, acusmática, live coding y ruido.</p>
+                        <a href="../registro-artistas-kairos.html" class="btn btn-sm btn-full">Abrir registro →</a>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>

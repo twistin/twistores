@@ -43,7 +43,7 @@ export default function (eleventyConfig) {
       output: '_site'
     },
     templateFormats: ['njk', 'md', 'html'],
-    htmlTemplateEngine: 'njk',
+    htmlTemplateEngine: false,
     markdownTemplateEngine: 'njk'
   };
 }

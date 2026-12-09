@@ -1,124 +1,16 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sesión 01 · Pad sustractivo y sus expansiones — TWISTORES</title>
-    <meta name="description" content="Primera sesión del Laboratorio de Síntesis con SC: desarrollo de un pad sustractivo en ProxySpace y sus expansiones hacia resonadores y armonía móvil.">
-    <meta name="author" content="Silvino Díaz Carreras">
-    <meta name="robots" content="index,follow">
-    <meta name="theme-color" content="#F4EFE6">
-    <link rel="icon" href="../assets/img/favicon.png" type="image/png">
-    <link rel="canonical" href="https://twistores.vercel.app/pages/sesion-01-pad-sustractivo.html">
-    <meta property="og:site_name" content="TWISTORES">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="Sesión 01 · Pad sustractivo y sus expansiones — TWISTORES">
-    <meta property="og:description" content="Desarrollo de un ~pad con BPF, control armónico en tiempo real y primeras expansiones hacia Klank y Ringz.">
-    <meta property="og:url" content="https://twistores.vercel.app/pages/sesion-01-pad-sustractivo.html">
-    <meta property="og:image" content="https://twistores.vercel.app/assets/img/twistores-social-card.png?v=20260613">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Sesión 01 · Pad sustractivo y sus expansiones — TWISTORES">
-    <meta name="twitter:description" content="Desarrollo de un ~pad con BPF, control armónico en tiempo real y primeras expansiones hacia Klank y Ringz.">
-    <meta name="twitter:image" content="https://twistores.vercel.app/assets/img/twistores-social-card.png?v=20260613">
-    <link rel="stylesheet" href="../style.css">
-    <style>
-        .article-hero-banner {
-            width: 100%;
-            height: auto;
-            max-height: 460px;
-            object-fit: cover;
-            border-radius: var(--radius);
-            margin-bottom: 28px;
-            border: 1px solid var(--border);
-            box-shadow: var(--glow-sm);
-        }
-        .action-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-        .concept-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-            margin: 28px 0 10px;
-        }
-        .concept-card {
-            padding: 18px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            background: var(--surface);
-        }
-        .concept-card h3 {
-            margin: 0 0 8px;
-            font-size: 0.86rem;
-            color: var(--heading);
-        }
-        .concept-card p {
-            margin: 0;
-            font-size: 0.84rem;
-            line-height: 1.7;
-            color: var(--text-dim);
-        }
-        .code-block {
-            margin: 24px 0;
-            padding: 18px 20px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            background: rgba(2, 12, 18, 0.75);
-            overflow-x: auto;
-            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
-        }
-        .code-block code {
-            display: block;
-            font-family: var(--mono);
-            font-size: 0.78rem;
-            line-height: 1.7;
-            color: #d9ece6;
-            white-space: pre;
-        }
-        .session-note {
-            margin-top: 14px;
-            font-size: 0.84rem;
-            color: var(--text-dim);
-            font-style: italic;
-        }
-    </style>
-<link rel="stylesheet" href="../assets/editorial-system.css">
-    <script src="../assets/theme-init.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-</head>
-<body class="editorial-site">
-
-    <header>
-        <div class="header-inner">
-            <a class="site-logo" href="/">TWISTORES</a>
-            <nav id="main-nav">
-                <ul id="nav-list">
-                    <li><a href="/" data-i18n="nav_home">Inicio</a></li>
-                    <li><a href="articulos.html" data-i18n="nav_articles">Artículos</a></li>
-                    <li><a href="eventos.html" data-i18n="nav_livecoding">Live Coding</a></li>
-                    <li><a href="soundscapes.html" data-i18n="nav_soundscapes">Soundscapes</a></li>
-                    <li><a href="laboratorio-sintesis-sc.html" class="active" data-i18n="nav_lab">Laboratorio</a></li>
-                    <li><a href="about.html" data-i18n="nav_about">Acerca de</a></li>
-                </ul>
-            </nav>
-            <div class="header-controls">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">☀</button>
-                <div class="lang-switcher">
-                    <button class="lang-btn" data-lang="gl">GL</button>
-                    <button class="lang-btn active" data-lang="es">ES</button>
-                    <button class="lang-btn" data-lang="en">EN</button>
-                </div>
-                <button class="nav-toggle" id="nav-toggle" aria-label="Menú">☰</button>
-            </div>
-        </div>
-    </header>
-
-    <main class="container">
+---
+layout: layouts/base.njk
+permalink: /pages/sesion-01-pad-sustractivo.html
+lang: "es"
+activeNav: "lab"
+bodyClass: "editorial-site"
+title: "Sesión 01 · Pad sustractivo y sus expansiones — TWISTORES"
+description: "Primera sesión del Laboratorio de Síntesis con SC: desarrollo de un pad sustractivo en ProxySpace y sus expansiones hacia resonadores y armonía móvil."
+ogType: "article"
+ogImage: "https://twistores.vercel.app/assets/img/twistores-social-card.png?v=20260613"
+extraHead: "<style>\n        .article-hero-banner {\n            width: 100%;\n            height: auto;\n            max-height: 460px;\n            object-fit: cover;\n            border-radius: var(--radius);\n            margin-bottom: 28px;\n            border: 1px solid var(--border);\n            box-shadow: var(--glow-sm);\n        }\n        .action-row {\n            display: flex;\n            flex-wrap: wrap;\n            gap: 12px;\n            margin-bottom: 24px;\n        }\n        .concept-grid {\n            display: grid;\n            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n            gap: 16px;\n            margin: 28px 0 10px;\n        }\n        .concept-card {\n            padding: 18px;\n            border: 1px solid var(--border);\n            border-radius: var(--radius);\n            background: var(--surface);\n        }\n        .concept-card h3 {\n            margin: 0 0 8px;\n            font-size: 0.86rem;\n            color: var(--heading);\n        }\n        .concept-card p {\n            margin: 0;\n            font-size: 0.84rem;\n            line-height: 1.7;\n            color: var(--text-dim);\n        }\n        .code-block {\n            margin: 24px 0;\n            padding: 18px 20px;\n            border: 1px solid var(--border);\n            border-radius: var(--radius);\n            background: rgba(2, 12, 18, 0.75);\n            overflow-x: auto;\n            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);\n        }\n        .code-block code {\n            display: block;\n            font-family: var(--mono);\n            font-size: 0.78rem;\n            line-height: 1.7;\n            color: #d9ece6;\n            white-space: pre;\n        }\n        .session-note {\n            margin-top: 14px;\n            font-size: 0.84rem;\n            color: var(--text-dim);\n            font-style: italic;\n        }\n    </style>"
+---
+<main class="container">
         <article class="article-shell article-content">
             <div class="page-header fade-in">
                 <p class="section-label">// supercollider · síntesis sustractiva · cuaderno abierto</p>
@@ -316,39 +208,3 @@ Tdef(\armonia, {
             </section>
         </article>
     </main>
-
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-brand">
-                <a class="site-logo" href="/">TWISTORES</a>
-                <p data-i18n="footer_desc">Artículos sobre música, investigación, live coding y escucha de campo.</p>
-            </div>
-            <div class="footer-col">
-                <h4 data-i18n="footer_sections">Secciones</h4>
-                <ul>
-                    <li><a href="articulos.html" data-i18n="nav_articles">Artículos</a></li>
-                    <li><a href="eventos.html" data-i18n="nav_livecoding">Live Coding</a></li>
-                    <li><a href="soundscapes.html" data-i18n="nav_soundscapes">Soundscapes</a></li>
-                    <li><a href="laboratorio-sintesis-sc.html" data-i18n="nav_lab">Laboratorio</a></li>
-                    <li><a href="ia-ml.html" data-i18n="nav_ia">IA / Machine Learning</a></li>
-                    <li><a href="about.html" data-i18n="nav_about">Acerca de</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4 data-i18n="footer_project">Proyecto</h4>
-                <ul>
-                    <li><a href="sesion-01-pad-sustractivo.html">Sesión 01 · Pad sustractivo</a></li>
-                    <li><a href="../assets/code/sc/sesion-01-pad-sustractivo.scd">Patch .scd</a></li>
-                    <li><a href="laboratorio-sintesis-sc.html">Archivo del laboratorio</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2026 TWISTORES</p>
-            <p data-i18n="footer_copy">// hecho con código y café ☕</p>
-        </div>
-    </footer>
-
-    <script src="../assets/main.js"></script>
-</body>
-</html>

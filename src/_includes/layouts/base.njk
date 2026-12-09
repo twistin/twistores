@@ -31,8 +31,10 @@
     <script src="/assets/theme-init.js"></script>
     {% if isHome %}
     <link rel="stylesheet" href="/assets/styles/index.css">
+    {% if extraHead %}{{ extraHead | safe }}{% endif %}
     {% else %}
     <link rel="stylesheet" href="/style.css">
+    {% if extraHead %}{{ extraHead | safe }}{% endif %}
     <link rel="stylesheet" href="/assets/editorial-system.css">
     {% endif %}
 </head>
@@ -45,6 +47,7 @@
 
     <script src="/assets/main.js"></script>
     {% if extraScript %}<script src="{{ extraScript }}"></script>{% endif %}
+    {% if extraScripts %}{% for s in extraScripts %}<script src="{{ s }}"></script>{% endfor %}{% endif %}
     {% if inlineScript %}<script>{{ inlineScript | safe }}</script>{% endif %}
 </body>
 </html>

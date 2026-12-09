@@ -1,109 +1,16 @@
-<!DOCTYPE html>
-<html lang="gl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cacofonía dun buraco negro supermasivo — TWISTORES</title>
-    <meta name="description" content="Un xigantesco estampido sónico e unha profunda cacofonía periódica emanaron do buraco negro supermasivo Powehi, no centro da galaxia M87. Que é o son máis grave da natureza?">
-    <meta name="author" content="Silvino Díaz Carreras">
-    <meta name="robots" content="index,follow">
-    <meta name="theme-color" content="#F4EFE6">
-    <link rel="icon" href="../assets/img/favicon.png" type="image/png">
-    <link rel="canonical" href="https://twistores.vercel.app/pages/cacofonia-buraco-negro.html">
-    <meta property="og:site_name" content="TWISTORES">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="Cacofonía dun buraco negro supermasivo — TWISTORES">
-    <meta property="og:description" content="Un xigantesco estampido sónico e unha profunda cacofonía periódica emanaron do buraco negro supermasivo Powehi, no centro da galaxia M87. Que é o son máis grave da natureza?">
-    <meta property="og:url" content="https://twistores.vercel.app/pages/cacofonia-buraco-negro.html">
-    <meta property="og:image" content="https://twistores.vercel.app/assets/img/m87-black-hole.jpeg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Cacofonía dun buraco negro supermasivo — TWISTORES">
-    <meta name="twitter:description" content="Un xigantesco estampido sónico e unha profunda cacofonía periódica emanaron do buraco negro supermasivo Powehi, no centro da galaxia M87. Que é o son máis grave da natureza?">
-    <meta name="twitter:image" content="https://twistores.vercel.app/assets/img/m87-black-hole.jpeg">
-    <link rel="stylesheet" href="../style.css">
-    <style>
-        .article-figure {
-            margin: 2rem 0;
-            text-align: center;
-        }
-        .article-figure img {
-            width: 100%;
-            max-width: 820px;
-            border-radius: 8px;
-            display: block;
-            margin: 0 auto;
-        }
-        .article-figure figcaption {
-            margin-top: 0.6rem;
-            font-size: 0.82rem;
-            opacity: 0.6;
-            font-style: italic;
-        }
-        .video-wrap {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            border-radius: 8px;
-            margin: 1.5rem 0;
-            background: #000;
-        }
-        .video-wrap iframe {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            border: 0;
-        }
-        .soundcloud-wrap {
-            margin: 1.5rem 0;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        .article-note {
-            font-size: 0.85rem;
-            opacity: 0.6;
-            text-align: center;
-            margin-top: -0.8rem;
-            margin-bottom: 1.5rem;
-            font-style: italic;
-        }
-    </style>
-<link rel="stylesheet" href="../assets/editorial-system.css">
-    <script src="../assets/theme-init.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-</head>
-<body class="editorial-site">
-
-    <header>
-        <div class="header-inner">
-            <a class="site-logo" href="/">TWISTORES</a>
-            <nav id="main-nav">
-                <ul id="nav-list">
-                    <li><a href="/" data-i18n="nav_home">Inicio</a></li>
-                    <li><a href="articulos.html" class="active" data-i18n="nav_articles">Artículos</a></li>
-                    <li><a href="eventos.html" data-i18n="nav_livecoding">Live Coding</a></li>
-                    <li><a href="soundscapes.html" data-i18n="nav_soundscapes">Soundscapes</a></li>
-                    <li><a href="laboratorio-sintesis-sc.html" data-i18n="nav_lab">Laboratorio</a></li>
-                    <li><a href="ia-ml.html" data-i18n="nav_ia">IA / Machine Learning</a></li>
-                    
-                    <li><a href="about.html" data-i18n="nav_about">Acerca de</a></li>
-                </ul>
-            </nav>
-            <div class="header-controls">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">☀</button>
-                <div class="lang-switcher">
-                    <button class="lang-btn active" data-lang="gl">GL</button>
-                    <button class="lang-btn" data-lang="es">ES</button>
-                    <button class="lang-btn" data-lang="en">EN</button>
-                </div>
-                <button class="nav-toggle" id="nav-toggle" aria-label="Menú">☰</button>
-            </div>
-        </div>
-    </header>
-
-    <main class="container">
+---
+layout: layouts/base.njk
+permalink: /pages/cacofonia-buraco-negro.html
+lang: "gl"
+activeNav: "articles"
+bodyClass: "editorial-site"
+title: "Cacofonía dun buraco negro supermasivo — TWISTORES"
+description: "Un xigantesco estampido sónico e unha profunda cacofonía periódica emanaron do buraco negro supermasivo Powehi, no centro da galaxia M87. Que é o son máis grave da natureza?"
+ogType: "article"
+ogImage: "https://twistores.vercel.app/assets/img/m87-black-hole.jpeg"
+extraHead: "<style>\n        .article-figure {\n            margin: 2rem 0;\n            text-align: center;\n        }\n        .article-figure img {\n            width: 100%;\n            max-width: 820px;\n            border-radius: 8px;\n            display: block;\n            margin: 0 auto;\n        }\n        .article-figure figcaption {\n            margin-top: 0.6rem;\n            font-size: 0.82rem;\n            opacity: 0.6;\n            font-style: italic;\n        }\n        .video-wrap {\n            position: relative;\n            padding-bottom: 56.25%;\n            height: 0;\n            overflow: hidden;\n            border-radius: 8px;\n            margin: 1.5rem 0;\n            background: #000;\n        }\n        .video-wrap iframe {\n            position: absolute;\n            top: 0; left: 0;\n            width: 100%; height: 100%;\n            border: 0;\n        }\n        .soundcloud-wrap {\n            margin: 1.5rem 0;\n            border-radius: 8px;\n            overflow: hidden;\n        }\n        .article-note {\n            font-size: 0.85rem;\n            opacity: 0.6;\n            text-align: center;\n            margin-top: -0.8rem;\n            margin-bottom: 1.5rem;\n            font-style: italic;\n        }\n    </style>"
+---
+<main class="container">
         <article class="article-shell article-content">
 
             <div class="page-header fade-in">
@@ -289,40 +196,3 @@
 
         </article>
     </main>
-
-    <footer>
-        <div class="footer-inner">
-            <div class="footer-brand">
-                <a class="site-logo" href="/">TWISTORES</a>
-                <p data-i18n="footer_desc">Artículos sobre música, investigación, live coding y escucha de campo.</p>
-            </div>
-            <div class="footer-col">
-                <h4 data-i18n="footer_sections">Secciones</h4>
-                <ul>
-                    <li><a href="articulos.html" data-i18n="nav_articles">Artículos</a></li>
-                    <li><a href="eventos.html" data-i18n="nav_livecoding">Live Coding</a></li>
-                    <li><a href="soundscapes.html" data-i18n="nav_soundscapes">Soundscapes</a></li>
-                    <li><a href="laboratorio-sintesis-sc.html" data-i18n="nav_lab">Laboratorio</a></li>
-                    <li><a href="ia-ml.html" data-i18n="nav_ia">IA / Machine Learning</a></li>
-                    
-                    <li><a href="about.html" data-i18n="nav_about">Acerca de</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4 data-i18n="footer_project">Proyecto</h4>
-                <ul>
-                    <li><a href="cacofonia-buraco-negro.html">Cacofonía dun buraco negro</a></li>
-                    <li><a href="son-do-sars-cov-2.html">O son do SARS-CoV-2</a></li>
-                    <li><a href="articulos.html">Arquivo de artigos</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2026 TWISTORES</p>
-            <p data-i18n="footer_copy">// hecho con código y café ☕</p>
-        </div>
-    </footer>
-
-    <script src="../assets/main.js"></script>
-</body>
-</html>
