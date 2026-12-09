@@ -334,7 +334,11 @@ const T = {
         ia_esc50_r2_acc:        "entre 85 % e 86,6 %",
         ia_esc50_r3_model:      "<code>resnet34</code>, 8 épocas",
         ia_esc50_r4_split:      "<em>fold</em> 5 oficial",
-        theme_toggle_label:     "Cambiar tema claro/escuro"
+        theme_toggle_label:     "Cambiar tema claro/escuro",
+        search_open_label:      "Buscar no arquivo (⌘K)",
+        search_placeholder:     "Buscar artigos, sesións SC, soundscapes, IA…",
+        search_empty:           "Non se atoparon resultados.",
+        search_hint:            "Escribe para buscar en todas as páxinas de TWISTORES."
     },
 
     es: {
@@ -635,7 +639,11 @@ const T = {
         ia_esc50_r2_acc:        "entre 85 % y 86,6 %",
         ia_esc50_r3_model:      "<code>resnet34</code>, 8 épocas",
         ia_esc50_r4_split:      "<em>fold</em> 5 oficial",
-        theme_toggle_label:     "Cambiar tema claro/oscuro"
+        theme_toggle_label:     "Cambiar tema claro/oscuro",
+        search_open_label:      "Buscar en el archivo (⌘K)",
+        search_placeholder:     "Buscar artículos, sesiones SC, soundscapes, IA…",
+        search_empty:           "No se encontraron resultados.",
+        search_hint:            "Escribe para buscar en todas las páginas de TWISTORES."
     },
 
     en: {
@@ -934,7 +942,11 @@ const T = {
         ia_esc50_r2_acc:        "85% to 86.6%",
         ia_esc50_r3_model:      "<code>resnet34</code>, 8 epochs",
         ia_esc50_r4_split:      "official <em>fold</em> 5",
-        theme_toggle_label:     "Toggle light/dark theme"
+        theme_toggle_label:     "Toggle light/dark theme",
+        search_open_label:      "Search archive (⌘K)",
+        search_placeholder:     "Search articles, SC sessions, soundscapes, AI…",
+        search_empty:           "No matching pages found.",
+        search_hint:            "Type to search across all TWISTORES pages."
     }
 };
 
@@ -1651,6 +1663,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Social icons + Share menus (links & article share already injected above)
     initShareButtons();
     initLiteEmbeds();
+    initSiteSearch();
 
     // Ensure scrollable code blocks are keyboard-focusable (WCAG 2.1.1)
     document.querySelectorAll('pre').forEach(el => {
@@ -1913,5 +1926,164 @@ function initLiteEmbeds() {
                 btn.replaceWith(iframe);
             } catch {}
         });
+    });
+}
+
+// ── Static Site Search (⌘K / Ctrl+K) ──────────────────────────────────────────
+function initSiteSearch() {
+    const controls = document.querySelector('.header-controls');
+    if (!controls || controls.querySelector('.search-trigger')) return;
+
+    const trigger = document.createElement('button');
+    trigger.className = 'search-trigger';
+    trigger.type = 'button';
+    trigger.setAttribute('aria-label', t('search_open_label'));
+    trigger.title = t('search_open_label');
+    trigger.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
+    controls.insertAdjacentElement('afterbegin', trigger);
+
+    const dialog = document.createElement('dialog');
+    dialog.className = 'site-search-dialog';
+    dialog.setAttribute('aria-label', t('search_open_label'));
+    dialog.innerHTML = `
+        <div class="site-search-head">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="site-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="${escapeAttr(t('search_placeholder'))}" aria-label="${escapeAttr(t('search_placeholder'))}">
+            <button class="site-search-close" type="button" aria-label="Cerrar">ESC</button>
+        </div>
+        <div class="site-search-results" role="region" aria-live="polite"></div>
+    `;
+    document.body.appendChild(dialog);
+
+    const input = dialog.querySelector('.site-search-input');
+    const closeBtn = dialog.querySelector('.site-search-close');
+    const resultsEl = dialog.querySelector('.site-search-results');
+    let indexCache = null;
+
+    const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    async function loadIndex() {
+        if (indexCache) return indexCache;
+        const prefix = window.location.pathname.includes('/pages/') ? '../' : '';
+        try {
+            const res = await fetch(`${prefix}assets/search-index.json`);
+            if (!res.ok) return [];
+            const data = await res.json();
+            indexCache = Array.isArray(data) ? data.map(item => ({
+                ...item,
+                _title: norm(item.title),
+                _headings: norm(item.headings),
+                _desc: norm(item.description),
+                _text: norm(item.text),
+                _cat: norm(item.category)
+            })) : [];
+            return indexCache;
+        } catch {
+            return [];
+        }
+    }
+
+    function renderResults(items, query) {
+        resultsEl.textContent = '';
+        if (!query) {
+            const hint = document.createElement('p');
+            hint.className = 'site-search-empty';
+            hint.textContent = t('search_hint');
+            resultsEl.appendChild(hint);
+            return;
+        }
+        if (!items.length) {
+            const empty = document.createElement('p');
+            empty.className = 'site-search-empty';
+            empty.textContent = t('search_empty');
+            resultsEl.appendChild(empty);
+            return;
+        }
+        const prefix = window.location.pathname.includes('/pages/') ? '../' : '';
+        items.slice(0, 10).forEach(item => {
+            const a = document.createElement('a');
+            a.className = 'site-search-item';
+            a.href = `${prefix}${item.url.replace(/^\/+/, '')}`;
+
+            const meta = document.createElement('span');
+            meta.className = 'site-search-item-meta';
+            meta.textContent = item.category;
+
+            const title = document.createElement('span');
+            title.className = 'site-search-item-title';
+            title.textContent = item.title;
+
+            a.append(meta, title);
+            if (item.description) {
+                const desc = document.createElement('span');
+                desc.className = 'site-search-item-desc';
+                desc.textContent = item.description;
+                a.appendChild(desc);
+            }
+            resultsEl.appendChild(a);
+        });
+    }
+
+    async function runSearch() {
+        const q = norm(input.value.trim());
+        if (!q) {
+            renderResults([], '');
+            return;
+        }
+        const tokens = q.split(/\s+/).filter(Boolean);
+        const docs = await loadIndex();
+        const scored = [];
+        for (const doc of docs) {
+            let score = 0;
+            let matchedAll = true;
+            for (const tok of tokens) {
+                let s = 0;
+                if (doc._title.includes(tok)) s += 4;
+                if (doc._cat.includes(tok)) s += 3;
+                if (doc._headings.includes(tok)) s += 2;
+                if (doc._desc.includes(tok)) s += 1.5;
+                if (doc._text.includes(tok)) s += 1;
+                if (s === 0) { matchedAll = false; break; }
+                score += s;
+            }
+            if (matchedAll) scored.push({ doc, score });
+        }
+        scored.sort((a, b) => b.score - a.score);
+        renderResults(scored.map(s => s.doc), q);
+    }
+
+    async function openSearch() {
+        if (!dialog.open) {
+            dialog.showModal();
+        }
+        input.placeholder = t('search_placeholder');
+        input.setAttribute('aria-label', t('search_placeholder'));
+        input.focus();
+        input.select();
+        await loadIndex();
+        runSearch();
+    }
+
+    trigger.addEventListener('click', openSearch);
+    closeBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => {
+        if (e.target === dialog) dialog.close();
+    });
+    input.addEventListener('input', runSearch);
+
+    document.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (dialog.open) dialog.close();
+            else openSearch();
+        }
+    });
+
+    document.addEventListener('languageChanged', () => {
+        trigger.setAttribute('aria-label', t('search_open_label'));
+        trigger.title = t('search_open_label');
+        dialog.setAttribute('aria-label', t('search_open_label'));
+        input.placeholder = t('search_placeholder');
+        input.setAttribute('aria-label', t('search_placeholder'));
     });
 }

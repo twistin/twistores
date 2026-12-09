@@ -9,11 +9,18 @@ python3 -m http.server 4173
 # Abrir http://localhost:4173/
 ```
 
-Auditoría de UI, consola, enlaces y accesibilidad (Playwright + `axe-core`):
+Regenerar feed RSS (`/feed.xml`) e índice de búsqueda estático (`assets/search-index.json`) tras añadir nuevas publicaciones:
+
+```bash
+npm run build
+# Equivalente a: npm run feed && npm run search
+```
+
+Auditoría de UI, consola, enlaces y accesibilidad (Playwright + `axe-core`, también ejecutada automáticamente en `.github/workflows/ci.yml`):
 
 ```bash
 CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  node scripts/verify-ui.mjs http://localhost:4173 / /pages/ia-ml.html /pages/ia-esc50-paisajes-sonoros.html
+  node scripts/verify-ui.mjs http://localhost:4173 / /pages/articulos.html /pages/eventos.html /pages/soundscapes.html /pages/ia-ml.html /pages/ia-esc50-paisajes-sonoros.html /pages/about.html
 ```
 
 ---

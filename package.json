@@ -4,7 +4,9 @@
   "scripts": {
     "dev": "python3 -m http.server 4173",
     "serve": "python3 -m http.server 4173",
-    "feed": "node scripts/build-feed.mjs"
+    "feed": "node scripts/build-feed.mjs",
+    "search": "node scripts/build-search-index.mjs",
+    "build": "npm run feed && npm run search"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -177,7 +177,14 @@
 
   @media (max-width: 900px) {
     .editorial-home .wrap { padding: 0 20px; }
-    .editorial-home .topbar { padding: 14px 20px; gap: 8px; }
+    .editorial-home .topbar { padding: 14px 16px; gap: 6px; }
+    .editorial-home .brand { font-size: 16px; gap: 8px; }
+    .editorial-home .brand-mark { width: 28px; height: 28px; }
+    .editorial-home .header-controls { gap: 0; }
+    .editorial-home .search-trigger,
+    .editorial-home .theme-toggle,
+    .editorial-home .nav-toggle { min-width: 38px; padding: 0; }
+    .editorial-home .lang-btn { min-width: 28px; padding: 0 2px; }
     .editorial-home #main-nav { margin-left: 0; }
     .editorial-home .nav-toggle { display: inline-flex; }
     .editorial-home #nav-list {
