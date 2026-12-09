@@ -18,6 +18,10 @@
     <meta property="og:image" content="https://twistores.vercel.app/assets/img/castro/1.jpg">
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="../assets/editorial-system.css">
+    <script src="../assets/theme-init.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 </head>
 <body class="editorial-site">
 
@@ -65,7 +69,7 @@
                 <p data-i18n="ia_esc50_problem">¿Puede una red neuronal escuchar un paisaje sonoro y distinguir quién lo produce? Puede ser la vida animal (biofonía), la actividad humana (antropofonía) o los fenómenos físicos, como la lluvia, el viento o el mar (geofonía). Son las tres categorías de la ecología acústica de Bernie Krause. Las he usado para clasificar fragmentos de 5 segundos y también para analizar grabaciones de campo largas, ventana a ventana.</p>
 
                 <div class="ml-audio-block">
-                    <p class="section-label">// muestra de campo · O Castro de Vigo (referencia acústica)</p>
+                    <p class="section-label" data-i18n="ia_esc50_audio_label">// muestra de campo · O Castro de Vigo (referencia acústica)</p>
                     <audio controls preload="none" src="../assets/audio/castro/1.mp3" aria-label="Muestra de audio de paisaje sonoro"></audio>
                 </div>
             </section>
@@ -97,30 +101,30 @@
                     <table style="width:100%; border-collapse:collapse; font-size:0.95rem;">
                         <thead>
                             <tr style="border-bottom:2px solid var(--ed-line); text-align:left;">
-                                <th style="padding:10px 12px;">Modelo</th>
-                                <th style="padding:10px 12px;">División</th>
-                                <th style="padding:10px 12px; font-variant-numeric:tabular-nums;">Precisión</th>
+                                <th style="padding:10px 12px;" data-i18n="ia_esc50_th_model">Modelo</th>
+                                <th style="padding:10px 12px;" data-i18n="ia_esc50_th_split">División</th>
+                                <th style="padding:10px 12px; font-variant-numeric:tabular-nums;" data-i18n="ia_esc50_th_acc">Precisión</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr style="border-bottom:1px solid var(--ed-line);">
-                                <td style="padding:10px 12px;"><code>resnet18</code>, 4 épocas</td>
-                                <td style="padding:10px 12px;">aleatoria (con fuga)</td>
+                                <td style="padding:10px 12px;" data-i18n="ia_esc50_r1_model"><code>resnet18</code>, 4 épocas</td>
+                                <td style="padding:10px 12px;" data-i18n="ia_esc50_r1_split">aleatoria (con fuga)</td>
                                 <td style="padding:10px 12px; font-variant-numeric:tabular-nums;">86,6 %</td>
                             </tr>
                             <tr style="border-bottom:1px solid var(--ed-line);">
-                                <td style="padding:10px 12px;"><code>resnet18</code>, 4 épocas</td>
-                                <td style="padding:10px 12px;">5 <em>folds</em> oficiales</td>
-                                <td style="padding:10px 12px; font-variant-numeric:tabular-nums;">entre 85 % y 86,6 %</td>
+                                <td style="padding:10px 12px;" data-i18n="ia_esc50_r1_model"><code>resnet18</code>, 4 épocas</td>
+                                <td style="padding:10px 12px;" data-i18n="ia_esc50_r2_split">5 <em>folds</em> oficiales</td>
+                                <td style="padding:10px 12px; font-variant-numeric:tabular-nums;" data-i18n="ia_esc50_r2_acc">entre 85 % y 86,6 %</td>
                             </tr>
                             <tr style="border-bottom:1px solid var(--ed-line);">
-                                <td style="padding:10px 12px;"><code>resnet34</code>, 8 épocas</td>
-                                <td style="padding:10px 12px;">aleatoria (con fuga)</td>
+                                <td style="padding:10px 12px;" data-i18n="ia_esc50_r3_model"><code>resnet34</code>, 8 épocas</td>
+                                <td style="padding:10px 12px;" data-i18n="ia_esc50_r1_split">aleatoria (con fuga)</td>
                                 <td style="padding:10px 12px; font-variant-numeric:tabular-nums;">93,1 %</td>
                             </tr>
                             <tr style="border-bottom:1px solid var(--ed-line);">
-                                <td style="padding:10px 12px;"><code>resnet34</code>, 8 épocas</td>
-                                <td style="padding:10px 12px;"><em>fold</em> 5 oficial</td>
+                                <td style="padding:10px 12px;" data-i18n="ia_esc50_r3_model"><code>resnet34</code>, 8 épocas</td>
+                                <td style="padding:10px 12px;" data-i18n="ia_esc50_r4_split"><em>fold</em> 5 oficial</td>
                                 <td style="padding:10px 12px; font-variant-numeric:tabular-nums;">88,4 %</td>
                             </tr>
                         </tbody>

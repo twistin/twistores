@@ -1,6 +1,5 @@
 /* TWISTORES / Instrumento Contemporáneo system. Shared across archive, reading and practice.
    Space: 8 / 16 / 24 / 32 / 48 / 64 / 96. Accent communicates action. */
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 body.editorial-site {
  --ed-paper:#F3F3EF; --ed-ink:#121418; --ed-muted:#595E68; --ed-line:#DCDCD4; --ed-blue:#B83200; --ed-orange:#FF4D00; --ed-acid:#D4FF33;
  --sans:'Archivo',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
@@ -23,6 +22,10 @@ body.editorial-site a { color:var(--ed-blue); }
 body.editorial-site a:hover { text-decoration:underline; text-underline-offset:5px; }
 body.editorial-site :is(.btn,.tag,.card,.session-log-card,.sidebar-widget,.lab-family-band,.about-sidebar-box,.session-card,.soundscape-full,.article-keyline) { box-shadow:none; }
 body.editorial-site .fade-in { opacity:1; transform:none; transition:none; }
+@media (prefers-reduced-motion: reduce) {
+ html { scroll-behavior:auto; }
+ body.editorial-site *, body.editorial-site *::before, body.editorial-site *::after { animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+}
 body.editorial-site .container { max-width:1140px; padding-left:32px; padding-right:32px; }
 body.editorial-site .status-text { color:var(--ed-blue); }
 /* Global masthead and navigation */
@@ -212,7 +215,11 @@ body.editorial-site .roads-main .hero-title { color:var(--ed-ink); font-family:v
  body.editorial-site > footer { margin-top:64px; }
 }
 @media(max-width:360px) { body.editorial-site .site-logo { font-size:20px; } body.editorial-site .lang-btn { padding:8px 4px; } }
-@media(prefers-reduced-motion:reduce) { body.editorial-site .fade-in { opacity:1; transform:none; transition:none; } }
+@media(prefers-reduced-motion:reduce) { body.editorial-site .fade-in { opacity:1; transform:none; transition:none; }
+@media (prefers-reduced-motion: reduce) {
+ html { scroll-behavior:auto; }
+ body.editorial-site *, body.editorial-site *::before, body.editorial-site *::after { animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+} }
 body.editorial-site .ed-lab-introduction { max-width:65ch; margin:0 0 48px; color:var(--ed-muted); }
 body.editorial-site .ed-academic-link { margin:24px 0; font-size:15px; }
 /* Standalone teaching resources retain their working JS and native controls. */

@@ -323,7 +323,18 @@ const T = {
         ia_esc50_learned_2:     "Que a forma de dividir os datos depende de como se crearon. En audio, os fragmentos dunha mesma gravación comparten sala, micrófono e fonte, e o modelo aprende a recoñecelos.",
         ia_esc50_learned_3:     "Que a fuga non sempre se ve na precisión. Ás veces aparece primeiro na perda de validación, e medra coa capacidade do modelo e o número de épocas.",
         ia_esc50_learned_4:     "Que elixir a «mellor época» mirando a validación tamén é unha forma sutil de facer trampa.",
-        ia_esc50_learned_5:     "Que con 216 clips de validación, unha diferenza de 1 ou 2 puntos entra dentro do ruído. Para dar unha cifra cómpre validación cruzada."
+        ia_esc50_learned_5:     "Que con 216 clips de validación, unha diferenza de 1 ou 2 puntos entra dentro do ruído. Para dar unha cifra cómpre validación cruzada.",
+        ia_esc50_audio_label:   "// mostra de campo · O Castro de Vigo (referencia acústica)",
+        ia_esc50_th_model:      "Modelo",
+        ia_esc50_th_split:      "División",
+        ia_esc50_th_acc:        "Precisión",
+        ia_esc50_r1_model:      "<code>resnet18</code>, 4 épocas",
+        ia_esc50_r1_split:      "aleatoria (con fuga)",
+        ia_esc50_r2_split:      "5 <em>folds</em> oficiais",
+        ia_esc50_r2_acc:        "entre 85 % e 86,6 %",
+        ia_esc50_r3_model:      "<code>resnet34</code>, 8 épocas",
+        ia_esc50_r4_split:      "<em>fold</em> 5 oficial",
+        theme_toggle_label:     "Cambiar tema claro/escuro"
     },
 
     es: {
@@ -613,7 +624,18 @@ const T = {
         ia_esc50_learned_2:     "Que la forma de dividir los datos depende de cómo se crearon. En audio, los fragmentos de una misma grabación comparten sala, micrófono y fuente, y el modelo aprende a reconocerlos.",
         ia_esc50_learned_3:     "Que la fuga no siempre se ve en la precisión. A veces aparece primero en la pérdida de validación, y crece con la capacidad del modelo y el número de épocas.",
         ia_esc50_learned_4:     "Que elegir la «mejor época» mirando la validación también es una forma sutil de hacer trampa.",
-        ia_esc50_learned_5:     "Que con 216 clips de validación, una diferencia de 1 o 2 puntos entra dentro del ruido. Para dar una cifra hace falta validación cruzada."
+        ia_esc50_learned_5:     "Que con 216 clips de validación, una diferencia de 1 o 2 puntos entra dentro del ruido. Para dar una cifra hace falta validación cruzada.",
+        ia_esc50_audio_label:   "// muestra de campo · O Castro de Vigo (referencia acústica)",
+        ia_esc50_th_model:      "Modelo",
+        ia_esc50_th_split:      "División",
+        ia_esc50_th_acc:        "Precisión",
+        ia_esc50_r1_model:      "<code>resnet18</code>, 4 épocas",
+        ia_esc50_r1_split:      "aleatoria (con fuga)",
+        ia_esc50_r2_split:      "5 <em>folds</em> oficiales",
+        ia_esc50_r2_acc:        "entre 85 % y 86,6 %",
+        ia_esc50_r3_model:      "<code>resnet34</code>, 8 épocas",
+        ia_esc50_r4_split:      "<em>fold</em> 5 oficial",
+        theme_toggle_label:     "Cambiar tema claro/oscuro"
     },
 
     en: {
@@ -901,7 +923,18 @@ const T = {
         ia_esc50_learned_2:     "How you split data depends on how it was created. In audio, clips from the same recording share room, microphone and source, and the model learns to recognize them.",
         ia_esc50_learned_3:     "Leakage does not always show up in accuracy first. Sometimes it appears in validation loss and grows with model capacity and epochs.",
         ia_esc50_learned_4:     "Picking the «best epoch» by looking at validation is also a subtle form of cheating.",
-        ia_esc50_learned_5:     "With 216 validation clips, a 1- or 2-point difference is within noise. Reporting a solid number requires cross-validation."
+        ia_esc50_learned_5:     "With 216 validation clips, a 1- or 2-point difference is within noise. Reporting a solid number requires cross-validation.",
+        ia_esc50_audio_label:   "// field sample · O Castro, Vigo (acoustic reference)",
+        ia_esc50_th_model:      "Model",
+        ia_esc50_th_split:      "Split",
+        ia_esc50_th_acc:        "Accuracy",
+        ia_esc50_r1_model:      "<code>resnet18</code>, 4 epochs",
+        ia_esc50_r1_split:      "random (with leakage)",
+        ia_esc50_r2_split:      "5 official <em>folds</em>",
+        ia_esc50_r2_acc:        "85% to 86.6%",
+        ia_esc50_r3_model:      "<code>resnet34</code>, 8 epochs",
+        ia_esc50_r4_split:      "official <em>fold</em> 5",
+        theme_toggle_label:     "Toggle light/dark theme"
     }
 };
 
@@ -1504,14 +1537,23 @@ function ensureSkipLink() {
 }
 
 // ── Theme Engine ──────────────────────────────────────────────────────────────
-let currentTheme = localStorage.getItem('twistores-theme') || (document.body.classList.contains('editorial-site') ? 'light' : 'dark');
+let currentTheme = document.documentElement.getAttribute('data-theme')
+    || localStorage.getItem('twistores-theme')
+    || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : (document.body.classList.contains('editorial-site') ? 'light' : 'dark'));
 
-function applyTheme(theme) {
+function applyTheme(theme, options = {}) {
+    const { persist = true } = options;
     currentTheme = theme;
-    localStorage.setItem('twistores-theme', theme);
+    if (persist) {
+        localStorage.setItem('twistores-theme', theme);
+    }
     document.documentElement.setAttribute('data-theme', theme);
     const btn = document.getElementById('theme-toggle');
-    if (btn) btn.textContent = theme === 'dark' ? '☀' : '🌑';
+    if (btn) {
+        btn.textContent = theme === 'dark' ? '☀' : '☾';
+        btn.setAttribute('aria-pressed', String(theme === 'dark'));
+        btn.setAttribute('aria-label', t('theme_toggle_label'));
+    }
 }
 
 // ── Init & Wiring ─────────────────────────────────────────────────────────────
@@ -1521,9 +1563,11 @@ document.addEventListener('DOMContentLoaded', () => {
     injectSocialLinks();
 
     // Apply saved preferences (preserve user language on non-article pages; lock sourceLang on monolingual articles)
-    applyTheme(currentTheme);
+    applyTheme(currentTheme, { persist: Boolean(localStorage.getItem('twistores-theme')) });
     const initialLang = pageMeta?.kind === 'article' ? pageMeta.sourceLang : currentLang;
     applyLang(initialLang, { persist: pageMeta?.kind !== 'article' });
+    const themeBtnSync = document.getElementById('theme-toggle');
+    if (themeBtnSync) themeBtnSync.setAttribute('aria-label', t('theme_toggle_label'));
     configureLanguageSwitcher(pageMeta);
     injectStructuredData(pageMeta);
     injectArticleEditorialMeta(pageMeta);
@@ -1540,7 +1584,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Lang buttons
     document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+        btn.addEventListener('click', () => {
+            applyLang(btn.dataset.lang);
+            if (themeBtn) themeBtn.setAttribute('aria-label', t('theme_toggle_label'));
+        });
     });
 
     document.querySelectorAll('.lang-switcher').forEach(group => {
