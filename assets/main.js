@@ -1595,8 +1595,26 @@ function applyTheme(theme, options = {}) {
     }
 }
 
+function stripTrackingParams() {
+    if (!window.location.search || !window.history?.replaceState) return;
+    const url = new URL(window.location.href);
+    const trackingKeys = ['fbclid', 'gclid', 'dclid', 'gbraid', 'wbraid', 'igshid', 'mc_cid', 'mc_eid', 'si', 'ref_src'];
+    let changed = false;
+    for (const key of [...url.searchParams.keys()]) {
+        if (trackingKeys.includes(key.toLowerCase()) || key.toLowerCase().startsWith('utm_')) {
+            url.searchParams.delete(key);
+            changed = true;
+        }
+    }
+    if (changed) {
+        const clean = url.pathname + (url.searchParams.toString() ? `?${url.searchParams.toString()}` : '') + url.hash;
+        window.history.replaceState(null, '', clean);
+    }
+}
+
 // ── Init & Wiring ─────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+    stripTrackingParams();
     const pageMeta = getCurrentPageMeta();
 
     injectSocialLinks();
