@@ -1,0 +1,251 @@
+---
+layout: layouts/base.njk
+permalink: /pages/sesion-08-live-coding-seis-capas.html
+lang: "es"
+activeNav: "lab"
+bodyClass: "editorial-site"
+title: "SuperCollider · Sesión 08: Seis capas sobre una rejilla común | TWISTORES"
+description: "Seis capas sobre una rejilla común: dron, pad resonante, blips, percusión euclidiana, arpegio armónico y reverberación. Cuaderno de sesión con código, vídeo y análisis espectral."
+ogType: "article"
+ogImage: "https://twistores.vercel.app/assets/img/sesion-08-poster.jpg"
+extraHead: "<style>\n  .s8-shell{min-width:0;}\n  .s8-nav{display:flex;flex-wrap:wrap;gap:10px 18px;padding:16px 0;margin:20px 0 32px;border-top:1px solid var(--ed-line);border-bottom:1px solid var(--ed-line);font:500 13px/1.5 var(--mono);}\n  .s8-nav a{color:var(--ed-blue);text-decoration:none;}\n  .s8-nav a:hover{text-decoration:underline;text-underline-offset:4px;}\n  .s8-shell h2{margin-top:48px;padding-top:20px;border-top:1px solid var(--ed-line);scroll-margin-top:32px;}\n  .s8-layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:20px 0;}\n  .s8-layer{background:var(--surface);border:1px solid var(--ed-line);border-radius:6px;padding:16px 18px;min-width:0;}\n  .s8-layer .n{font:600 11px/1.4 var(--mono);letter-spacing:.08em;color:var(--ed-blue);margin-bottom:4px;}\n  .s8-layer code{font-size:15px;font-weight:600;}\n  .s8-flow{font:13px/1.6 var(--mono);color:var(--ed-ink);background:var(--surface);border:1px solid var(--ed-line);border-radius:6px;padding:16px 18px;overflow-x:auto;white-space:pre;margin:16px 0;max-width:100%;}\n  .s8-table-wrap{overflow-x:auto;margin:20px 0;max-width:100%;}\n  .s8-table{width:100%;border-collapse:collapse;font-size:0.94rem;}\n  .s8-table th,.s8-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--ed-line);vertical-align:top;}\n  .s8-table th{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ed-muted);}\n  .s8-codebox{position:relative;margin:18px 0;max-width:100%;}\n  .s8-codebox pre{background:#0E1217;color:#E6ECEA;border:1px solid var(--ed-line);border-radius:6px;padding:44px 18px 18px;overflow-x:auto;font:13px/1.55 var(--mono);margin:0;max-width:100%;}\n  .s8-codebox pre code{background:transparent;color:#E6ECEA;padding:0;}\n  .s8-copy{position:absolute;top:10px;right:10px;background:#1C232D;color:#F3F3EF;border:1px solid #354152;border-radius:4px;font:600 11px/1 var(--mono);padding:7px 11px;min-height:32px;cursor:pointer;}\n  .s8-copy:hover{background:#FF4D00;color:#121418;border-color:#FF4D00;}\n  .s8-figure{margin:24px 0;}\n  .s8-figure video,.s8-figure img{width:100%;border-radius:6px;border:1px solid var(--ed-line);display:block;background:#0E1217;}\n  .s8-figure figcaption{font-size:0.88rem;color:var(--ed-muted);margin-top:8px;}\n  .s8-listen{margin-top:28px;padding:16px 20px;border-left:3px solid var(--ed-orange);background:var(--surface);font-size:0.95rem;color:var(--ed-muted);}\n  .s8-listen strong{color:var(--ed-ink);}\n  .s8-refs{margin-top:36px;padding-top:20px;border-top:1px solid var(--ed-line);font-size:0.88rem;color:var(--ed-muted);}\n  .s8-refs a{text-decoration:underline;text-underline-offset:4px;}\n  .s8-shell p,.s8-shell code{overflow-wrap:anywhere;}\n  @media print{.s8-nav,.s8-copy{display:none;}}\n</style>"
+inlineScript: "document.querySelectorAll('.s8-codebox').forEach(function(box){var b=document.createElement('button');b.type='button';b.className='s8-copy';b.textContent='Copiar código';b.addEventListener('click',function(){var txt=box.querySelector('code').innerText;if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar código'},1400);}).catch(function(){});}});box.appendChild(b);});"
+---
+<main class="container">
+    <article class="article-shell article-content s8-shell">
+        <div class="page-header fade-in">
+            <p><a class="btn btn-ghost" href="/pages/laboratorio-sintesis-sc.html">← Volver al Laboratorio SC</a></p>
+            <p class="section-label">// cuaderno de sesión · supercollider 3 · 13 dic 2026</p>
+            <h1>Seis capas sobre una rejilla común</h1>
+            <p class="page-intro">Un dron, un pad de resonadores, blips, percusión euclidiana, un arpegio y un espacio de reverberación. Todos los ritmos salen de un mismo contador en el servidor, y las alturas, de una misma serie armónica.</p>
+        </div>
+
+        <nav class="s8-nav" aria-label="Secciones de la sesión">
+            <a href="#arquitectura">Arquitectura</a>
+            <a href="#rejilla">Rejilla</a>
+            <a href="#blip">~blip</a>
+            <a href="#drone">~drone</a>
+            <a href="#pad">~pad</a>
+            <a href="#perc">~perc</a>
+            <a href="#arp">~arp</a>
+            <a href="#fx">~fx</a>
+            <a href="#outro">Salida</a>
+            <a href="#escucha">Escucha y espectro</a>
+            <a href="#control">Criterios</a>
+        </nav>
+
+        <p>La sesión se construyó desde un archivo en blanco, capa a capa. Cada capa expone sus parámetros como <code>NamedControl</code> para poder tocarla en vivo con <code>.set</code>. El resultado es un minuto de línea de base: las seis capas sonando sin gestos, grabadas para analizarlas antes de escribir la forma.</p>
+
+        <h2 id="arquitectura">La arquitectura de la sesión</h2>
+        <div class="s8-layers">
+            <div class="s8-layer"><div class="n">01 · SUELO</div><code>~drone</code><br>Tres sierras graves con trémolo en tresillo</div>
+            <div class="s8-layer"><div class="n">02 · MATERIA</div><code>~pad</code><br>Ocho resonadores sobre ruido rosa, saturados</div>
+            <div class="s8-layer"><div class="n">03 · ACONTECIMIENTOS</div><code>~blip</code><br>Senos agudos con cola larga, a figura fija</div>
+            <div class="s8-layer"><div class="n">04 · TIEMPO</div><code>~perc</code><br>Patrón euclidiano, cuerpo afinado y MoogFF</div>
+            <div class="s8-layer"><div class="n">05 · LÍNEA</div><code>~arp</code><br>Armónicos de la misma serie, filtro con keytracking</div>
+            <div class="s8-layer"><div class="n">06 · MEMORIA</div><code>~fx</code><br>JPverb con envíos manuales</div>
+        </div>
+        <div class="s8-flow" tabindex="0">~bpm → ~clkMaster (8 Hz, semicorcheas) → ~cnt16 (0, 1, 2, …)
+                                              ├→ ~blip  ├→ ~perc  ├→ ~arp
+~bpm → trémolo de ~drone y ~pad (subdivisiones por negra)
+~blip + ~drone + ~arp → ~fx (JPverb → LPF 2 kHz) → máster (StageLimiter)</div>
+
+        <h2 id="rejilla">Preparar el entorno: dos relojes, una sola cuenta</h2>
+        <p>SuperCollider tiene dos relojes. <code>t</code> (TempoClock) vive en el lenguaje, cuenta en negras y es el que usan Pbind, Tdef y <code>.wait</code>. Las capas, en cambio, suenan en el servidor, que no puede leer <code>t</code>. El Setup crea allí un segundo reloj: <code>~clkMaster</code>, un único <code>Impulse.kr</code> a semicorcheas, y <code>~cnt16</code>, que numera sus pulsos. El tempo se cambia siempre con <code>q.setBpm(…)</code>, que actualiza los dos relojes a la vez.</p>
+        <div class="s8-table-wrap" tabindex="0">
+            <table class="s8-table">
+                <thead>
+                    <tr><th>Figura</th><th><code>\dur</code> (lenguaje)</th><th>Segundos a 120 BPM</th><th>Hz a 120 BPM (servidor)</th><th><code>\div</code> (semicorcheas)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>blanca</td><td>2</td><td>1</td><td>1</td><td>8</td></tr>
+                    <tr><td>negra</td><td>1</td><td>0,5</td><td>2</td><td>4</td></tr>
+                    <tr><td>corchea</td><td>0,5</td><td>0,25</td><td>4</td><td>2</td></tr>
+                    <tr><td>tresillo de corchea</td><td>1/3</td><td>0,167</td><td>6</td><td>no se puede (rejilla binaria)</td></tr>
+                    <tr><td>semicorchea</td><td>0,25</td><td>0,125</td><td>8</td><td>1</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Cada capa rítmica lee la cuenta y deriva de ella su propio disparo. Se usa <code>Changed</code> y no un <code>Impulse</code> propio por dos razones. La primera: un Impulse en cada capa sería un metrónomo distinto por capa, sin tiempo fuerte común. La segunda: si se tomara el pulso de <code>~clkMaster</code> y el número de <code>~cnt16</code> por separado, vendrían de dos nodos cuyo orden de cálculo puede cambiar, y algunos golpes caerían una semicorchea tarde. Con <code>Changed</code>, el pulso es el propio cambio del número.</p>
+        <div class="s8-codebox"><pre><code>cnt  = ~cnt16.kr.first;                              // .kr devuelve un array: .first extrae la señal
+trig = Changed.kr(cnt) * ((cnt % \div.kr(4)) &lt; 1);    // un golpe cada \div semicorcheas</code></pre></div>
+
+        <h2 id="blip">~blip · Acontecimientos a figura fija</h2>
+        <div class="s8-codebox"><pre><code>(
+~blip.fadeTime_(4).play;
+~blip = {
+	var sig, cnt, trig, notes;
+	cnt  = ~cnt16.kr.first;
+	trig = Changed.kr(cnt) * ((cnt % \div.kr(8)) &lt; 1);   // 8 = blanca
+	notes = [66, 78, 82, 86];
+	sig = SinOsc.ar(TChoose.kr(trig, \notes.kr(notes)).midicps);
+	sig = sig * Env.perc(0.002, \rel.kr(6, 1), 1, -30).ar(0, trig);
+	Pan2.ar(sig * \db.kr(-10).dbamp, 0)
+};
+)</code></pre></div>
+        <div class="s8-table-wrap" tabindex="0">
+            <table class="s8-table">
+                <thead>
+                    <tr><th>Control</th><th>Función y efecto audible</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>\div</code></td><td>Figura en semicorcheas: 8 blanca, 4 negra, 2 corchea, 6 negra con puntillo (se desplaza contra el compás).</td></tr>
+                    <tr><td><code>\notes</code></td><td>Campo de cuatro alturas MIDI; se cambia con <code>.set</code> sin redefinir (siempre cuatro valores).</td></tr>
+                    <tr><td><code>\rel</code></td><td>Cola de la envolvente. Con curva −30 casi toda la energía cae en los primeros instantes.</td></tr>
+                    <tr><td><code>\db</code></td><td>Nivel en decibelios.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 id="drone">~drone · El suelo</h2>
+        <div class="s8-codebox"><pre><code>(
+~drone.fadeTime_(8).play;
+~drone = {
+	var sig, freq;
+	freq = \midi.kr([18, 30, 35], 3).midicps;
+	sig = LFSaw.ar(freq + [0, 0.3, 0.7]);
+	sig = Splay.ar(sig);
+	sig = sig.blend(sig * LFPulse.ar(~bpm.kr.first / 60 * \sub.kr(3), [0, 0.5], \width.kr(0.3)), \depth.kr(0.75, 2));
+	sig = RLPF.ar(sig, \cutoff.kr(1500, 2), \rq.kr(0.15, 2));
+	sig * \db.kr(-24, 2).dbamp;
+};
+)</code></pre></div>
+        <p>Las tres notas forman octava y cuarta, así que algunos armónicos de una caen casi encima de los de otra y producen batidos lentos repartidos por el espectro. La nota 18 (23 Hz) está en el límite entre pulso y tono: sus armónicos, separados solo 23 Hz, se rozan dentro de cada banda crítica del oído y dan la rugosidad. El trémolo en ping-pong se calcula a partir del tempo: <code>\sub 3</code> es un tresillo de corchea contra la rejilla binaria (tensión) y <code>\sub 4</code> lo alinea con las semicorcheas (resolución).</p>
+
+        <h2 id="pad">~pad · Resonadores sobre ruido</h2>
+        <div class="s8-codebox"><pre><code>(
+~pad.fadeTime_(8).play;
+~pad = {
+	var sig, arms, rq;
+	arms = (1..8);
+	sig = PinkNoise.ar(1 ! 8);
+	rq = \rq.kr(0.005, 3);
+	sig = BPF.ar(sig, \midi.kr(65, 4).midicps * arms, rq, rq.sqrt.reciprocal);   // ganancia 1/√rq
+	sig = tanh(sig * \drive.kr(12, 2));
+	sig = sig * LFPulse.ar(~bpm.kr.first / 60 * \sub.kr(3)).range(1 - \depth.kr(0.6, 2), 1).lag(0.02);
+	sig = Splay.ar(sig, \spread.kr(0.8, 2));
+	sig * \db.kr(-14, 2).dbamp;
+};
+)</code></pre></div>
+        <p>Con <code>\rq</code> muy estrecho, cada banda de ruido se convierte en una altura casi pura que tarda en asentarse; abierto, suena a viento. La saturación con <code>tanh</code> aplana las fluctuaciones del ruido y añade armónicos impares, a cambio de reducir el contraste entre esos dos extremos. En la sesión el pad se llevó a <code>\midi 30</code>, la misma fundamental que el dron.</p>
+
+        <h2 id="perc">~perc · Esqueleto euclidiano</h2>
+        <div class="s8-codebox"><pre><code>(
+~perc.fadeTime_(4).play;
+~perc = {
+	var sig, cnt, hits, hit, trig, env, fenv, freq, cutoff;
+	cnt  = ~cnt16.kr.first;
+	hits = \hits.kr(5);
+	hit  = ((cnt * hits) % \steps.kr(16)) &lt; hits;           // reparto euclidiano
+	trig = Changed.kr(cnt) * hit;
+	fenv = Env.perc(0.002, \frel.kr(0.08, 1), 1, -4).ar(0, trig);
+	env  = Env.perc(0.001, \rel.kr(0.12, 1), 1, -6).ar(0, trig);
+	freq = \midi.kr(40).midicps * Env([4, 1], [0.012], \exp).ar(0, trig);   // golpe de afinación
+	sig  = SinOsc.ar(freq);
+	sig  = sig + (PinkNoise.ar(\noise.kr(0.3)) * env);
+	sig  = (sig * \drive.kr(1.8, 2)).fold2(1);
+	cutoff = (\cutoff.kr(1200, 2) + (fenv * \fdepth.kr(3000, 1))).clip(40, 18000);
+	sig  = MoogFF.ar(sig, cutoff, \gain.kr(2.2, 2));
+	Pan2.ar(sig * env * \db.kr(-12, 2).dbamp, 0)
+};
+)</code></pre></div>
+        <p><code>\hits 3, \steps 8</code> da el tresillo cubano; <code>5, 8</code>, el cinquillo; <code>7, 16</code>, una figura asimétrica y tensa. El filtro en escalera de MoogFF pierde graves al subir la resonancia (<code>\gain</code>), y el cuerpo por debajo de unos 65 Hz no lo reproducen unos monitores pequeños: los dos motivos por los que la capa puede sonar más débil de lo que marca el medidor.</p>
+
+        <h2 id="arp">~arp · Armónicos de la misma serie</h2>
+        <div class="s8-codebox"><pre><code>(
+~arp.fadeTime_(4).play;
+~arp = {
+	var sig, cnt, trig, freq, env, fenv, cutoff, pan;
+	cnt  = ~cnt16.kr.first;
+	trig = Changed.kr(cnt) * ((cnt % \div.kr(2)) &lt; 1);
+	freq = \midi.kr(30).midicps * TChoose.kr(trig, [1, 3, 5, 7, 9]) * TChoose.kr(trig, [2, 4, 8]);
+	env  = Env.perc(0.002, \rel.kr(0.25, 2), 1, -6).ar(0, trig);
+	fenv = Env.perc(0.001, \frel.kr(0.12, 1), 1, -4).ar(0, trig);
+	sig  = Saw.ar(freq * (\cents.kr(8, 2) / 100 * [-1, 1]).midiratio);
+	cutoff = (\cutoff.kr(800, 2) + (freq * \keytrack.kr(0.8, 2)) + (fenv * \fdepth.kr(2500, 1))).clip(40, 16000);
+	sig  = RLPF.ar(sig, cutoff, \rq.kr(0.3, 2));
+	pan  = TRand.kr(-0.85, 0.85, trig);
+	sig  = Balance2.ar(sig[0], sig[1], pan);
+	sig * env * \db.kr(-16, 2).dbamp
+};
+)
+
+~arp.set(\midi, 30 - 24);   // la decisión tímbrica de la sesión</code></pre></div>
+        <p>Con <code>\midi 30 − 24</code> (nota 6, unos 11,6 Hz), cada nota del arpegio cae sobre un armónico que el dron y el pad ya contienen: sobre la serie de 46,25 Hz (nota 30) o sobre la de 23 Hz (nota 18). El arpegio deja de añadir frecuencias nuevas y pasa a encender, una tras otra, armónicos de un espectro común. El oído lo fusiona con el dron: el timbre gana homogeneidad y solidez a cambio de que el arpegio deje de oírse como una voz independiente.</p>
+
+        <h2 id="fx">~fx · Espacio</h2>
+        <div class="s8-codebox"><pre><code>(
+~fx.fadeTime_(2).play;
+~fx = {
+	var sig;
+	sig = ~blip.ar(2) * 0.3;
+	sig = sig + (~drone.ar(2) * 0.1);
+	sig = sig + (~arp.ar(2) * 0.4);
+	sig = LPF.ar(JPverb.ar(sig, t60: 2.0, damp: 0.0, size: 1.0, earlyDiff: 0.707, modDepth: 0.1, modFreq: 2.0,
+		low: 0.5, mid: 1.0, high: 1.0, lowcut: 500.0, highcut: 2000.0), 2000);
+};
+)</code></pre></div>
+        <p>En JPverb, <code>lowcut</code> y <code>highcut</code> no son filtros: son los puntos de cruce que dividen la cola en tres bandas, cuyo tiempo multiplican <code>low</code>, <code>mid</code> y <code>high</code>. Con <code>low 0.5</code>, lo que queda por debajo de 500 Hz decae el doble de rápido y la cola no embarra los graves. El dron se envía poco: un sonido sostenido reverberado no gana espacio, solo se acumula consigo mismo.</p>
+
+        <h2 id="outro">Salida con Tdef</h2>
+        <div class="s8-codebox"><pre><code>(
+Tdef(\outro, {
+	"1. quitar brillo".postln;
+	p[\arp].set(\cutoff, 400, \fdepth, 500);   // reducción espectral antes de quitar capas
+	8.wait;                                     // .wait cuenta en negras de t: 8 negras = 4 s
+	"2. sale blip".postln;    p[\blip].end(6);  12.wait;   // .end cuenta en segundos
+	"3. sale drone".postln;   p[\drone].end(6); 12.wait;
+	"4. sale arp".postln;     p[\arp].end(6);   12.wait;
+	"5. sale perc".postln;    p[\perc].end(6);  12.wait;
+	"6. sale pad".postln;     p[\pad].end(6);   12.wait;
+	"7. cola de la reverb".postln; p[\fx].end(10);
+});
+)
+Tdef(\outro).play(t);</code></pre></div>
+        <p>Dentro de un Tdef se escribe <code>p[\nombre]</code> y no <code>~nombre</code>: la tarea se ejecuta más tarde, desde el reloj, cuando <code>~</code> no tiene por qué apuntar al ProxySpace. Todo <code>.wait</code> tiene que quedar dentro de las llaves del Tdef. Y <code>.end</code>, a diferencia de <code>.stop</code>, hace el fundido y además libera el nodo.</p>
+
+        <h2 id="escucha">Escucha y espectro: un minuto de línea de base</h2>
+        <figure class="s8-figure">
+            <video controls preload="none" poster="/assets/img/sesion-08-poster.jpg">
+                <source src="/assets/video/sesion-08-seis-capas.mp4" type="video/mp4">
+            </video>
+            <figcaption>Las seis capas durante 60 s sin gestos. Espectrograma completo con cursor de reproducción; eje vertical en octavas sobre la nota 30 (46,25 Hz). El audio lleva +7 dB de ganancia lineal respecto a la toma original, sin compresión.</figcaption>
+        </figure>
+        <figure class="s8-figure">
+            <img src="/assets/img/sesion-08-espectro.png" alt="Espectro medio de la grabación: picos alineados con la serie armónica de 46,25 Hz y muy poca energía por encima de 2 kHz" loading="lazy">
+            <figcaption>Espectro medio del minuto. Las líneas naranjas marcan la serie armónica de la nota 30: casi todos los picos caen sobre ellas.</figcaption>
+        </figure>
+        <div class="s8-table-wrap" tabindex="0">
+            <table class="s8-table">
+                <thead>
+                    <tr><th>Medida</th><th>Valor</th><th>Lectura</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Energía entre 65 Hz y 1 kHz</td><td>85 %</td><td>Mezcla oscura y compacta.</td></tr>
+                    <tr><td>Energía por encima de 2 kHz</td><td>&lt; 1 %</td><td>LPF de ~fx, RLPF de ~drone y arpegio más grave: queda todo el recorrido de brillo para una cumbre.</td></tr>
+                    <tr><td>Centroide espectral (mediana)</td><td>≈ 370 Hz (fa♯ 4)</td><td>El «centro de gravedad» del timbre.</td></tr>
+                    <tr><td>Pico espectral más fuerte</td><td>46 Hz</td><td>Por debajo de lo que reproducen unos monitores pequeños: en auriculares la mezcla pesa más en el grave.</td></tr>
+                    <tr><td>Pico / media (toma original)</td><td>−8,7 / −31 dBFS</td><td>El limitador del máster no actuó: queda margen.</td></tr>
+                    <tr><td>Variación de nivel por segundo</td><td>4 dB</td><td>Estático: es la referencia con la que comparar los gestos.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 id="control">Qué mantener bajo control</h2>
+        <h3>Los fallos silenciosos de JITLib</h3>
+        <p>Un <code>.set</code> sobre un control que no existe, o sobre un proxy mal nombrado (<code>~sig</code> en vez de <code>~perc</code>), no da error: crea o modifica algo que no suena. Después de cada redefinición, <code>~capa.controlNames.collect(_.name).postln</code> confirma qué controles existen de verdad. Lo mismo vale para <code>.quant(4)</code>, que solo lee el valor; para escribirlo hace falta <code>.quant_(4)</code>.</p>
+        <h3>El orden de las líneas</h3>
+        <p>Una función se ejecuta de arriba abajo: una variable tiene que aparecer a la izquierda de un <code>=</code> antes de usarse a la derecha. Conviene escribir la capa siguiendo el recorrido de la señal: tiempo → envolventes → frecuencia → oscilador → filtro → salida. Y la última asignación gana: una segunda línea <code>trig = …</code> anula la primera sin avisar.</p>
+        <h3>La forma de la señal</h3>
+        <p>Leer un proxy con <code>.kr</code> devuelve un array aunque tenga un solo canal, y esa forma se propaga por todo el grafo hasta dar <code>[[L, R]]</code>. Si aparece el aviso <em>Synth output should be a flat array</em>, hay que buscar la lectura de proxy donde entró la forma inesperada. Y operar dos arrays de distinto tamaño no combina todos con todos: los empareja en orden y recicla el más corto (para combinarlos todos, <code>+.x</code>).</p>
+        <h3>El lag solo en controles continuos</h3>
+        <p>Un lag en <code>\notes</code> no produce glissando: TChoose toma una muestra del valor en cada golpe, y si el golpe cae a mitad del deslizamiento, captura una nota intermedia. El lag sirve para lo que actúa de forma continua (filtros, amplitudes); en valores discretos, solo fabrica valores intermedios.</p>
+
+        <h2>Siguiente sesión</h2>
+        <p>Con la línea de base grabada, la próxima sesión escribe el plan formal de diez minutos (presentación, crecimiento, cumbre, liquidación y silencio) con una decisión formal declarada antes de grabar. El análisis señala los ejes disponibles: brillo (casi en su mínimo), densidad de ataques y tensión de la rejilla (el tresillo de <code>\sub 3</code> contra las semicorcheas).</p>
+
+        <p class="s8-listen"><strong>Escucha.</strong> Jean-Claude Risset, <em>Sud</em> (1985); Éliane Radigue, <em>Kyema</em> (1988). <strong>Lectura.</strong> Albert S. Bregman, <em>Auditory Scene Analysis</em> (1990), cap. 2; Brian C. J. Moore, <em>An Introduction to the Psychology of Hearing</em> (6.ª ed., 2012), cap. 3.</p>
+
+        <p class="s8-refs">Código ejecutado y escuchado en vivo durante la sesión (SuperCollider 3, sc3-plugins, BatLib/StageLimiter). Referencias: <a href="https://doc.sccode.org/Classes/NamedControl.html" target="_blank" rel="noopener">NamedControl ↗</a> · <a href="https://doc.sccode.org/Classes/NodeProxy.html" target="_blank" rel="noopener">NodeProxy ↗</a> · <a href="https://doc.sccode.org/Classes/Changed.html" target="_blank" rel="noopener">Changed ↗</a> · <a href="https://doc.sccode.org/Classes/MoogFF.html" target="_blank" rel="noopener">MoogFF ↗</a> · <a href="https://doc.sccode.org/Classes/Tdef.html" target="_blank" rel="noopener">Tdef ↗</a></p>
+    </article>
+</main>

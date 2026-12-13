@@ -19,6 +19,7 @@ body.editorial-site::before { display:none; }
 body.editorial-site :is(h1,h2,h3,h4) { font-family:var(--sans); color:var(--heading); letter-spacing:-.035em; line-height:1.18; }
 body.editorial-site :is(a,button,input,summary,select,textarea):focus-visible { outline:3px solid var(--ed-blue); outline-offset:4px; }
 body.editorial-site a { color:var(--ed-blue); }
+body.editorial-site .about-bio p a { text-decoration:underline; text-underline-offset:4px; }
 body.editorial-site a:hover { text-decoration:underline; text-underline-offset:5px; }
 body.editorial-site :is(.btn,.tag,.card,.session-log-card,.sidebar-widget,.lab-family-band,.about-sidebar-box,.session-card,.soundscape-full,.article-keyline) { box-shadow:none; }
 body.editorial-site .fade-in { opacity:1; transform:none; transition:none; }

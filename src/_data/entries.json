@@ -1,5 +1,16 @@
 [
   {
+    "title": "Sesión 08: Seis capas sobre una rejilla común (SuperCollider)",
+    "link": "/pages/sesion-08-live-coding-seis-capas.html",
+    "date": "2026-12-13T22:00:00Z",
+    "category": "SuperCollider",
+    "home": true,
+    "homeDate": "DIC 2026 · SC",
+    "homeDateI18n": "ed_date_sc8",
+    "homeTitleI18n": "ed_entry_sc8",
+    "description": "Seis capas sobre una rejilla común en SuperCollider (dron, pad resonante, blips, percusión euclidiana, arpegio armónico y JPverb) con vídeo de espectrograma y análisis espectral."
+  },
+  {
     "title": "Clasificador de paisaje sonoro: biofonía, antropofonía y geofonía",
     "link": "/pages/ia-esc50-paisajes-sonoros.html",
     "date": "2026-12-08T12:00:00Z",
