@@ -1,5 +1,16 @@
 [
   {
+    "title": "Curso abierto de SuperCollider (UNED): 6 sesiones y 4 cheatsheets",
+    "link": "/pages/curso-supercollider-uned.html",
+    "date": "2026-12-15T11:00:00Z",
+    "category": "SuperCollider",
+    "home": true,
+    "homeDate": "DIC 2026 · SC",
+    "homeDateI18n": "ed_date_curso_sc",
+    "homeTitleI18n": "ed_entry_curso_sc",
+    "description": "Curso completo de música algorítmica, síntesis, Patterns y live coding con SuperCollider planteado para impartir online en la UNED e inspirado en los tutoriales de Eli Fieldsteel en YouTube."
+  },
+  {
     "title": "Sesión 08: Seis capas sobre una rejilla común (SuperCollider)",
     "link": "/pages/sesion-08-live-coding-seis-capas.html",
     "date": "2026-12-13T22:00:00Z",

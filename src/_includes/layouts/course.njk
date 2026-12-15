@@ -1,0 +1,62 @@
+---
+layout: layouts/base.njk
+activeNav: lab
+ogType: article
+inlineScript: |
+  document.querySelectorAll('.course-prose pre').forEach(function(pre) {
+    if (pre.parentElement && pre.parentElement.classList.contains('course-codebox')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'course-codebox';
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'course-copy';
+    btn.textContent = 'Copiar';
+    btn.addEventListener('click', function() {
+      var txt = (pre.querySelector('code') || pre).innerText;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(function() {
+          btn.textContent = 'Copiado';
+          setTimeout(function() { btn.textContent = 'Copiar'; }, 1400);
+        }).catch(function() {});
+      }
+    });
+    wrap.appendChild(btn);
+  });
+  document.querySelectorAll('.course-prose table').forEach(function(tbl) {
+    if (tbl.parentElement && tbl.parentElement.classList.contains('course-table-wrap')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'course-table-wrap';
+    wrap.setAttribute('tabindex', '0');
+    tbl.parentNode.insertBefore(wrap, tbl);
+    wrap.appendChild(tbl);
+  });
+---
+<main class="container">
+    <article class="article-shell article-content course-shell">
+        <div class="page-header fade-in">
+            <div class="course-breadcrumbs">
+                <a class="btn btn-ghost" href="/pages/curso-supercollider-uned.html">← Índice del curso UNED</a>
+                {% if scdFile %}
+                <a class="btn" href="{{ scdFile }}" download>Descargar {{ scdLabel or '.scd' }} ↓</a>
+                {% endif %}
+            </div>
+            {% if kicker %}<p class="section-label">{{ kicker }}</p>{% endif %}
+            <h1>{{ heading or title }}</h1>
+            {% if subtitle %}<p class="page-intro">{{ subtitle }}</p>{% endif %}
+        </div>
+
+        <div class="course-prose">
+            {{ content | safe }}
+        </div>
+
+        <nav class="course-pager" aria-label="Navegación entre sesiones del curso">
+            {% if prevUrl %}<a class="btn btn-ghost" href="{{ prevUrl }}">← {{ prevLabel }}</a>{% else %}<span></span>{% endif %}
+            <a class="btn btn-ghost" href="/pages/curso-supercollider-uned.html">Índice del curso</a>
+            {% if nextUrl %}<a class="btn" href="{{ nextUrl }}">{{ nextLabel }} →</a>{% else %}<span></span>{% endif %}
+        </nav>
+
+        <p class="course-license">Material docente de <strong>Silvino Díaz Carreras</strong> · Curso planteado para impartir online en la UNED (Extensión Universitaria) e inspirado en los tutoriales de <a href="https://www.youtube.com/@elifieldsteel" target="_blank" rel="noopener">Eli Fieldsteel en YouTube ↗</a>. Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-NC-SA 4.0 ↗</a>.</p>
+    </article>
+</main>

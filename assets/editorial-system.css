@@ -333,3 +333,34 @@ body.editorial-site .search-trigger:hover { color:var(--ed-ink); background:var(
 .site-search-item-title { font:600 15px/1.3 var(--sans,system-ui,sans-serif); color:var(--ed-ink,#121418); }
 .site-search-item-desc { font:400 13px/1.45 var(--sans,system-ui,sans-serif); color:var(--ed-muted,#595E68); }
 .site-search-empty { padding:20px 12px; font:14px/1.5 var(--sans,system-ui,sans-serif); color:var(--ed-muted,#595E68); text-align:center; }
+/* UNED SuperCollider Open Course */
+body.editorial-site .course-shell { min-width:0; }
+body.editorial-site .course-breadcrumbs { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px; }
+body.editorial-site .course-prose { min-width:0; }
+body.editorial-site .course-prose :is(p,li,code) { overflow-wrap:anywhere; }
+body.editorial-site .course-prose h2 { margin:44px 0 16px; padding-top:18px; border-top:1px solid var(--ed-line); font-size:clamp(22px,2.8vw,30px); }
+body.editorial-site .course-prose h3 { margin:28px 0 12px; font-size:20px; }
+body.editorial-site .course-prose blockquote { margin:20px 0; padding:12px 18px; border-left:3px solid var(--ed-orange); background:var(--surface); color:var(--ed-muted); }
+body.editorial-site .course-prose blockquote strong { color:var(--ed-ink); }
+body.editorial-site .course-prose a { text-decoration:underline; text-underline-offset:4px; }
+body.editorial-site .course-prose ul, body.editorial-site .course-prose ol { margin:14px 0 20px; padding-left:22px; }
+body.editorial-site .course-prose li { margin:6px 0; line-height:1.7; }
+body.editorial-site .course-codebox { position:relative; margin:18px 0; max-width:100%; }
+body.editorial-site .course-codebox pre { background:#0E1217; color:#E6ECEA; border:1px solid var(--ed-line); border-radius:6px; padding:42px 16px 16px; overflow-x:auto; font:13px/1.55 var(--mono); margin:0; max-width:100%; }
+body.editorial-site .course-codebox pre code { background:transparent; color:#E6ECEA; padding:0; }
+body.editorial-site .course-copy { position:absolute; top:8px; right:8px; background:#1C232D; color:#F3F3EF; border:1px solid #354152; border-radius:4px; font:600 11px/1 var(--mono); padding:7px 10px; min-height:32px; cursor:pointer; }
+body.editorial-site .course-copy:hover { background:#FF4D00; color:#121418; border-color:#FF4D00; }
+body.editorial-site .course-table-wrap { overflow-x:auto; margin:20px 0; max-width:100%; }
+body.editorial-site .course-prose table { width:100%; border-collapse:collapse; font-size:0.93rem; }
+body.editorial-site .course-prose th, body.editorial-site .course-prose td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--ed-line); vertical-align:top; }
+body.editorial-site .course-prose th { font:600 12px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.04em; color:var(--ed-muted); }
+body.editorial-site .course-pager { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin:48px 0 24px; padding-top:24px; border-top:1px solid var(--ed-line); }
+body.editorial-site .course-license { margin-top:24px; padding:16px 20px; border:1px solid var(--ed-line); border-radius:6px; background:var(--surface); font-size:0.88rem; color:var(--ed-muted); }
+body.editorial-site .course-license a { text-decoration:underline; text-underline-offset:4px; }
+body.editorial-site .course-module-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:18px; margin:20px 0 36px; }
+body.editorial-site .course-card { background:var(--surface); border:1px solid var(--ed-line); border-radius:6px; padding:22px; display:flex; flex-direction:column; gap:10px; }
+body.editorial-site .course-card h3 { margin:0; font-size:19px; line-height:1.3; }
+body.editorial-site .course-card p { margin:0; font-size:14.5px; line-height:1.6; color:var(--ed-muted); }
+body.editorial-site .course-card-actions { margin-top:auto; padding-top:12px; border-top:1px solid var(--ed-line); display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+body.editorial-site .course-banner { background:var(--surface); border:1px solid var(--ed-line); border-left:3px solid var(--ed-orange); border-radius:6px; padding:24px 28px; margin:0 0 36px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px; }
+body.editorial-site .course-banner p { margin:6px 0 0; color:var(--ed-muted); max-width:64ch; font-size:15px; }
