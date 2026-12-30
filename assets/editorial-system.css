@@ -33,7 +33,7 @@ body.editorial-site .status-text { color:var(--ed-blue); }
 body.editorial-site > header:not(.ed-resource-hero) { background:var(--ed-paper); border:0; border-bottom:1px solid var(--ed-line); box-shadow:none; backdrop-filter:none; position:relative; }
 body.editorial-site .header-inner { max-width:1140px; padding:20px 32px; gap:24px; }
 body.editorial-site .site-logo { font:700 18px var(--sans); letter-spacing:-.04em; color:var(--ed-ink); text-shadow:none; white-space:nowrap; display:inline-flex; align-items:center; gap:10px; }
-body.editorial-site .site-logo::before { content:""; width:28px; height:28px; border-radius:4px; background:#0E1217 url("img/logo-twistores.jpg") center/cover no-repeat; border:1px solid var(--ed-line); flex-shrink:0; }
+body.editorial-site .site-logo::before { content:""; width:28px; height:28px; border-radius:4px; background:#F3F3EF url("img/logo-twistores-v2.jpg") center/cover no-repeat; border:1px solid var(--ed-line); flex-shrink:0; }
 body.editorial-site .header-inner nav { margin-left:auto; }
 body.editorial-site .header-inner nav ul { gap:24px; }
 body.editorial-site .header-inner nav a { font:500 14px var(--sans); text-transform:none; letter-spacing:0; color:var(--ed-muted); padding:10px 2px; }

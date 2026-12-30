@@ -1,5 +1,14 @@
 [
   {
+    "title": "Cycles 1: live coding con SuperCollider",
+    "link": "/pages/eventos.html#session-cycles-1",
+    "date": "2026-12-30T20:00:00Z",
+    "category": "SuperCollider",
+    "home": true,
+    "homeDate": "DIC 2026 · SC",
+    "description": "Sesión de live coding en SuperCollider: patrones, samples y síntesis sobre un mismo reloj a 100 BPM."
+  },
+  {
     "title": "Curso abierto de SuperCollider (UNED): 6 sesiones y 4 cheatsheets",
     "link": "/pages/curso-supercollider-uned.html",
     "date": "2026-12-15T11:00:00Z",

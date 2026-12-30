@@ -1020,7 +1020,7 @@ const PAGE_META = {
         sourceLang: 'es',
         title: 'IA / Machine Learning — Proyectos fast.ai y PyTorch | TWISTORES',
         description: 'Proyectos prácticos de aprendizaje profundo en audio y visión artificial siguiendo los cursos de fast.ai y PyTorch.',
-        image: '/assets/img/logo-twistores.jpg'
+        image: '/assets/img/logo-twistores-v2.jpg'
     },
     'pages/ia-esc50-paisajes-sonoros.html': {
         kind: 'project',
@@ -1031,7 +1031,7 @@ const PAGE_META = {
         topics: ['audio', 'PyTorch', 'fastai', 'ESC-50'],
         title: 'Clasificador de paisajes sonoros (ESC-50) | TWISTORES',
         description: 'Proyecto de clasificación de sonidos ambientales con espectrogramas usando fastai y PyTorch.',
-        image: '/assets/img/logo-twistores.jpg'
+        image: '/assets/img/logo-twistores-v2.jpg'
     },
     'pages/about.html': {
         kind: 'profile',
